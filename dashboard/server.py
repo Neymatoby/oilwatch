@@ -27,6 +27,7 @@ import csv
 import io
 import threading
 import urllib.request
+import urllib.error
 from urllib.parse import parse_qs, urlparse
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
@@ -535,6 +536,8 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                 self.path = original_path
         elif self.path == "/api/latest":
             self._handle_api_latest()
+        elif self.path.startswith("/api/street-level?"):
+            self._handle_street_level()
         elif self.path == "/api/tiles":
             self._handle_api_tiles()
         elif self.path == "/api/gee/status":
@@ -551,6 +554,35 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             self._handle_site_thermal_trend()
         else:
             super().do_GET()
+
+    def _handle_street_level(self):
+        """Proxy KartaView's public nearby-photo search without requiring a key."""
+        try:
+            query = parse_qs(urlparse(self.path).query)
+            lat = float(query.get("lat", [""])[0])
+            lon = float(query.get("lon", [""])[0])
+            if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+                raise ValueError("Coordinates are outside valid bounds")
+            remote = (
+                "https://api.openstreetcam.org/2.0/photo/"
+                f"?lat={lat:.7f}&lng={lon:.7f}&radius=2000&zoomLevel=18"
+                "&join=sequence&orderBy=id&orderDirection=desc"
+            )
+            request = urllib.request.Request(remote, headers={"User-Agent": "OilWatch-Nigeria/1.0"})
+            with urllib.request.urlopen(request, timeout=6) as response:
+                payload = response.read()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+        except (ValueError, urllib.error.URLError, TimeoutError) as exc:
+            payload = json.dumps({"status": {"result": None}, "message": str(exc)}).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
 
     def _handle_api_latest(self):
         """Serve latest report JSON from disk, or fallback to mock data."""

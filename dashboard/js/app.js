@@ -402,6 +402,8 @@
         }
 
         document.getElementById('btnMap3d')?.addEventListener('click', toggle3dMap);
+        document.getElementById('btnStreetLevel')?.addEventListener('click', beginStreetLevelSelection);
+        document.getElementById('btnStreetLevelClose')?.addEventListener('click', closeStreetLevel);
         document.getElementById('btnResetPanels')?.addEventListener('click', resetPanelWorkspace);
         document.getElementById('btnPrintMap')?.addEventListener('click', printCartographicMap);
         document.getElementById('btnElevation')?.addEventListener('click', toggleElevationDrawing);
@@ -456,6 +458,58 @@
             document.getElementById(button.dataset.paneTarget)?.scrollIntoView({ behavior:'smooth', block:'start' });
         }));
         window.lucide?.createIcons();
+    }
+
+    function beginStreetLevelSelection() {
+        if (!state.map) return;
+        selectBasemap('street');
+        state.map.off('click', handleStreetLevelClick);
+        state.map.on('click', handleStreetLevelClick);
+        document.body.classList.add('street-level-selecting');
+        document.getElementById('btnStreetLevel')?.classList.add('map-mode-btn--active');
+        const status = document.getElementById('streetLevelStatus');
+        if (status) status.textContent = 'Click a road or facility on the map';
+    }
+
+    function handleStreetLevelClick(event) {
+        state.map.off('click', handleStreetLevelClick);
+        document.body.classList.remove('street-level-selecting');
+        document.getElementById('btnStreetLevel')?.classList.remove('map-mode-btn--active');
+        openStreetLevel(event.latlng.lat, event.latlng.lng);
+    }
+
+    function findStreetImage(value, key = '') {
+        if (typeof value === 'string' && /^https:\/\//i.test(value) && (/\.(?:jpe?g|webp)(?:\?|$)/i.test(value) || /(image|photo|proc|thumb|lth|name)/i.test(key))) return value;
+        if (Array.isArray(value)) {
+            for (const item of value) { const found = findStreetImage(item, key); if (found) return found; }
+        } else if (value && typeof value === 'object') {
+            for (const [childKey, item] of Object.entries(value)) { const found = findStreetImage(item, childKey); if (found) return found; }
+        }
+        return null;
+    }
+
+    async function openStreetLevel(lat, lon) {
+        const panel = document.getElementById('streetLevelPanel'), image = document.getElementById('streetLevelImage'), empty = document.getElementById('streetLevelEmpty'), status = document.getElementById('streetLevelStatus');
+        panel.hidden = false; image.hidden = true; empty.hidden = false; empty.textContent = 'Searching community street imagery…'; status.textContent = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+        selectBasemap('street');
+        state.map.flyTo([lat, lon], 19, { duration: 1.25 });
+        try {
+            const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 7000);
+            const response = await fetch(`/api/street-level?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`, { signal:controller.signal });
+            clearTimeout(timeout);
+            const data = await response.json(), source = findStreetImage(data);
+            if (!source) throw new Error('No KartaView imagery was found within 2 km. OpenStreetMap street detail is still active.');
+            image.onload = () => { empty.hidden = true; image.hidden = false; status.textContent = `Community view near ${lat.toFixed(5)}, ${lon.toFixed(5)}`; };
+            image.onerror = () => { image.hidden = true; empty.hidden = false; empty.textContent = 'The community image could not be loaded. OpenStreetMap street detail remains active.'; };
+            image.src = source;
+        } catch (error) { empty.textContent = error.name === 'AbortError' ? 'KartaView did not respond quickly. OpenStreetMap street detail remains active.' : error.message; status.textContent = 'Street map · imagery unavailable here'; }
+    }
+
+    function closeStreetLevel() {
+        state.map?.off('click', handleStreetLevelClick);
+        document.body.classList.remove('street-level-selecting');
+        document.getElementById('btnStreetLevel')?.classList.remove('map-mode-btn--active');
+        document.getElementById('streetLevelPanel').hidden = true;
     }
 
     function initPanelWorkspace() {
@@ -1177,6 +1231,12 @@
     }
 
     function selectBasemap(value) {
+        if (value === 'streetlevel') {
+            activateBaseLayer(state.baseLayers.OpenStreetMap);
+            const select = document.getElementById('basemapSelect'); if (select) select.value = 'streetlevel';
+            beginStreetLevelSelection();
+            return;
+        }
         const target = value === 'street' ? state.baseLayers.OpenStreetMap
             : value === 'recent' ? state.baseLayers['Best clear Sentinel-2']
             : state.baseLayers['Dark map'];

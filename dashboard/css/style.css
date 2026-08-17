@@ -614,6 +614,7 @@ body {
 }
 
 .map-mode-btn--active { background: var(--accent-blue); color: white; }
+.street-level-panel{position:absolute;z-index:1150;right:14px;bottom:14px;width:min(460px,calc(100% - 28px));border:1px solid rgba(56,189,248,.42);background:#050b13;box-shadow:0 18px 55px rgba(0,0,0,.62)}.street-level-panel[hidden]{display:none}.street-level-panel header,.street-level-panel footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;background:rgba(9,22,36,.96)}.street-level-panel header div{display:grid;gap:3px}.street-level-panel header strong{font-size:11px;letter-spacing:.06em}.street-level-panel header span,.street-level-panel footer{font-size:9px;color:#8ca5b8}.street-level-panel__body{display:grid;place-items:center;min-height:235px;background:#02060b;color:#8297aa;font-size:11px;text-align:center}.street-level-panel__body img{display:block;width:100%;max-height:340px;object-fit:contain}.street-level-panel footer a{color:#67e8f9}.street-level-selecting #map{cursor:crosshair}.street-level-selecting #btnStreetLevel{background:var(--accent-blue);color:#fff}
 .map-mode-link { display: inline-flex; align-items: center; text-decoration: none; }
 
 /* Override Leaflet styles for dark theme */
