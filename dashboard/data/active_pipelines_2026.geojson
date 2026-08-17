@@ -1,0 +1,342 @@
+{
+  "type": "FeatureCollection",
+  "name": "Nigeria operationally confirmed pipeline systems",
+  "metadata": {
+    "compiled": "2026-08-15",
+    "policy": "Requires dated 2025-2026 operator, regulator or NNPC operational evidence.",
+    "warning": "Operational confirmation is not real-time flow-rate telemetry. Geometry is not survey grade.",
+    "confirmed_system_count": 2
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              6.254675,
+              4.977061
+            ],
+            [
+              6.27304,
+              5.204229
+            ],
+            [
+              6.267676,
+              5.298598
+            ],
+            [
+              6.242708,
+              5.338941
+            ],
+            [
+              6.188721,
+              5.373722
+            ],
+            [
+              6.074395,
+              5.421146
+            ],
+            [
+              5.925137,
+              5.490695
+            ],
+            [
+              5.713047,
+              5.574694
+            ],
+            [
+              5.702651,
+              5.723966
+            ],
+            [
+              5.691923,
+              5.869837
+            ],
+            [
+              5.682982,
+              6.038785
+            ],
+            [
+              5.674042,
+              6.184572
+            ],
+            [
+              5.662376,
+              6.304512
+            ],
+            [
+              5.64219,
+              6.372065
+            ],
+            [
+              5.594219,
+              6.409197
+            ],
+            [
+              5.51664,
+              6.461813
+            ],
+            [
+              5.390909,
+              6.506787
+            ],
+            [
+              5.164592,
+              6.591727
+            ],
+            [
+              4.96845,
+              6.661666
+            ],
+            [
+              4.757489,
+              6.723636
+            ],
+            [
+              4.636519,
+              6.731595
+            ],
+            [
+              4.410202,
+              6.731595
+            ],
+            [
+              3.982714,
+              6.706622
+            ],
+            [
+              3.704414,
+              6.704664
+            ],
+            [
+              3.490649,
+              6.704664
+            ],
+            [
+              3.281849,
+              6.717337
+            ]
+          ],
+          [
+            [
+              5.713047,
+              5.574694
+            ],
+            [
+              5.673737,
+              5.582602
+            ],
+            [
+              5.620485,
+              5.603801
+            ],
+            [
+              5.559626,
+              5.637112
+            ],
+            [
+              5.427259,
+              5.668908
+            ],
+            [
+              5.317713,
+              5.667394
+            ],
+            [
+              5.238596,
+              5.641655
+            ],
+            [
+              5.201265,
+              5.611385
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "project_id": "P0438",
+        "name": "Escravos\u2013Lagos Pipeline System (ELPS)",
+        "operator": "NNPC Gas Infrastructure Company (NGIC)",
+        "type": "natural_gas",
+        "status": "operationally_confirmed",
+        "status_as_of": "2025-12-29",
+        "status_evidence": "Repaired, pressure-tested and safely recommissioned; NNPC reported full operations.",
+        "source": "NNPC Limited",
+        "source_url": "https://nnpcgroup.com/insights/press-release-nnpc-limited-restores-escravos-lagos-pipeline",
+        "operational_confidence": 0.94,
+        "geometry_source": "Global Energy Monitor pipeline-routes repository",
+        "geometry_source_release": "2026-08-14 repository snapshot",
+        "geometry_accuracy": "public-reference corridor; not survey/as-built alignment",
+        "flow_claim": "recent operational confirmation; not live SCADA throughput",
+        "evidence_tier": "A"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              3.281849,
+              6.717337
+            ],
+            [
+              3.384082,
+              6.455027
+            ],
+            [
+              3.750292,
+              5.397266
+            ],
+            [
+              3.750292,
+              5.2753
+            ],
+            [
+              3.655017,
+              5.193976
+            ],
+            [
+              3.423634,
+              5.099084
+            ],
+            [
+              3.096975,
+              4.99062
+            ],
+            [
+              2.892813,
+              4.963501
+            ],
+            [
+              2.566155,
+              4.90926
+            ],
+            [
+              2.280329,
+              4.855014
+            ],
+            [
+              2.035335,
+              4.814327
+            ],
+            [
+              1.831173,
+              4.787201
+            ],
+            [
+              1.633316,
+              4.758622
+            ],
+            [
+              1.436461,
+              4.719381
+            ],
+            [
+              1.041748,
+              4.624423
+            ],
+            [
+              0.647036,
+              4.543019
+            ],
+            [
+              0.249911,
+              4.476409
+            ],
+            [
+              0.007329,
+              4.434467
+            ],
+            [
+              -0.400994,
+              4.366614
+            ],
+            [
+              -0.714042,
+              4.298754
+            ],
+            [
+              -1.449023,
+              4.135867
+            ],
+            [
+              -1.509054,
+              4.132529
+            ],
+            [
+              -1.567791,
+              4.155311
+            ],
+            [
+              -1.613475,
+              4.191111
+            ],
+            [
+              -1.646107,
+              4.249689
+            ],
+            [
+              -1.665686,
+              4.31477
+            ],
+            [
+              -1.766667,
+              4.916667
+            ]
+          ],
+          [
+            [
+              2.892813,
+              4.963501
+            ],
+            [
+              2.433333,
+              6.366667
+            ]
+          ],
+          [
+            [
+              1.633316,
+              4.758622
+            ],
+            [
+              1.222778,
+              6.131944
+            ]
+          ],
+          [
+            [
+              0.249911,
+              4.476409
+            ],
+            [
+              0.0,
+              5.666667
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "project_id": "P0461",
+        "name": "West African Gas Pipeline (WAGP)",
+        "operator": "West African Gas Pipeline Company Limited (WAPCo)",
+        "type": "natural_gas",
+        "status": "operationally_confirmed",
+        "status_as_of": "2026-01-31",
+        "status_evidence": "Operator conducted scheduled ESD/HIPPS operational tests after 2025 maintenance and resumed transportation.",
+        "source": "WAPCo",
+        "source_url": "https://www.wagpco.com/",
+        "operational_confidence": 0.93,
+        "geometry_source": "Global Energy Monitor pipeline-routes repository",
+        "geometry_source_release": "2026-08-14 repository snapshot",
+        "geometry_accuracy": "public-reference corridor; not survey/as-built alignment",
+        "flow_claim": "recent operational confirmation; not live SCADA throughput",
+        "evidence_tier": "A"
+      }
+    }
+  ]
+}

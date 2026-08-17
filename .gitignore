@@ -1,0 +1,24 @@
+.env
+*.private-key.json
+*service-account*.json
+*credentials*.json
+.credentials/
+.runtime_packages/
+.venv/
+venv/
+vendor/
+__pycache__/
+*.pyc
+*.pyo
+
+# Runtime and generated artifacts
+logs/
+tmp/
+exports/
+output/
+
+# Local tooling and operating-system noise
+.pytest_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db

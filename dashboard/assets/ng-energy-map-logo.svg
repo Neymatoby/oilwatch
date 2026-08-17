@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-labelledby="title desc">
+  <title id="title">NG Energy Map</title><desc id="desc">A black pumpjack on an amber illuminated tile.</desc>
+  <defs><linearGradient id="energy" x1="7" y1="5" x2="33" y2="35" gradientUnits="userSpaceOnUse"><stop stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+  <rect x="3" y="3" width="34" height="34" rx="7" fill="url(#energy)"/>
+  <path d="M10 29h21M13 29V18h4v11M15 18l3-6h11l-4 6H15Zm7 0v6m-3 0h7m-2-12 3 5m2 0v12" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

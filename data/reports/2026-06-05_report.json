@@ -1,0 +1,205 @@
+{
+  "timestamp": "2026-06-05T04:00:00Z",
+  "period": {
+    "start": "2026-05-06",
+    "end": "2026-06-05"
+  },
+  "sites": [
+    {
+      "name": "Bonny Island LNG Terminal",
+      "lat": 4.43,
+      "lon": 7.15,
+      "status": "normal",
+      "thermal": {
+        "mean_lst_celsius": 31.2,
+        "max_lst_celsius": 38.7,
+        "anomaly_score": 0.3,
+        "baseline_deviation_sigma": 0.8
+      },
+      "fires": {
+        "active_count": 2,
+        "max_frp": 45.3,
+        "max_confidence": 85
+      },
+      "alerts": []
+    },
+    {
+      "name": "Forcados Terminal",
+      "lat": 5.35,
+      "lon": 5.35,
+      "status": "warning",
+      "thermal": {
+        "mean_lst_celsius": 36.8,
+        "max_lst_celsius": 44.1,
+        "anomaly_score": 2.3,
+        "baseline_deviation_sigma": 2.3
+      },
+      "fires": {
+        "active_count": 3,
+        "max_frp": 62.7,
+        "max_confidence": 90
+      },
+      "alerts": [
+        "[modis_thermal] WARNING: Current mean 36.8°C vs baseline 30.5±2.7°C (deviation = 2.33σ)"
+      ]
+    },
+    {
+      "name": "Escravos Terminal",
+      "lat": 5.59,
+      "lon": 5.17,
+      "status": "normal",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 36.2,
+        "anomaly_score": 0.1,
+        "baseline_deviation_sigma": 0.2
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": []
+    },
+    {
+      "name": "Brass Terminal",
+      "lat": 4.31,
+      "lon": 6.24,
+      "status": "normal",
+      "thermal": {
+        "mean_lst_celsius": 29.8,
+        "max_lst_celsius": 35.4,
+        "anomaly_score": 0.2,
+        "baseline_deviation_sigma": -0.1
+      },
+      "fires": {
+        "active_count": 1,
+        "max_frp": 22.1,
+        "max_confidence": 72
+      },
+      "alerts": []
+    },
+    {
+      "name": "Qua Iboe Terminal",
+      "lat": 4.52,
+      "lon": 8.01,
+      "status": "normal",
+      "thermal": {
+        "mean_lst_celsius": 30.1,
+        "max_lst_celsius": 36.9,
+        "anomaly_score": 0.4,
+        "baseline_deviation_sigma": 0.5
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": []
+    },
+    {
+      "name": "Port Harcourt Refinery",
+      "lat": 4.75,
+      "lon": 7.05,
+      "status": "warning",
+      "thermal": {
+        "mean_lst_celsius": 37.4,
+        "max_lst_celsius": 46.8,
+        "anomaly_score": 2.5,
+        "baseline_deviation_sigma": 2.5
+      },
+      "fires": {
+        "active_count": 4,
+        "max_frp": 78.9,
+        "max_confidence": 93
+      },
+      "alerts": [
+        "[landsat_tirs] WARNING: Current mean 37.4°C vs baseline 31.0±2.6°C (deviation = 2.46σ)",
+        "High fire activity: elevated FRP detected near refinery flare stacks"
+      ]
+    },
+    {
+      "name": "Warri Refinery",
+      "lat": 5.52,
+      "lon": 5.73,
+      "status": "normal",
+      "thermal": {
+        "mean_lst_celsius": 31.6,
+        "max_lst_celsius": 37.3,
+        "anomaly_score": 0.6,
+        "baseline_deviation_sigma": 0.9
+      },
+      "fires": {
+        "active_count": 1,
+        "max_frp": 31.4,
+        "max_confidence": 78
+      },
+      "alerts": []
+    },
+    {
+      "name": "Kaduna Refinery",
+      "lat": 10.52,
+      "lon": 7.43,
+      "status": "normal",
+      "thermal": {
+        "mean_lst_celsius": 33.9,
+        "max_lst_celsius": 40.2,
+        "anomaly_score": 0.7,
+        "baseline_deviation_sigma": 1.1
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": []
+    },
+    {
+      "name": "Bonga FPSO (Offshore)",
+      "lat": 4.1,
+      "lon": 4.8,
+      "status": "critical",
+      "thermal": {
+        "mean_lst_celsius": 42.3,
+        "max_lst_celsius": 58.7,
+        "anomaly_score": 4.1,
+        "baseline_deviation_sigma": 4.1
+      },
+      "fires": {
+        "active_count": 3,
+        "max_frp": 132.5,
+        "max_confidence": 97
+      },
+      "alerts": [
+        "[landsat_tirs] CRITICAL: Current mean 42.3°C vs baseline 28.5±3.4°C (deviation = 4.06σ)",
+        "CRITICAL FRP: 132.5 MW exceeds threshold — possible flaring incident or equipment malfunction",
+        "[sentinel_swir] CRITICAL: NHI hotspot cluster detected at FPSO location"
+      ]
+    },
+    {
+      "name": "Agbami FPSO (Offshore)",
+      "lat": 4.28,
+      "lon": 4.65,
+      "status": "normal",
+      "thermal": {
+        "mean_lst_celsius": 28.9,
+        "max_lst_celsius": 33.4,
+        "anomaly_score": 0.1,
+        "baseline_deviation_sigma": 0.1
+      },
+      "fires": {
+        "active_count": 1,
+        "max_frp": 18.7,
+        "max_confidence": 65
+      },
+      "alerts": []
+    }
+  ],
+  "summary": {
+    "total_sites": 10,
+    "normal": 7,
+    "warning": 2,
+    "critical": 1,
+    "total_active_fires": 15
+  }
+}

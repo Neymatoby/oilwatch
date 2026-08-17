@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nigeria energy infrastructure, environmental and satellite intelligence map.">
+    <meta name="theme-color" content="#0a0e1a">
+    <title>NG Energy Map — Satellite & Infrastructure Intelligence</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="vendor/leaflet-geoman.css?v=2.20.0">
+    <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css?v=5.6.0">
+
+    <!-- App CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="layers-collapsed data-collapsed">
+    <!-- Ambient background effects -->
+    <div class="bg-pattern"></div>
+    <div class="bg-glow bg-glow--1"></div>
+    <div class="bg-glow bg-glow--2"></div>
+
+    <nav class="geoworkbench-bar" aria-label="Map workspace">
+        <a class="geoworkbench-brand" href="#" aria-label="Nigeria energy intelligence map"><span class="geoworkbench-logo"><img src="assets/ng-energy-map-logo.svg" alt=""></span><span>NG Energy Map</span></a>
+        <div class="project-menu-wrap">
+            <button class="workbench-menu" data-workbench-action="project" id="btnProjectMenu" aria-haspopup="true" aria-expanded="false"><i data-lucide="folder"></i>Project</button>
+            <div class="project-menu" id="projectMenu" hidden>
+                <label class="project-add-data"><i data-lucide="upload"></i><span><strong>Add Data</strong><small>KML, GeoJSON or Shapefile</small></span><input id="pipelineFile" type="file" multiple accept=".kml,.geojson,.json,.zip,.shp,.shx,.dbf,.prj,.cpg,application/zip,application/vnd.google-earth.kml+xml,application/geo+json,application/json"></label>
+                <small class="project-import-status" id="pipelineImportStatus">No project data loaded.</small>
+            </div>
+        </div>
+        <button class="workbench-menu" data-workbench-action="view"><i data-lucide="eye"></i>View</button>
+        <button class="workbench-menu" data-workbench-action="layers"><i data-lucide="layers-3"></i>Layers</button>
+        <button class="workbench-menu" data-workbench-action="elevation"><i data-lucide="chart-no-axes-column-increasing"></i>Elevation</button>
+        <button class="workbench-menu" data-workbench-action="thermal"><i data-lucide="scan"></i>Thermal Buffer</button>
+        <button class="workbench-menu" data-workbench-action="tools"><i data-lucide="ruler"></i>Tools</button>
+        <button class="workbench-menu" data-workbench-action="earth"><i data-lucide="globe-2"></i>3D Earth</button>
+        <button class="workbench-menu workbench-menu--print" id="btnPrintMap"><i data-lucide="file-down"></i>Download PDF</button>
+        <span class="workbench-spacer"></span>
+        <form class="coordinate-search" id="coordinateSearch" role="search">
+            <i data-lucide="locate-fixed"></i><input id="coordinateInput" aria-label="Search coordinates" placeholder="Latitude, longitude" autocomplete="off">
+            <button type="submit" title="Fly to coordinate"><i data-lucide="arrow-right"></i></button>
+        </form>
+        <button class="gee-chip" id="btnGeeStatus" title="Earth Engine connection status"><span class="gee-chip__dot"></span><span id="geeChipText">GEE checking</span></button>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- HEADER -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <header class="header" id="appHeader">
+        <div class="header__gradient-bar"></div>
+        <div class="header__content">
+            <div class="header__brand">
+                <div class="header__logo">
+                    <svg class="header__logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2" fill="none" opacity="0.4"/>
+                        <path d="M20 6C20 6 12 16 12 22C12 26.4183 15.5817 30 20 30C24.4183 30 28 26.4183 28 22C28 16 20 6 20 6Z" fill="url(#logoGrad)"/>
+                        <ellipse cx="20" cy="22" rx="4" ry="3" fill="#0a0e1a" opacity="0.5"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="10" y1="6" x2="30" y2="34" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#f59e0b"/>
+                                <stop offset="1" stop-color="#ef4444"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="header__titles">
+                    <h1 class="header__title">OilWatch Nigeria</h1>
+                    <p class="header__subtitle">Satellite Thermal Monitoring System</p>
+                </div>
+            </div>
+            <div class="header__meta">
+                <div class="header__clock" id="headerClock">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span id="clockTime">--:--:--</span>
+                </div>
+                <div class="header__updated" id="headerUpdated">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                    <span>Updated: <span id="lastUpdated">--</span></span>
+                </div>
+                <div class="header__status" id="connectionStatus">
+                    <span class="status-dot status-dot--online"></span>
+                    <span>Connected</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- MAIN CONTENT -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <main class="main">
+        <!-- Summary Cards Row -->
+        <section class="summary-row" id="summaryRow" aria-label="Summary statistics">
+            <div class="summary-card glass-panel" id="cardTotalSites" data-accent="blue">
+                <div class="summary-card__icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                </div>
+                <div class="summary-card__data">
+                    <span class="summary-card__number count-up" id="statTotalSites" data-target="0">0</span>
+                    <span class="summary-card__label">Sites Monitored</span>
+                </div>
+                <div class="summary-card__accent"></div>
+            </div>
+
+            <div class="summary-card glass-panel" id="cardAlerts" data-accent="amber">
+                <div class="summary-card__icon summary-card__icon--amber">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                </div>
+                <div class="summary-card__data">
+                    <span class="summary-card__number count-up" id="statAlerts" data-target="0">0</span>
+                    <span class="summary-card__label">Active Thermal Alerts</span>
+                </div>
+                <div class="summary-card__accent"></div>
+            </div>
+
+            <div class="summary-card glass-panel" id="cardFires" data-accent="red">
+                <div class="summary-card__icon summary-card__icon--red">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 22c-4.97 0-9-2.69-9-6 0-4 5-8 5-8s1 2 3 3c1.5-3 3-5.5 4-7 1.5 3 5 6.5 5 12 0 3.31-4.03 6-8 6z"/>
+                        <path d="M12 22c-1.66 0-3-1.12-3-2.5S10.34 16 12 16s3 1.62 3 3.5S13.66 22 12 22z"/>
+                    </svg>
+                </div>
+                <div class="summary-card__data">
+                    <span class="summary-card__number count-up" id="statFires" data-target="0">0</span>
+                    <span class="summary-card__label">Active Fires Detected</span>
+                </div>
+                <div class="summary-card__accent"></div>
+            </div>
+
+            <div class="summary-card glass-panel" id="cardStatus" data-accent="green">
+                <div class="summary-card__icon summary-card__icon--green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                </div>
+                <div class="summary-card__data">
+                    <span class="summary-card__number" id="statStatus">Online</span>
+                    <span class="summary-card__label" id="statUptime">Uptime: --</span>
+                </div>
+                <div class="summary-card__accent"></div>
+            </div>
+        </section>
+
+        <!-- Two-Column Layout -->
+        <section class="dashboard-grid" id="dashboardGrid">
+            <nav class="workspace-rail" aria-label="Workspace panels">
+                <button class="rail-button rail-button--active" id="btnToggleLayers" title="Show or hide layers"><i data-lucide="layers-3"></i><span>Layers</span></button>
+                <button class="rail-button" id="btnToggleData" title="Show or hide assets"><i data-lucide="panel-right"></i><span>Assets</span></button>
+            </nav>
+            <aside class="layer-sidecar" id="layerSidecar">
+                <div class="sidecar__header"><strong>Layers</strong><button class="btn-icon" id="btnLayersClose" aria-label="Close layers"><i data-lucide="x"></i></button></div>
+                <label class="sidecar__field">Focus area
+                    <select id="mapFocus"><option value="nigeria">Nigeria</option><option value="delta">Niger Delta</option><option value="akk">AKK corridor</option><option value="offshore">Offshore assets</option></select>
+                </label>
+                <label class="sidecar__field">Basemap
+                    <select id="basemapSelect"><option value="dark" selected>Dark map</option><option value="street">OpenStreetMap</option><option value="recent">Best-clear Sentinel-2</option></select>
+                </label>
+                <div class="sidecar__section-title">Operational layers</div>
+                <label class="layer-row"><input type="checkbox" data-layer="Confirmed active pipelines" checked><i data-lucide="activity"></i><span>Confirmed active pipelines</span></label>
+                <label class="layer-row"><input type="checkbox" data-layer="Reference corridors"><i data-lucide="route"></i><span>Other identified/reference corridors</span></label>
+                <label class="layer-row"><input type="checkbox" data-layer="Live VIIRS fires" checked><i data-lucide="flame"></i><span>Live VIIRS fires · 7 days</span></label>
+                <label class="layer-row"><input type="checkbox" data-layer="Flare sites"><i data-lucide="flame-kindling"></i><span>Flare sites</span></label>
+                <label class="layer-row"><input type="checkbox" data-layer="Oil concession blocks"><i data-lucide="land-plot"></i><span>Oil blocks · verified + OPL exploration</span></label>
+                <label class="layer-row"><input type="checkbox" data-layer="NDVI"><i data-lucide="leaf"></i><span>Vegetation health (NDVI)</span></label>
+                <label class="layer-row"><input type="checkbox" data-layer="Vegetation anomaly"><i data-lucide="chart-spline"></i><span>Vegetation anomaly</span></label>
+                <label class="layer-row"><input type="checkbox" data-layer="Landsat surface temperature"><i data-lucide="thermometer-sun"></i><span>Surface temperature</span></label>
+                <label class="layer-row"><input type="checkbox" data-layer="SAR spill screening"><i data-lucide="waves"></i><span>SAR slick candidates</span></label>
+                <div class="sar-status" id="sarStatus">SAR screening · checking availability</div>
+                <div class="sidecar__note">Routes show public-reference geometry. Rig points appear only after coordinate verification or a clearly labelled approximate geocode.</div>
+            </aside>
+            <!-- LEFT: Map Column -->
+            <div class="map-column">
+                <div class="panel glass-panel" id="mapPanel">
+                    <div class="panel__header">
+                        <h2 class="panel__title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+                            Niger Delta Monitoring Map
+                        </h2>
+                        <div class="panel__controls">
+                            <button class="btn-icon" id="btnMapRefresh" title="Refresh map data" aria-label="Refresh map">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                            </button>
+                            <button class="map-mode-btn" id="btnMap3d" title="Toggle terrain view">3D Earth</button>
+                            <button class="map-mode-btn" id="btnElevation" title="Draw a line and double-click to generate an elevation profile"><i data-lucide="chart-no-axes-column-increasing"></i> Elevation</button>
+                            <button class="map-mode-btn" id="btnResetPanels" title="Restore panel positions"><i data-lucide="layout-dashboard"></i> Reset panels</button>
+                            <button class="map-mode-btn" id="btnDataDrawer" title="Toggle asset inspector"><i data-lucide="panel-right"></i></button>
+                            <a class="map-mode-btn map-mode-link" href="/api/datasets" target="_blank" title="Open extracted dataset catalog">Datasets</a>
+                            <button class="btn-icon" id="btnMapFullscreen" title="Toggle fullscreen" aria-label="Toggle fullscreen">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="imagery-status imagery-status--warning" id="imageryStatus" role="status">
+                        <strong>Imagery:</strong> checking quality and acquisition date…
+                    </div>
+                    <div class="map-container" id="mapContainer">
+                        <div class="cartographic-print-title"><img src="assets/ng-energy-map-logo.svg" alt=""><div><strong>Nigeria Niger Delta Energy Concessions</strong><span>Operational reference map · current viewport</span></div><time id="printMapDate"></time></div>
+                        <div id="map"></div>
+                        <div id="map3d" hidden></div>
+                        <section class="thermal-buffer" id="thermalBuffer" hidden>
+                            <div class="thermal-buffer__header">
+                                <div><strong id="thermalPanelTitle">Thermal Buffer</strong><span id="thermalPanelSubtitle">Fire-energy screening inside a selected region</span></div>
+                                <button class="btn-icon" id="btnThermalClose" aria-label="Close thermal buffer"><i data-lucide="x"></i></button>
+                            </div>
+                            <p class="thermal-buffer__hint" id="thermalHint">Choose a shape and radius, then draw anywhere on the 2D map.</p>
+                            <div class="thermal-buffer__controls">
+                                <div class="radius-picker" role="group" aria-label="Buffer radius">
+                                    <button data-radius="1">1 km</button><button class="is-active" data-radius="5">5 km</button><button data-radius="10">10 km</button>
+                                </div>
+                                <label>Shape <select id="thermalDrawMode"><option value="point">Point / circle</option><option value="line">Line / corridor</option><option value="rectangle">Rectangle</option><option value="triangle">Adjustable triangle</option><option value="polygon">Polygon / area</option><option value="freehand">Freehand area</option></select></label>
+                                <label class="thermal-analysis-only">Period <select id="thermalDays"><option value="3">3 days</option><option value="7" selected>7 days</option><option value="14">14 days</option><option value="30">30 days</option></select></label>
+                                <label class="thermal-analysis-only">Analyze zone <select id="thermalAnalysisZone"><option value="incident">Incident</option><option value="escalation">Escalation</option><option value="caution">Caution</option><option value="observation">Observation</option><option value="safe">Planned safe</option></select></label>
+                                <button class="thermal-primary" id="btnPlaceThermal"><i data-lucide="pencil-ruler"></i> Draw selection</button>
+                                <button class="thermal-primary thermal-analysis-only" id="btnRunThermal" disabled>Analyze fires</button>
+                            </div>
+                            <details class="mission-zones tools-only" open>
+                                <summary>Incident zones and colours</summary>
+                                <div class="mission-zones__grid">
+                                    <label><span>Incident</span><input type="color" data-zone-color="incident" value="#7f1d1d"><input type="number" data-zone-radius="incident" value="1" min="0.1" step="0.1" aria-label="Incident radius multiplier"></label>
+                                    <label><span>Escalation</span><input type="color" data-zone-color="escalation" value="#dc2626"><input type="number" data-zone-radius="escalation" value="1.5" min="0.1" step="0.1" aria-label="Escalation radius multiplier"></label>
+                                    <label><span>Caution</span><input type="color" data-zone-color="caution" value="#facc15"><input type="number" data-zone-radius="caution" value="2" min="0.1" step="0.1" aria-label="Caution radius multiplier"></label>
+                                    <label><span>Observation</span><input type="color" data-zone-color="observation" value="#2563eb"><input type="number" data-zone-radius="observation" value="2.5" min="0.1" step="0.1" aria-label="Observation radius multiplier"></label>
+                                    <label><span>Planned safe</span><input type="color" data-zone-color="safe" value="#16a34a"><input type="number" data-zone-radius="safe" value="3" min="0.1" step="0.1" aria-label="Safe-zone radius multiplier"></label>
+                                    <label class="mission-zones__opacity"><span>Fill opacity</span><input id="zoneOpacity" type="range" min="0.04" max="0.35" step="0.01" value="0.14"><output id="zoneOpacityValue">14%</output></label>
+                                </div>
+                            </details>
+                            <div class="thermal-buffer__results thermal-analysis-only" id="thermalResults"><div class="thermal-empty">No area selected.</div></div>
+                            <div class="thermal-buffer__exports thermal-analysis-only">
+                                <button id="btnThermalCsv" disabled>Export CSV</button><button id="btnThermalGeojson" disabled>Export GeoJSON</button><button id="btnThermalClear">Clear</button>
+                            </div>
+                            <small>Detection indicates heat near the selected area—not automatically flaring, bunkering, leakage or equipment status.</small>
+                        </section>
+                        <section class="elevation-profile" id="elevationProfile" hidden>
+                            <div class="elevation-profile__header">
+                                <strong>Elevation profile</strong>
+                                <span id="elevationSource">Draw a line anywhere across Nigeria</span>
+                                <button class="btn-icon" id="btnElevationClose" aria-label="Close elevation profile"><i data-lucide="x"></i></button>
+                            </div>
+                            <div class="elevation-profile__actions">
+                                <button class="map-mode-btn map-mode-btn--active" id="btnElevationDraw">Draw line</button>
+                                <button class="map-mode-btn" id="btnElevationClear">Clear</button>
+                                <button class="map-mode-btn" id="btnElevationCsv" disabled>Export CSV</button>
+                            </div>
+                            <div class="elevation-stats">
+                                <div><strong id="elevDistance">--</strong><span>Distance</span></div>
+                                <div><strong id="elevMin">--</strong><span>Minimum</span></div>
+                                <div><strong id="elevMax">--</strong><span>Maximum</span></div>
+                                <div><strong id="elevAscent">--</strong><span>Ascent</span></div>
+                                <div><strong id="elevDescent">--</strong><span>Descent</span></div>
+                            </div>
+                            <div class="elevation-profile__chart"><canvas id="elevationChart"></canvas></div>
+                        </section>
+                        <!-- Map Legend -->
+                        <div class="map-legend glass-panel" id="mapLegend">
+                            <h4 class="map-legend__title">Site Status</h4>
+                            <div class="map-legend__item"><span class="legend-dot legend-dot--normal"></span> Normal</div>
+                            <div class="map-legend__item"><span class="legend-dot legend-dot--warning"></span> Warning</div>
+                            <div class="map-legend__item"><span class="legend-dot legend-dot--critical"></span> Critical</div>
+                            <div class="map-legend__item"><span class="legend-dot legend-dot--fire"></span> Fire Detected</div>
+                            <div class="map-legend__item"><span class="legend-dot" style="background:#64748b"></span> Insufficient data</div>
+                        </div>
+                        <div class="oil-block-legend glass-panel" id="oilBlockLegend" hidden>
+                            <div class="oil-block-legend__title"><strong>Oil blocks</strong><span>Schematic geometry</span></div>
+                            <div class="oil-block-filters" role="group" aria-label="Filter oil blocks by terrain">
+                                <button class="is-active" data-oil-zone="all">All</button><button data-oil-zone="deepwater">Deepwater</button><button data-oil-zone="swamp">Swamp</button><button data-oil-zone="onshore">Onshore</button>
+                            </div>
+                            <div class="oil-block-legend__items" id="oilBlockLegendItems"></div>
+                            <small>Approximate display envelopes—not cadastral boundaries.</small>
+                        </div>
+                        <div class="viirs-age-legend" aria-label="VIIRS observation age legend"><strong>VIIRS fires</strong><span><i class="viirs-age-dot viirs-age-dot--recent"></i>Last 24 h</span><span><i class="viirs-age-dot viirs-age-dot--history"></i>24 h–7 days</span></div>
+                        <div class="map-alert-status map-alert-status--pending" id="mapAlertStatus" role="status" aria-live="polite"><strong>Thermal corridor screen</strong><span>Waiting for VIIRS and pipeline data…</span></div>
+                        <div class="cartographic-north" aria-label="North"><span>N</span><i data-lucide="navigation"></i></div>
+                        <div class="cartographic-print-footer"><span>NUPRC and operator publications · approximate reference geometry</span><span>NG Energy Map · EPSG:3857 display</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Data Panels Column -->
+            <div class="data-column">
+                <nav class="data-pane-switch" aria-label="Right panel sections"><button class="is-active" data-pane-target="alertsPanel"><i data-lucide="bell"></i>Alerts</button><button data-pane-target="siteListPanel"><i data-lucide="database"></i>Assets</button></nav>
+                <!-- Alerts remain above assets for rapid incident response. -->
+                <div class="panel glass-panel" id="alertsPanel">
+                    <div class="panel__header">
+                        <h2 class="panel__title"><i data-lucide="bell-ring"></i>Queued Scans & Alerts</h2>
+                        <span class="panel__badge panel__badge--alert" id="alertCount">0 alerts</span>
+                    </div>
+                    <p class="alert-method-note">One-minute queued VIIRS corridor scans · retained locally for 24 hours · possible thermal incidents are not confirmed leaks</p>
+                    <div class="alerts-feed" id="alertsFeed"><div class="skeleton-loader"><div class="skeleton-item"></div><div class="skeleton-item"></div></div></div>
+                </div>
+                <!-- Panel 1: Site Status List -->
+                <div class="panel glass-panel" id="siteListPanel">
+                    <div class="panel__header">
+                        <h2 class="panel__title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                            Monitoring Sites
+                        </h2>
+                        <div class="panel__controls">
+                            <span class="panel__badge" id="siteCount">0 sites</span>
+                            <button class="map-mode-btn" id="btnOmlRegistry" title="Show official NUPRC OML tenure records">20 OMLs</button>
+                            <button class="map-mode-btn" id="btnRigRegistry" title="Show the official offline NUPRC rig registry">73 rigs</button>
+                        </div>
+                    </div>
+                    <div class="site-list" id="siteList">
+                        <!-- Populated by JS -->
+                        <div class="skeleton-loader">
+                            <div class="skeleton-item"></div>
+                            <div class="skeleton-item"></div>
+                            <div class="skeleton-item"></div>
+                            <div class="skeleton-item"></div>
+                            <div class="skeleton-item"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Temperature Chart -->
+                <div class="panel glass-panel" id="chartPanel">
+                    <div class="panel__header">
+                        <h2 class="panel__title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                            Temperature Trend
+                        </h2>
+                        <span class="panel__badge" id="chartSiteName">Select a site</span>
+                    </div>
+                    <div class="chart-container" id="chartContainer">
+                        <canvas id="tempChart"></canvas>
+                        <div class="chart-insight" id="chartInsight">Select a site to load dated satellite observations.</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- FOOTER -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <footer class="footer" id="appFooter">
+        <div class="footer__content">
+            <div class="footer__sources">
+                <span class="footer__label">Data Sources:</span>
+                <span class="footer__chip">VIIRS</span>
+                <span class="footer__chip">MODIS</span>
+                <span class="footer__chip">Landsat 8/9</span>
+                <span class="footer__chip">Sentinel-2</span>
+            </div>
+            <div class="footer__powered">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                Powered by Google Earth Engine
+            </div>
+            <div class="footer__version">v1.0.0-beta</div>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- SCRIPTS -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="vendor/leaflet-geoman.min.js?v=2.20.0"></script>
+    <script src="vendor/shp.js?v=6.2.0"></script>
+    <script src="vendor/turf.min.js?v=7.2.0"></script>
+    <script src="vendor/html2canvas.min.js?v=1.4.1"></script>
+    <script src="vendor/jspdf.umd.min.js?v=2.5.2"></script>
+    <script src="vendor/maplibre/maplibre-gl.js?v=5.6.0"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- App JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>

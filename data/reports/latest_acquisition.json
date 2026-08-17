@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-08-14T20:51:15.472479+00:00",
+  "query": {
+    "start": "2026-08-07",
+    "end_exclusive": "2026-08-15",
+    "lookback_days": 7
+  },
+  "quality_policy": {
+    "modis": "QC_Day produced pixels (00/01) with estimated LST error <=1K",
+    "landsat": "Collection 2 L2SP ST_B10; fill/cloud/cirrus/shadow/snow/radiometric saturation masked",
+    "sentinel2": "SCL cloud/shadow mask; SWIR hotspot mask is not a temperature product",
+    "viirs": "NASA LANCE Suomi-NPP VIIRS C2 375m; nominal/high-confidence pixels; Bright_ti4 and FRP retained"
+  },
+  "sites": {
+    "bonny_island": {
+      "name": "Bonny Export Terminal",
+      "lat": 4.4167,
+      "lon": 7.15,
+      "datasets": {
+        "viirs": {
+          "dataset": "viirs",
+          "status": "success",
+          "fire_count": 0,
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\bonny_island\\viirs\\2026-08-14\\active_fires.csv"
+        },
+        "modis_thermal": {
+          "dataset": "modis_thermal",
+          "status": "success",
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\bonny_island\\modis_thermal\\2026-08-14\\mean_lst.tif"
+        },
+        "landsat_tirs": {
+          "dataset": "landsat_tirs",
+          "status": "no_data",
+          "reason": "no Landsat L2SP observations in the requested window"
+        },
+        "sentinel_swir": {
+          "dataset": "sentinel_swir",
+          "status": "no_data",
+          "reason": "no cloud-qualified Sentinel-2 observations in the requested window"
+        }
+      }
+    },
+    "forcados": {
+      "name": "Forcados Offshore Terminal",
+      "lat": 5.1667,
+      "lon": 5.1833,
+      "datasets": {
+        "viirs": {
+          "dataset": "viirs",
+          "status": "success",
+          "fire_count": 0,
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\forcados\\viirs\\2026-08-14\\active_fires.csv"
+        },
+        "modis_thermal": {
+          "dataset": "modis_thermal",
+          "status": "success",
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\forcados\\modis_thermal\\2026-08-14\\mean_lst.tif"
+        },
+        "landsat_tirs": {
+          "dataset": "landsat_tirs",
+          "status": "no_data",
+          "reason": "no Landsat L2SP observations in the requested window"
+        },
+        "sentinel_swir": {
+          "dataset": "sentinel_swir",
+          "status": "no_data",
+          "reason": "no cloud-qualified Sentinel-2 observations in the requested window"
+        }
+      }
+    },
+    "escravos": {
+      "name": "Escravos Terminal",
+      "lat": 5.6,
+      "lon": 5.2,
+      "datasets": {
+        "viirs": {
+          "dataset": "viirs",
+          "status": "success",
+          "fire_count": 7,
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\escravos\\viirs\\2026-08-14\\active_fires.csv"
+        },
+        "modis_thermal": {
+          "dataset": "modis_thermal",
+          "status": "success",
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\escravos\\modis_thermal\\2026-08-14\\mean_lst.tif"
+        },
+        "landsat_tirs": {
+          "dataset": "landsat_tirs",
+          "status": "no_data",
+          "reason": "no Landsat L2SP observations in the requested window"
+        },
+        "sentinel_swir": {
+          "dataset": "sentinel_swir",
+          "status": "no_data",
+          "reason": "no cloud-qualified Sentinel-2 observations in the requested window"
+        }
+      }
+    },
+    "brass": {
+      "name": "Brass Terminal",
+      "lat": 4.0667,
+      "lon": 6.2833,
+      "datasets": {
+        "viirs": {
+          "dataset": "viirs",
+          "status": "success",
+          "fire_count": 0,
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\brass\\viirs\\2026-08-14\\active_fires.csv"
+        },
+        "modis_thermal": {
+          "dataset": "modis_thermal",
+          "status": "success",
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\brass\\modis_thermal\\2026-08-14\\mean_lst.tif"
+        },
+        "landsat_tirs": {
+          "dataset": "landsat_tirs",
+          "status": "no_data",
+          "reason": "no Landsat L2SP observations in the requested window"
+        },
+        "sentinel_swir": {
+          "dataset": "sentinel_swir",
+          "status": "no_data",
+          "reason": "no cloud-qualified Sentinel-2 observations in the requested window"
+        }
+      }
+    },
+    "qua_iboe": {
+      "name": "Qua Iboe Terminal",
+      "lat": 4.55,
+      "lon": 7.9833,
+      "datasets": {
+        "viirs": {
+          "dataset": "viirs",
+          "status": "success",
+          "fire_count": 0,
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\qua_iboe\\viirs\\2026-08-14\\active_fires.csv"
+        },
+        "modis_thermal": {
+          "dataset": "modis_thermal",
+          "status": "success",
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\qua_iboe\\modis_thermal\\2026-08-14\\mean_lst.tif"
+        },
+        "landsat_tirs": {
+          "dataset": "landsat_tirs",
+          "status": "no_data",
+          "reason": "no Landsat L2SP observations in the requested window"
+        },
+        "sentinel_swir": {
+          "dataset": "sentinel_swir",
+          "status": "no_data",
+          "reason": "no cloud-qualified Sentinel-2 observations in the requested window"
+        }
+      }
+    },
+    "port_harcourt": {
+      "name": "Port Harcourt Refinery",
+      "lat": 4.76,
+      "lon": 7.1055,
+      "datasets": {
+        "viirs": {
+          "dataset": "viirs",
+          "status": "success",
+          "fire_count": 0,
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\port_harcourt\\viirs\\2026-08-14\\active_fires.csv"
+        },
+        "modis_thermal": {
+          "dataset": "modis_thermal",
+          "status": "success",
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\port_harcourt\\modis_thermal\\2026-08-14\\mean_lst.tif"
+        },
+        "landsat_tirs": {
+          "dataset": "landsat_tirs",
+          "status": "no_data",
+          "reason": "no Landsat L2SP observations in the requested window"
+        },
+        "sentinel_swir": {
+          "dataset": "sentinel_swir",
+          "status": "no_data",
+          "reason": "no cloud-qualified Sentinel-2 observations in the requested window"
+        }
+      }
+    },
+    "warri": {
+      "name": "Warri Refinery",
+      "lat": 5.5672,
+      "lon": 5.7158,
+      "datasets": {
+        "viirs": {
+          "dataset": "viirs",
+          "status": "success",
+          "fire_count": 0,
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\warri\\viirs\\2026-08-14\\active_fires.csv"
+        },
+        "modis_thermal": {
+          "dataset": "modis_thermal",
+          "status": "success",
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\warri\\modis_thermal\\2026-08-14\\mean_lst.tif"
+        },
+        "landsat_tirs": {
+          "dataset": "landsat_tirs",
+          "status": "no_data",
+          "reason": "no Landsat L2SP observations in the requested window"
+        },
+        "sentinel_swir": {
+          "dataset": "sentinel_swir",
+          "status": "no_data",
+          "reason": "no cloud-qualified Sentinel-2 observations in the requested window"
+        }
+      }
+    },
+    "kaduna": {
+      "name": "Kaduna Refinery",
+      "lat": 10.4104,
+      "lon": 7.4905,
+      "datasets": {
+        "viirs": {
+          "dataset": "viirs",
+          "status": "success",
+          "fire_count": 0,
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\kaduna\\viirs\\2026-08-14\\active_fires.csv"
+        },
+        "modis_thermal": {
+          "dataset": "modis_thermal",
+          "status": "success",
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\kaduna\\modis_thermal\\2026-08-14\\mean_lst.tif"
+        },
+        "landsat_tirs": {
+          "dataset": "landsat_tirs",
+          "status": "no_data",
+          "reason": "no Landsat L2SP observations in the requested window"
+        },
+        "sentinel_swir": {
+          "dataset": "sentinel_swir",
+          "status": "no_data",
+          "reason": "no cloud-qualified Sentinel-2 observations in the requested window"
+        }
+      }
+    },
+    "dangote": {
+      "name": "Dangote Refinery",
+      "lat": 6.4587,
+      "lon": 4.0141,
+      "datasets": {
+        "viirs": {
+          "dataset": "viirs",
+          "status": "success",
+          "fire_count": 19,
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\dangote\\viirs\\2026-08-14\\active_fires.csv"
+        },
+        "modis_thermal": {
+          "dataset": "modis_thermal",
+          "status": "success",
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\dangote\\modis_thermal\\2026-08-14\\mean_lst.tif"
+        },
+        "landsat_tirs": {
+          "dataset": "landsat_tirs",
+          "status": "no_data",
+          "reason": "no Landsat L2SP observations in the requested window"
+        },
+        "sentinel_swir": {
+          "dataset": "sentinel_swir",
+          "status": "no_data",
+          "reason": "no cloud-qualified Sentinel-2 observations in the requested window"
+        }
+      }
+    },
+    "bonga_fpso": {
+      "name": "Bonga FPSO (Offshore)",
+      "lat": 4.1,
+      "lon": 4.8,
+      "datasets": {
+        "viirs": {
+          "dataset": "viirs",
+          "status": "success",
+          "fire_count": 0,
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\bonga_fpso\\viirs\\2026-08-14\\active_fires.csv"
+        },
+        "modis_thermal": {
+          "dataset": "modis_thermal",
+          "status": "success",
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\bonga_fpso\\modis_thermal\\2026-08-14\\mean_lst.tif"
+        },
+        "landsat_tirs": {
+          "dataset": "landsat_tirs",
+          "status": "no_data",
+          "reason": "no Landsat L2SP observations in the requested window"
+        },
+        "sentinel_swir": {
+          "dataset": "sentinel_swir",
+          "status": "no_data",
+          "reason": "no cloud-qualified Sentinel-2 observations in the requested window"
+        }
+      }
+    },
+    "agbami_fpso": {
+      "name": "Agbami FPSO (Offshore)",
+      "lat": 4.28,
+      "lon": 4.65,
+      "datasets": {
+        "viirs": {
+          "dataset": "viirs",
+          "status": "success",
+          "fire_count": 0,
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\agbami_fpso\\viirs\\2026-08-14\\active_fires.csv"
+        },
+        "modis_thermal": {
+          "dataset": "modis_thermal",
+          "status": "success",
+          "file": "C:\\oil-rig-monitor\\data\\downloads\\agbami_fpso\\modis_thermal\\2026-08-14\\mean_lst.tif"
+        },
+        "landsat_tirs": {
+          "dataset": "landsat_tirs",
+          "status": "no_data",
+          "reason": "no Landsat L2SP observations in the requested window"
+        },
+        "sentinel_swir": {
+          "dataset": "sentinel_swir",
+          "status": "no_data",
+          "reason": "no cloud-qualified Sentinel-2 observations in the requested window"
+        }
+      }
+    }
+  }
+}

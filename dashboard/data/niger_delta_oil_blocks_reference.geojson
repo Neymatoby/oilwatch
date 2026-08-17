@@ -1,0 +1,33 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "title": "Selected Niger Delta oil blocks and infrastructure reference",
+    "as_of": "2026-08-16",
+    "verification_status": "schematic_reference",
+    "warning": "Polygon coordinates are approximate cartographic envelopes derived from the supplied schematic and public field locations. They are not cadastral or surveyed concession boundaries.",
+    "sources": [
+      {"name":"NUPRC Concession Situation Report (2025-02-01)","url":"https://nuprc.gov.ng/wp-content/uploads/2025/02/NUPRC-Concession-Situation-%40-1-February-2025-1-2.pdf"},
+      {"name":"Shell Nigeria OML 118","url":"https://www.shell.com.ng/"},
+      {"name":"Seplat OMLs 4/38/41","url":"https://www.seplatenergy.com/our-company/our-operations/upstream/omls-4-38-41/"},
+      {"name":"TotalEnergies PML 2/3/4","url":"https://totalenergies.com/company/projects/oil/egina-deep-offshore-nigeria"},
+      {"name":"ExxonMobil Nigeria operations","url":"https://corporate.exxonmobil.com/-/media/global/files/locations/nigeria-operations/publications/executive-briefing-notes-for-exxonmobil-affiliates-in-nigeria.pdf"}
+    ]
+  },
+  "features": [
+    {"type":"Feature","properties":{"kind":"block","id":"OML 118","name":"Bonga Hub","operator":"Shell SNEPCo","zone":"deepwater","facility":"Bonga FPSO","color":"#facc15","logo":"/assets/operators/shell.svg","source_note":"Shell identifies SNEPCo as OML 118 operator."},"geometry":{"type":"Polygon","coordinates":[[[4.35,3.75],[5.05,3.75],[5.05,4.25],[4.35,4.25],[4.35,3.75]]]}},
+    {"type":"Feature","properties":{"kind":"block","id":"OML 127","name":"Agbami Hub","operator":"Chevron Nigeria","zone":"deepwater","facility":"Agbami FPSO","color":"#0284c7","logo":"/assets/operators/chevron.svg","source_note":"NUPRC identifies Agbami with OML 127; the earlier 127/128 composite label has been corrected."},"geometry":{"type":"Polygon","coordinates":[[[4.95,3.45],[5.65,3.45],[5.65,4.05],[4.95,4.05],[4.95,3.45]]]}},
+    {"type":"Feature","properties":{"kind":"block","id":"PML 2/3/4","former_id":"OML 130","name":"Egina & Akpo","operator":"TotalEnergies","zone":"deepwater","facility":"Egina and Akpo FPSOs","color":"#ef4444","logo":"/assets/operators/totalenergies.png","source_note":"TotalEnergies confirms PML 2/3/4, formerly OML 130, with Egina and Akpo in production."},"geometry":{"type":"Polygon","coordinates":[[[6.05,3.35],[6.95,3.35],[6.95,4.05],[6.05,4.05],[6.05,3.35]]]}},
+    {"type":"Feature","properties":{"kind":"block","id":"OML 133","name":"Erha Complex","operator":"ExxonMobil / EEPNL","zone":"deepwater","facility":"Erha FPSO","color":"#dc2626","logo":"/assets/operators/exxonmobil.svg","source_note":"ExxonMobil identifies EEPNL as operator of Erha within OML 133."},"geometry":{"type":"Polygon","coordinates":[[[6.95,3.35],[7.65,3.35],[7.65,4.05],[6.95,4.05],[6.95,3.35]]]}},
+    {"type":"Feature","properties":{"kind":"block","id":"OML 138","name":"Usan Field","operator":"ExxonMobil / EEPNL","zone":"deepwater","facility":"Usan FPSO","color":"#64748b","logo":"/assets/operators/exxonmobil.svg","source_note":"ExxonMobil identifies OML 138 and Usan among its Nigerian deepwater interests."},"geometry":{"type":"Polygon","coordinates":[[[7.65,3.35],[8.35,3.35],[8.35,4.05],[7.65,4.05],[7.65,3.35]]]}},
+    {"type":"Feature","properties":{"kind":"block","id":"OMLs 4, 38 & 41","name":"Oben / Amukpe contract area","operator":"Seplat Energy","zone":"onshore","facility":"Oben Gas Processing Plant","color":"#84cc16","source_note":"Seplat confirms it operates the three-block NEPL/Seplat JV contract area."},"geometry":{"type":"Polygon","coordinates":[[[5.15,5.45],[6.15,5.45],[6.15,6.25],[5.15,6.25],[5.15,5.45]]]}},
+    {"type":"Feature","properties":{"kind":"block","id":"OML 29","name":"Nembe Creek / eastern delta area","operator":"Aiteo Eastern E&P","zone":"swamp","facility":"Nembe Creek Trunk Line area","color":"#0ea5e9","logo":"/assets/operators/aiteo.png","source_note":"NUPRC lists Aiteo Eastern E&P as operator of OML 29."},"geometry":{"type":"Polygon","coordinates":[[[6.45,4.25],[7.05,4.25],[7.05,4.75],[6.45,4.75],[6.45,4.25]]]}},
+    {"type":"Feature","properties":{"kind":"block","id":"OML 28","name":"Gbarain-Ubie area","operator":"Renaissance Africa Energy","zone":"swamp","facility":"Gbarain-Ubie facilities","color":"#facc15","logo":"/assets/operators/renaissance.png","source_note":"Shell completed the SPDC share sale to Renaissance in March 2025; Shell/SPDC is retained only as historical context."},"geometry":{"type":"Polygon","coordinates":[[[5.85,4.75],[6.65,4.75],[6.65,5.35],[5.85,5.35],[5.85,4.75]]]}},
+    {"type":"Feature","properties":{"kind":"block","id":"OMLs 60 & 61","name":"OB-OB Hub area","operator":"Oando Energy Resources","zone":"onshore","facility":"OB-OB Gas Center","color":"#eab308","logo":"/assets/operators/oando.svg","source_note":"Oando completed the NAOC acquisition and assumed operatorship of the OML 60–63 portfolio."},"geometry":{"type":"Polygon","coordinates":[[[6.35,5.35],[7.15,5.35],[7.15,6.15],[6.35,6.15],[6.35,5.35]]]}},
+    {"type":"Feature","properties":{"kind":"block","id":"OML 90","name":"Escravos area","operator":"Chevron Nigeria","zone":"swamp","facility":"Escravos Complex","color":"#0284c7","logo":"/assets/operators/chevron.svg","source_note":"Schematic reference only; verify against the current NUPRC title before regulatory use."},"geometry":{"type":"Polygon","coordinates":[[[4.75,4.65],[5.45,4.65],[5.45,5.35],[4.75,5.35],[4.75,4.65]]]}},
+    {"type":"Feature","properties":{"kind":"pipeline","name":"Western export corridor","product":"crude oil","color":"#ef4444"},"geometry":{"type":"LineString","coordinates":[[5.65,5.85],[5.35,5.35],[5.12,4.92]]}},
+    {"type":"Feature","properties":{"kind":"pipeline","name":"Central export corridor","product":"crude oil","color":"#ef4444"},"geometry":{"type":"LineString","coordinates":[[6.75,5.75],[6.65,5.05],[7.15,4.42]]}},
+    {"type":"Feature","properties":{"kind":"pipeline","name":"Gas interconnect reference","product":"natural gas","color":"#a855f7"},"geometry":{"type":"LineString","coordinates":[[5.65,5.85],[6.35,5.75],[6.75,5.75]]}},
+    {"type":"Feature","properties":{"kind":"terminal","name":"Forcados Terminal","color":"#ef4444"},"geometry":{"type":"Point","coordinates":[5.35,5.35]}},
+    {"type":"Feature","properties":{"kind":"terminal","name":"Bonny Terminal","color":"#ef4444"},"geometry":{"type":"Point","coordinates":[7.15,4.42]}}
+  ]
+}

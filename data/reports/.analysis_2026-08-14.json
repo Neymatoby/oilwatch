@@ -1,0 +1,376 @@
+[
+  {
+    "site": "bonny_island",
+    "name": "Bonny Export Terminal",
+    "lat": 4.4167,
+    "lon": 7.15,
+    "date": "2026-08-14",
+    "datasets": {
+      "modis_thermal": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "landsat_tirs": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "sentinel_swir": {
+        "status": "no_valid_data"
+      }
+    },
+    "data_quality": {
+      "baseline": "provisional_climatology",
+      "alert_confidence": "none",
+      "limitations": [
+        "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+        "No QA-valid thermal pixels were available; no thermal status was assigned."
+      ]
+    },
+    "fires": {
+      "count": 0,
+      "max_frp": 0.0,
+      "max_confidence": 0
+    },
+    "status": "insufficient_data"
+  },
+  {
+    "site": "forcados",
+    "name": "Forcados Offshore Terminal",
+    "lat": 5.1667,
+    "lon": 5.1833,
+    "date": "2026-08-14",
+    "datasets": {
+      "modis_thermal": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "landsat_tirs": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "sentinel_swir": {
+        "status": "no_valid_data"
+      }
+    },
+    "data_quality": {
+      "baseline": "provisional_climatology",
+      "alert_confidence": "none",
+      "limitations": [
+        "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+        "No QA-valid thermal pixels were available; no thermal status was assigned."
+      ]
+    },
+    "fires": {
+      "count": 0,
+      "max_frp": 0.0,
+      "max_confidence": 0
+    },
+    "status": "insufficient_data"
+  },
+  {
+    "site": "escravos",
+    "name": "Escravos Terminal",
+    "lat": 5.6,
+    "lon": 5.2,
+    "date": "2026-08-14",
+    "datasets": {
+      "modis_thermal": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "landsat_tirs": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "sentinel_swir": {
+        "status": "no_valid_data"
+      }
+    },
+    "data_quality": {
+      "baseline": "provisional_climatology",
+      "alert_confidence": "none",
+      "limitations": [
+        "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+        "No QA-valid thermal pixels were available; no thermal status was assigned."
+      ]
+    },
+    "fires": {
+      "count": 7,
+      "max_frp": 1.8799999952316284,
+      "max_confidence": 1
+    },
+    "status": "insufficient_data"
+  },
+  {
+    "site": "brass",
+    "name": "Brass Terminal",
+    "lat": 4.0667,
+    "lon": 6.2833,
+    "date": "2026-08-14",
+    "datasets": {
+      "modis_thermal": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "landsat_tirs": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "sentinel_swir": {
+        "status": "no_valid_data"
+      }
+    },
+    "data_quality": {
+      "baseline": "provisional_climatology",
+      "alert_confidence": "none",
+      "limitations": [
+        "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+        "No QA-valid thermal pixels were available; no thermal status was assigned."
+      ]
+    },
+    "fires": {
+      "count": 0,
+      "max_frp": 0.0,
+      "max_confidence": 0
+    },
+    "status": "insufficient_data"
+  },
+  {
+    "site": "qua_iboe",
+    "name": "Qua Iboe Terminal",
+    "lat": 4.55,
+    "lon": 7.9833,
+    "date": "2026-08-14",
+    "datasets": {
+      "modis_thermal": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "landsat_tirs": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "sentinel_swir": {
+        "status": "no_valid_data"
+      }
+    },
+    "data_quality": {
+      "baseline": "provisional_climatology",
+      "alert_confidence": "none",
+      "limitations": [
+        "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+        "No QA-valid thermal pixels were available; no thermal status was assigned."
+      ]
+    },
+    "fires": {
+      "count": 0,
+      "max_frp": 0.0,
+      "max_confidence": 0
+    },
+    "status": "insufficient_data"
+  },
+  {
+    "site": "port_harcourt",
+    "name": "Port Harcourt Refinery",
+    "lat": 4.76,
+    "lon": 7.1055,
+    "date": "2026-08-14",
+    "datasets": {
+      "modis_thermal": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "landsat_tirs": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "sentinel_swir": {
+        "status": "no_valid_data"
+      }
+    },
+    "data_quality": {
+      "baseline": "provisional_climatology",
+      "alert_confidence": "none",
+      "limitations": [
+        "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+        "No QA-valid thermal pixels were available; no thermal status was assigned."
+      ]
+    },
+    "fires": {
+      "count": 0,
+      "max_frp": 0.0,
+      "max_confidence": 0
+    },
+    "status": "insufficient_data"
+  },
+  {
+    "site": "warri",
+    "name": "Warri Refinery",
+    "lat": 5.5672,
+    "lon": 5.7158,
+    "date": "2026-08-14",
+    "datasets": {
+      "modis_thermal": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "landsat_tirs": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "sentinel_swir": {
+        "status": "no_valid_data"
+      }
+    },
+    "data_quality": {
+      "baseline": "provisional_climatology",
+      "alert_confidence": "none",
+      "limitations": [
+        "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+        "No QA-valid thermal pixels were available; no thermal status was assigned."
+      ]
+    },
+    "fires": {
+      "count": 0,
+      "max_frp": 0.0,
+      "max_confidence": 0
+    },
+    "status": "insufficient_data"
+  },
+  {
+    "site": "kaduna",
+    "name": "Kaduna Refinery",
+    "lat": 10.4104,
+    "lon": 7.4905,
+    "date": "2026-08-14",
+    "datasets": {
+      "modis_thermal": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "landsat_tirs": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "sentinel_swir": {
+        "status": "no_valid_data"
+      }
+    },
+    "data_quality": {
+      "baseline": "provisional_climatology",
+      "alert_confidence": "none",
+      "limitations": [
+        "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+        "No QA-valid thermal pixels were available; no thermal status was assigned."
+      ]
+    },
+    "fires": {
+      "count": 0,
+      "max_frp": 0.0,
+      "max_confidence": 0
+    },
+    "status": "insufficient_data"
+  },
+  {
+    "site": "dangote",
+    "name": "Dangote Refinery",
+    "lat": 6.4587,
+    "lon": 4.0141,
+    "date": "2026-08-14",
+    "datasets": {
+      "modis_thermal": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "landsat_tirs": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "sentinel_swir": {
+        "status": "no_valid_data"
+      }
+    },
+    "data_quality": {
+      "baseline": "provisional_climatology",
+      "alert_confidence": "none",
+      "limitations": [
+        "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+        "No QA-valid thermal pixels were available; no thermal status was assigned."
+      ]
+    },
+    "fires": {
+      "count": 19,
+      "max_frp": 2.9200000762939453,
+      "max_confidence": 1
+    },
+    "status": "insufficient_data"
+  },
+  {
+    "site": "bonga_fpso",
+    "name": "Bonga FPSO (Offshore)",
+    "lat": 4.1,
+    "lon": 4.8,
+    "date": "2026-08-14",
+    "datasets": {
+      "modis_thermal": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "landsat_tirs": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "sentinel_swir": {
+        "status": "no_valid_data"
+      }
+    },
+    "data_quality": {
+      "baseline": "provisional_climatology",
+      "alert_confidence": "none",
+      "limitations": [
+        "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+        "No QA-valid thermal pixels were available; no thermal status was assigned."
+      ]
+    },
+    "fires": {
+      "count": 0,
+      "max_frp": 0.0,
+      "max_confidence": 0
+    },
+    "status": "insufficient_data"
+  },
+  {
+    "site": "agbami_fpso",
+    "name": "Agbami FPSO (Offshore)",
+    "lat": 4.28,
+    "lon": 4.65,
+    "date": "2026-08-14",
+    "datasets": {
+      "modis_thermal": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "landsat_tirs": {
+        "status": "no_valid_pixels",
+        "reason": "All pixels were masked by source QA or failed physical-range validation."
+      },
+      "sentinel_swir": {
+        "status": "no_valid_data"
+      }
+    },
+    "data_quality": {
+      "baseline": "provisional_climatology",
+      "alert_confidence": "none",
+      "limitations": [
+        "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+        "No QA-valid thermal pixels were available; no thermal status was assigned."
+      ]
+    },
+    "fires": {
+      "count": 0,
+      "max_frp": 0.0,
+      "max_confidence": 0
+    },
+    "status": "insufficient_data"
+  }
+]

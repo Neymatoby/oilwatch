@@ -1,0 +1,319 @@
+{
+  "schema_version": "2.0",
+  "timestamp": "2026-08-14T20:52:22Z",
+  "period": {
+    "start": "2026-07-15",
+    "end": "2026-08-14"
+  },
+  "sites": [
+    {
+      "name": "Bonny Export Terminal",
+      "lat": 4.4167,
+      "lon": 7.15,
+      "status": "insufficient_data",
+      "observed_at": "2026-08-14",
+      "thermal": {
+        "mean_lst_celsius": null,
+        "max_lst_celsius": null,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "provisional_climatology",
+        "alert_confidence": "none",
+        "limitations": [
+          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+          "No QA-valid thermal pixels were available; no thermal status was assigned."
+        ]
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": []
+    },
+    {
+      "name": "Forcados Offshore Terminal",
+      "lat": 5.1667,
+      "lon": 5.1833,
+      "status": "insufficient_data",
+      "observed_at": "2026-08-14",
+      "thermal": {
+        "mean_lst_celsius": null,
+        "max_lst_celsius": null,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "provisional_climatology",
+        "alert_confidence": "none",
+        "limitations": [
+          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+          "No QA-valid thermal pixels were available; no thermal status was assigned."
+        ]
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": []
+    },
+    {
+      "name": "Escravos Terminal",
+      "lat": 5.6,
+      "lon": 5.2,
+      "status": "insufficient_data",
+      "observed_at": "2026-08-14",
+      "thermal": {
+        "mean_lst_celsius": null,
+        "max_lst_celsius": null,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "provisional_climatology",
+        "alert_confidence": "none",
+        "limitations": [
+          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+          "No QA-valid thermal pixels were available; no thermal status was assigned."
+        ]
+      },
+      "fires": {
+        "active_count": 7,
+        "max_frp": 1.8799999952316284,
+        "max_confidence": 1
+      },
+      "alerts": [
+        "High fire activity: 7 active fires detected"
+      ]
+    },
+    {
+      "name": "Brass Terminal",
+      "lat": 4.0667,
+      "lon": 6.2833,
+      "status": "insufficient_data",
+      "observed_at": "2026-08-14",
+      "thermal": {
+        "mean_lst_celsius": null,
+        "max_lst_celsius": null,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "provisional_climatology",
+        "alert_confidence": "none",
+        "limitations": [
+          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+          "No QA-valid thermal pixels were available; no thermal status was assigned."
+        ]
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": []
+    },
+    {
+      "name": "Qua Iboe Terminal",
+      "lat": 4.55,
+      "lon": 7.9833,
+      "status": "insufficient_data",
+      "observed_at": "2026-08-14",
+      "thermal": {
+        "mean_lst_celsius": null,
+        "max_lst_celsius": null,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "provisional_climatology",
+        "alert_confidence": "none",
+        "limitations": [
+          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+          "No QA-valid thermal pixels were available; no thermal status was assigned."
+        ]
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": []
+    },
+    {
+      "name": "Port Harcourt Refinery",
+      "lat": 4.76,
+      "lon": 7.1055,
+      "status": "insufficient_data",
+      "observed_at": "2026-08-14",
+      "thermal": {
+        "mean_lst_celsius": null,
+        "max_lst_celsius": null,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "provisional_climatology",
+        "alert_confidence": "none",
+        "limitations": [
+          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+          "No QA-valid thermal pixels were available; no thermal status was assigned."
+        ]
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": []
+    },
+    {
+      "name": "Warri Refinery",
+      "lat": 5.5672,
+      "lon": 5.7158,
+      "status": "insufficient_data",
+      "observed_at": "2026-08-14",
+      "thermal": {
+        "mean_lst_celsius": null,
+        "max_lst_celsius": null,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "provisional_climatology",
+        "alert_confidence": "none",
+        "limitations": [
+          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+          "No QA-valid thermal pixels were available; no thermal status was assigned."
+        ]
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": []
+    },
+    {
+      "name": "Kaduna Refinery",
+      "lat": 10.4104,
+      "lon": 7.4905,
+      "status": "insufficient_data",
+      "observed_at": "2026-08-14",
+      "thermal": {
+        "mean_lst_celsius": null,
+        "max_lst_celsius": null,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "provisional_climatology",
+        "alert_confidence": "none",
+        "limitations": [
+          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+          "No QA-valid thermal pixels were available; no thermal status was assigned."
+        ]
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": []
+    },
+    {
+      "name": "Dangote Refinery",
+      "lat": 6.4587,
+      "lon": 4.0141,
+      "status": "insufficient_data",
+      "observed_at": "2026-08-14",
+      "thermal": {
+        "mean_lst_celsius": null,
+        "max_lst_celsius": null,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "provisional_climatology",
+        "alert_confidence": "none",
+        "limitations": [
+          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+          "No QA-valid thermal pixels were available; no thermal status was assigned."
+        ]
+      },
+      "fires": {
+        "active_count": 19,
+        "max_frp": 2.9200000762939453,
+        "max_confidence": 1
+      },
+      "alerts": [
+        "High fire activity: 19 active fires detected"
+      ]
+    },
+    {
+      "name": "Bonga FPSO (Offshore)",
+      "lat": 4.1,
+      "lon": 4.8,
+      "status": "insufficient_data",
+      "observed_at": "2026-08-14",
+      "thermal": {
+        "mean_lst_celsius": null,
+        "max_lst_celsius": null,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "provisional_climatology",
+        "alert_confidence": "none",
+        "limitations": [
+          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+          "No QA-valid thermal pixels were available; no thermal status was assigned."
+        ]
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": []
+    },
+    {
+      "name": "Agbami FPSO (Offshore)",
+      "lat": 4.28,
+      "lon": 4.65,
+      "status": "insufficient_data",
+      "observed_at": "2026-08-14",
+      "thermal": {
+        "mean_lst_celsius": null,
+        "max_lst_celsius": null,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "provisional_climatology",
+        "alert_confidence": "none",
+        "limitations": [
+          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
+          "No QA-valid thermal pixels were available; no thermal status was assigned."
+        ]
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": []
+    }
+  ],
+  "summary": {
+    "total_sites": 11,
+    "normal": 0,
+    "warning": 0,
+    "critical": 0,
+    "insufficient_data": 11,
+    "total_active_fires": 26
+  }
+}

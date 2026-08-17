@@ -1,0 +1,2324 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "title": "Nigeria oil and gas infrastructure public-reference corridors",
+    "compiled": "2026-08-14",
+    "crs": "EPSG:4326",
+    "geometry_policy": "GEM route geometry is retained verbatim; nodes are public-reference coordinates.",
+    "validation_status": "Routes at >=0.90 confidence have source geometry. Unknown project names/statuses remain explicitly unverified.",
+    "tier_definitions": {
+      "A": "publicly referenced point node",
+      "B": "known public hubs joined by inferred segments",
+      "C": "endpoint-only inferred corridor"
+    },
+    "safety_warning": "Do not use inferred corridors for engineering, excavation, emergency response, navigation, or regulatory decisions.",
+    "source_classes": [
+      "user-supplied master research",
+      "NUPRC/NMDPRA public references",
+      "GEM/OSM candidates pending geometry import"
+    ],
+    "accuracy_target": "90% source/completeness confidence; not positional survey accuracy",
+    "feature_count": 59
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0438",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P0438",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              6.254675,
+              4.977061
+            ],
+            [
+              6.27304,
+              5.204229
+            ],
+            [
+              6.267676,
+              5.298598
+            ],
+            [
+              6.242708,
+              5.338941
+            ],
+            [
+              6.188721,
+              5.373722
+            ],
+            [
+              6.074395,
+              5.421146
+            ],
+            [
+              5.925137,
+              5.490695
+            ],
+            [
+              5.713047,
+              5.574694
+            ],
+            [
+              5.702651,
+              5.723966
+            ],
+            [
+              5.691923,
+              5.869837
+            ],
+            [
+              5.682982,
+              6.038785
+            ],
+            [
+              5.674042,
+              6.184572
+            ],
+            [
+              5.662376,
+              6.304512
+            ],
+            [
+              5.64219,
+              6.372065
+            ],
+            [
+              5.594219,
+              6.409197
+            ],
+            [
+              5.51664,
+              6.461813
+            ],
+            [
+              5.390909,
+              6.506787
+            ],
+            [
+              5.164592,
+              6.591727
+            ],
+            [
+              4.96845,
+              6.661666
+            ],
+            [
+              4.757489,
+              6.723636
+            ],
+            [
+              4.636519,
+              6.731595
+            ],
+            [
+              4.410202,
+              6.731595
+            ],
+            [
+              3.982714,
+              6.706622
+            ],
+            [
+              3.704414,
+              6.704664
+            ],
+            [
+              3.490649,
+              6.704664
+            ],
+            [
+              3.281849,
+              6.717337
+            ]
+          ],
+          [
+            [
+              5.713047,
+              5.574694
+            ],
+            [
+              5.673737,
+              5.582602
+            ],
+            [
+              5.620485,
+              5.603801
+            ],
+            [
+              5.559626,
+              5.637112
+            ],
+            [
+              5.427259,
+              5.668908
+            ],
+            [
+              5.317713,
+              5.667394
+            ],
+            [
+              5.238596,
+              5.641655
+            ],
+            [
+              5.201265,
+              5.611385
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0461",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P0461",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              3.281849,
+              6.717337
+            ],
+            [
+              3.384082,
+              6.455027
+            ],
+            [
+              3.750292,
+              5.397266
+            ],
+            [
+              3.750292,
+              5.2753
+            ],
+            [
+              3.655017,
+              5.193976
+            ],
+            [
+              3.423634,
+              5.099084
+            ],
+            [
+              3.096975,
+              4.99062
+            ],
+            [
+              2.892813,
+              4.963501
+            ],
+            [
+              2.566155,
+              4.90926
+            ],
+            [
+              2.280329,
+              4.855014
+            ],
+            [
+              2.035335,
+              4.814327
+            ],
+            [
+              1.831173,
+              4.787201
+            ],
+            [
+              1.633316,
+              4.758622
+            ],
+            [
+              1.436461,
+              4.719381
+            ],
+            [
+              1.041748,
+              4.624423
+            ],
+            [
+              0.647036,
+              4.543019
+            ],
+            [
+              0.249911,
+              4.476409
+            ],
+            [
+              0.007329,
+              4.434467
+            ],
+            [
+              -0.400994,
+              4.366614
+            ],
+            [
+              -0.714042,
+              4.298754
+            ],
+            [
+              -1.449023,
+              4.135867
+            ],
+            [
+              -1.509054,
+              4.132529
+            ],
+            [
+              -1.567791,
+              4.155311
+            ],
+            [
+              -1.613475,
+              4.191111
+            ],
+            [
+              -1.646107,
+              4.249689
+            ],
+            [
+              -1.665686,
+              4.31477
+            ],
+            [
+              -1.766667,
+              4.916667
+            ]
+          ],
+          [
+            [
+              2.892813,
+              4.963501
+            ],
+            [
+              2.433333,
+              6.366667
+            ]
+          ],
+          [
+            [
+              1.633316,
+              4.758622
+            ],
+            [
+              1.222778,
+              6.131944
+            ]
+          ],
+          [
+            [
+              0.249911,
+              4.476409
+            ],
+            [
+              0.0,
+              5.666667
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0486",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P0486",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            5.204,
+            5.61
+          ],
+          [
+            5.713,
+            5.566
+          ],
+          [
+            5.8995,
+            5.99369
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Oben-Geregu Gas Pipeline",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "operating",
+        "gem_project_id": "P0487",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              5.721690511209991,
+              5.579615333528907
+            ],
+            [
+              5.954788935215454,
+              6.204289210145721
+            ],
+            [
+              6.185145024820855,
+              6.36783993915013
+            ],
+            [
+              6.35516975762484,
+              6.768316419786613
+            ],
+            [
+              6.473090136827605,
+              7.108597263186077
+            ],
+            [
+              6.533421493629021,
+              7.380641178155535
+            ],
+            [
+              6.643114869631591,
+              7.532913117602496
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0488",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P0488",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.6565269,
+            5.3913816
+          ],
+          [
+            5.8995,
+            5.99369
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0489",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P0489",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            8.012,
+            4.547
+          ],
+          [
+            6.6565269,
+            5.3913816
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0490",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P0490",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.608,
+            4.927
+          ],
+          [
+            8.318,
+            5.018
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P1877",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P1877",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.649988209604506,
+            7.543391667989012
+          ],
+          [
+            8.80770710698739,
+            8.09405329165208
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P1878",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P1878",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            5.154702,
+            5.611742
+          ],
+          [
+            5.06358,
+            5.69049
+          ],
+          [
+            4.931694,
+            5.778769
+          ],
+          [
+            4.907714,
+            5.845567
+          ],
+          [
+            4.838174,
+            5.933822
+          ],
+          [
+            4.747052,
+            6.00537
+          ],
+          [
+            4.619961,
+            6.057833
+          ],
+          [
+            4.357987,
+            6.191351
+          ],
+          [
+            4.082224,
+            6.320068
+          ],
+          [
+            3.909572,
+            6.386798
+          ],
+          [
+            3.789076,
+            6.429691
+          ],
+          [
+            3.640403,
+            6.460668
+          ],
+          [
+            3.580455,
+            6.46305
+          ],
+          [
+            3.585251,
+            6.494024
+          ],
+          [
+            3.614026,
+            6.575025
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P1879",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P1879",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            3.615225,
+            6.572643
+          ],
+          [
+            3.641602,
+            6.669111
+          ],
+          [
+            3.642801,
+            6.686974
+          ],
+          [
+            3.567266,
+            6.707217
+          ],
+          [
+            3.416196,
+            6.735795
+          ],
+          [
+            3.35385,
+            6.738176
+          ],
+          [
+            3.314284,
+            6.736986
+          ],
+          [
+            3.275917,
+            6.729841
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P1881",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P1881",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.649988209604506,
+            7.543391667989012
+          ],
+          [
+            6.431390309998804,
+            7.920447640972519
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P1885",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P1885",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.656771098254168,
+            5.391229358840709
+          ],
+          [
+            6.657961697139246,
+            5.08320898475473
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P1887",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P1887",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.68242962286816,
+            4.678397767333637
+          ],
+          [
+            6.779594448147763,
+            4.942555606186712
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P1888",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P1888",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.77899363331469,
+            4.939819231506705
+          ],
+          [
+            7.190551252570926,
+            4.413504828059465
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P1889",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P1889",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.597662,
+            4.654036
+          ],
+          [
+            6.621641,
+            4.611014
+          ],
+          [
+            6.679192,
+            4.577551
+          ],
+          [
+            6.847047,
+            4.51062
+          ],
+          [
+            7.043678,
+            4.438901
+          ],
+          [
+            7.173167,
+            4.407821
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P1892",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P1892",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.656781827090473,
+            5.391229358840709
+          ],
+          [
+            6.779379871421665,
+            4.941401199496428
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P1893",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P1893",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.77899363331469,
+            4.939819231506705
+          ],
+          [
+            7.190551252570926,
+            4.413504828059465
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P2256",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P2256",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            3.3683804,
+            6.5027996
+          ],
+          [
+            3.9471174,
+            7.3711725
+          ],
+          [
+            4.5156164,
+            7.5291285
+          ],
+          [
+            5.1939794,
+            7.2839985
+          ],
+          [
+            5.6515804,
+            7.0659925
+          ],
+          [
+            5.7759844,
+            5.5545046
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P2667",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P2667",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            8.061658008280281,
+            4.661632284425573
+          ],
+          [
+            8.236527337827658,
+            4.807390498402452
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P3340",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "status_not_verified",
+        "gem_project_id": "P3340",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            3.92785869736806,
+            7.375851595478923
+          ],
+          [
+            4.541223491860344,
+            8.479543677660322
+          ],
+          [
+            4.81821305582939,
+            9.224720078296858
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0534",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P0534",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.270947,
+            4.513119
+          ],
+          [
+            6.996045,
+            4.389901
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0612",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P0612",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            5.96,
+            4.69
+          ],
+          [
+            5.919,
+            4.556
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0613",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P0613",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.158,
+            4.424
+          ],
+          [
+            7.1,
+            4.76
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0614",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P0614",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.245,
+            4.302
+          ],
+          [
+            5.35,
+            5.341
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0615",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P0615",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            5.691443,
+            4.851854
+          ],
+          [
+            5.919,
+            4.556
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0616",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P0616",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            8.02,
+            4.1
+          ],
+          [
+            8.012,
+            4.547
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0617",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P0617",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.421,
+            5.714
+          ],
+          [
+            6.245,
+            4.302
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Warri\u2013Kaduna Pipeline",
+        "category": "pipeline",
+        "type": "crude_oil",
+        "status": "public_route_reference",
+        "gem_project_id": "P0618",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              5.716700513736669,
+              5.565933996553611
+            ],
+            [
+              6.029262601374853,
+              6.344976771979191
+            ],
+            [
+              6.264415017049316,
+              7.065851097893528
+            ],
+            [
+              6.239022114996487,
+              7.560040120697749
+            ],
+            [
+              6.747313110324797,
+              7.795585278361784
+            ],
+            [
+              6.783373567903311,
+              7.922797320697555
+            ],
+            [
+              7.174979379301021,
+              9.252793928322262
+            ],
+            [
+              7.400599439158498,
+              10.523175338221222
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0619",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P0619",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.97,
+            4.42
+          ],
+          [
+            8.012,
+            4.547
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0620",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P0620",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.421,
+            5.714
+          ],
+          [
+            5.915,
+            5.266
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0621",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P0621",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.019,
+            4.798
+          ],
+          [
+            7.354,
+            4.633
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0622",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P0622",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            5.915,
+            5.266
+          ],
+          [
+            6.245,
+            4.302
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0623",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P0623",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            7.67,
+            4.24
+          ],
+          [
+            8.012,
+            4.547
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0624",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P0624",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            5.71,
+            4.41
+          ],
+          [
+            5.81,
+            4.29
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0625",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P0625",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            5.667,
+            5.577
+          ],
+          [
+            5.35,
+            5.341
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0626",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P0626",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.651,
+            4.926
+          ],
+          [
+            7.158,
+            4.424
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0627",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P0627",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.651,
+            4.926
+          ],
+          [
+            7.019,
+            4.798
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P0628",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P0628",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            5.919,
+            4.556
+          ],
+          [
+            6.245,
+            4.302
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GEM Nigeria corridor P2257",
+        "category": "pipeline",
+        "type": "pipeline_unspecified_liquid",
+        "status": "status_not_verified",
+        "gem_project_id": "P2257",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              5.506696001,
+              5.759723
+            ],
+            [
+              5.539065,
+              5.601924
+            ]
+          ],
+          [
+            [
+              5.539065,
+              5.601924
+            ],
+            [
+              5.688153,
+              5.59447
+            ]
+          ],
+          [
+            [
+              5.717093,
+              6.046996
+            ],
+            [
+              5.668540001,
+              5.832553
+            ]
+          ],
+          [
+            [
+              5.187053,
+              5.618109
+            ],
+            [
+              5.267976,
+              5.694985
+            ],
+            [
+              5.352944,
+              5.711169
+            ],
+            [
+              5.413635,
+              5.812322
+            ]
+          ],
+          [
+            [
+              5.510281999,
+              5.570334
+            ],
+            [
+              5.539065,
+              5.601924
+            ]
+          ],
+          [
+            [
+              5.021163,
+              5.913475
+            ],
+            [
+              5.098039,
+              5.800184
+            ]
+          ],
+          [
+            [
+              5.057578,
+              5.966074
+            ],
+            [
+              5.098039,
+              5.800184
+            ]
+          ],
+          [
+            [
+              5.098039,
+              5.800184
+            ],
+            [
+              5.187053,
+              5.618109
+            ]
+          ],
+          [
+            [
+              5.373174,
+              5.41985
+            ],
+            [
+              5.510281999,
+              5.570334
+            ]
+          ],
+          [
+            [
+              5.688153,
+              5.59447
+            ],
+            [
+              5.688771,
+              5.588168
+            ]
+          ],
+          [
+            [
+              5.688153,
+              5.59447
+            ],
+            [
+              5.862753,
+              5.58574
+            ],
+            [
+              6.048874001,
+              5.371296
+            ],
+            [
+              6.158118999,
+              5.36725
+            ]
+          ],
+          [
+            [
+              5.668540001,
+              5.832553
+            ],
+            [
+              5.729231999,
+              5.743538
+            ],
+            [
+              5.680679,
+              5.670708
+            ],
+            [
+              5.688153,
+              5.59447
+            ]
+          ],
+          [
+            [
+              5.86331,
+              6.03553
+            ],
+            [
+              5.891075999,
+              5.982259
+            ],
+            [
+              5.668540001,
+              5.832553
+            ]
+          ],
+          [
+            [
+              5.37722,
+              5.703077
+            ],
+            [
+              5.510281999,
+              5.570334
+            ]
+          ],
+          [
+            [
+              5.187053,
+              5.618109
+            ],
+            [
+              5.211397,
+              5.578633
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Zaria\u2013Gusau Products Pipeline",
+        "category": "pipeline",
+        "type": "refined_products",
+        "status": "public_route_reference",
+        "gem_project_id": "P7930",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              7.694751285920063,
+              11.135645398951283
+            ],
+            [
+              6.672608757967396,
+              12.1671080013719
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Lagos\u2013Kano Products Pipeline",
+        "category": "pipeline",
+        "type": "refined_products",
+        "status": "public_route_reference",
+        "gem_project_id": "P7931",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              3.389962577356528,
+              6.41106176106274
+            ],
+            [
+              3.214288943059785,
+              6.829353018691052
+            ],
+            [
+              3.631083253221561,
+              6.848590923544918
+            ],
+            [
+              4.884910763942742,
+              6.754531609689252
+            ],
+            [
+              5.628940275651019,
+              6.342168444935965
+            ],
+            [
+              6.028834609562125,
+              6.295414158141057
+            ],
+            [
+              6.271623754274003,
+              7.065604350030753
+            ],
+            [
+              6.677223175296831,
+              7.537954448137214
+            ],
+            [
+              7.182715447441069,
+              9.255347065567491
+            ],
+            [
+              7.404890927062638,
+              10.522755318897566
+            ],
+            [
+              7.694235737021529,
+              11.135118931385023
+            ],
+            [
+              8.539019245584768,
+              11.99648678567064
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kaduna\u2013Maiduguri Products Pipeline",
+        "category": "pipeline",
+        "type": "refined_products",
+        "status": "public_route_reference",
+        "gem_project_id": "P7932",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              7.405050672721359,
+              10.523093743640004
+            ],
+            [
+              8.87929350834446,
+              9.89167366270351
+            ],
+            [
+              9.85066537137709,
+              10.317262437720103
+            ],
+            [
+              11.171662213334912,
+              10.274898514781171
+            ],
+            [
+              12.191258210461342,
+              10.613649005099205
+            ],
+            [
+              13.159185492358802,
+              11.846821824562028
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ore\u2013Edo/Ekiti Products Pipeline",
+        "category": "pipeline",
+        "type": "refined_products",
+        "status": "public_route_reference",
+        "gem_project_id": "P7934",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              4.885270660896026,
+              6.754332227314933
+            ],
+            [
+              4.827948133396376,
+              7.101686657535367
+            ],
+            [
+              5.227519537882245,
+              7.615824508188268
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ughelli\u2013Forcados Pipeline",
+        "category": "pipeline",
+        "type": "crude_oil",
+        "status": "public_route_reference",
+        "gem_project_id": "P7935",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              5.934230511650071,
+              5.511781957543064
+            ],
+            [
+              5.71670050834075,
+              5.56593399745293
+            ],
+            [
+              5.667763237121392,
+              5.414770601399312
+            ],
+            [
+              5.519215678140029,
+              5.350040805958486
+            ],
+            [
+              5.348530631264737,
+              5.343660557389228
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Port Harcourt\u2013Enugu Products Pipeline",
+        "category": "pipeline",
+        "type": "refined_products",
+        "status": "public_route_reference",
+        "gem_project_id": "P7937",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              7.106438848289599,
+              4.764414767999142
+            ],
+            [
+              7.371297350063173,
+              5.117931730837199
+            ],
+            [
+              7.543713933435015,
+              6.451937372723876
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Enugu\u2013Yola Products Pipeline",
+        "category": "pipeline",
+        "type": "refined_products",
+        "status": "public_route_reference",
+        "gem_project_id": "P7939",
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.9,
+        "source": "Global Energy Monitor pipeline-routes repository",
+        "source_release": "repository snapshot 2026-08-14",
+        "source_url": "https://github.com/GlobalEnergyMonitor/pipeline-routes",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              7.543712858745323,
+              6.451936012049771
+            ],
+            [
+              8.541852389417159,
+              7.714824714824999
+            ],
+            [
+              12.499676042688407,
+              9.210486927966144
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ajaokuta\u2013Kaduna\u2013Kano Gas Pipeline",
+        "short_name": "AKK",
+        "category": "pipeline",
+        "type": "natural_gas",
+        "status": "mainline_welded_precommissioning_in_progress",
+        "status_as_of": "2026-03-31",
+        "length_km": 614,
+        "gem_project_ids": [
+          "P4185",
+          "P1313"
+        ],
+        "geometry_accuracy": "GEM published route geometry",
+        "confidence_score": 0.95,
+        "source": "GEM geometry; NNPC Monthly Report March 2026 status",
+        "source_url": "https://cms1977.nnpcgroup.com/uploads/NNPC_Monthly_Report_March_2026_v1_c7710326d1.pdf",
+        "use_limit": "Public monitoring reference; not surveyed right-of-way"
+      },
+      "geometry": {
+        "type": "GeometryCollection",
+        "geometries": [
+          {
+            "type": "MultiLineString",
+            "coordinates": [
+              [
+                [
+                  8.009291,
+                  4.548843
+                ],
+                [
+                  7.125106,
+                  4.886498
+                ]
+              ],
+              [
+                [
+                  7.125106,
+                  4.886498
+                ],
+                [
+                  7.491902,
+                  5.52455
+                ],
+                [
+                  7.54568,
+                  6.456281
+                ],
+                [
+                  6.641063,
+                  7.537941
+                ],
+                [
+                  7.401924,
+                  9.085473
+                ]
+              ]
+            ]
+          },
+          {
+            "type": "LineString",
+            "coordinates": [
+              [
+                7.401924,
+                9.085473
+              ],
+              [
+                7.421744,
+                10.507018
+              ],
+              [
+                8.534712,
+                11.989088
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Bonny Export Terminal",
+        "category": "terminal",
+        "crude_grade": "Bonny Light",
+        "accuracy_tier": "A_published_node"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.15,
+          4.4167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Forcados Offshore Terminal",
+        "category": "terminal",
+        "crude_grade": "Forcados Blend",
+        "accuracy_tier": "A_published_node"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.1833,
+          5.1667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Brass Terminal",
+        "category": "terminal",
+        "crude_grade": "Brass River",
+        "accuracy_tier": "A_published_node"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.2833,
+          4.0667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Qua Iboe Terminal",
+        "category": "terminal",
+        "crude_grade": "Qua Iboe",
+        "accuracy_tier": "A_published_node"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.9833,
+          4.55
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Escravos Terminal",
+        "category": "terminal",
+        "crude_grade": "Escravos Blend",
+        "accuracy_tier": "A_published_node"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.2,
+          5.6
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Port Harcourt Refinery",
+        "category": "refinery",
+        "capacity_bpd": 210000,
+        "status": "reported_operational",
+        "accuracy_tier": "A_published_node"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.1055,
+          4.76
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Warri Refinery",
+        "category": "refinery",
+        "capacity_bpd": 125000,
+        "status": "reported_operational",
+        "accuracy_tier": "A_published_node"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.7158,
+          5.5672
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kaduna Refinery",
+        "category": "refinery",
+        "capacity_bpd": 110000,
+        "status": "reported_operational",
+        "accuracy_tier": "A_published_node"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.4905,
+          10.4104
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Dangote Refinery",
+        "category": "refinery",
+        "capacity_bpd": 650000,
+        "status": "operational",
+        "accuracy_tier": "A_published_node"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.0141,
+          6.4587
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Mosimi Depot",
+        "category": "depot",
+        "accuracy_tier": "A_public_node"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.836,
+          6.948
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ibadan Depot",
+        "category": "depot",
+        "accuracy_tier": "A_public_node"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.9059,
+          7.3776
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Benin Depot",
+        "category": "depot",
+        "accuracy_tier": "A_public_node"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.63,
+          6.34
+        ]
+      }
+    }
+  ]
+}

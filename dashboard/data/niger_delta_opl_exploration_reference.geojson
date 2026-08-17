@@ -1,0 +1,7 @@
+{
+  "type":"FeatureCollection",
+  "metadata":{"title":"Niger Delta OPL exploration reference","as_of":"2026-08-16","verification_status":"schematic_reference","warning":"Approximate display geometry only. Confirm current conversion/title status with NUPRC before regulatory use."},
+  "features":[
+    {"type":"Feature","properties":{"kind":"exploration","id":"OPL 245","name":"Zabazaba / Etan prospect area","operator":"Eni / Shell consortium (historical reference)","zone":"deepwater","color":"#a855f7","source_note":"OPL 245 is an exploration/prospecting title. Eni reported a March 2026 settlement concerning conversion of the licence; the current title must be confirmed against NUPRC records."},"geometry":{"type":"Polygon","coordinates":[[[5.45,3.2],[6.05,3.2],[6.05,3.65],[5.45,3.65],[5.45,3.2]]]}}
+  ]
+}
