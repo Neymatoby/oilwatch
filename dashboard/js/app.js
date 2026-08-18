@@ -128,6 +128,7 @@
         map3d: null,
         googleMap: null,
         googleMapsPromise: null,
+        googleSyncBound: false,
         is3d: false,
         chart: null,
         elevationChart: null,
@@ -404,7 +405,7 @@
         }
 
         document.getElementById('btnMap3d')?.addEventListener('click', toggle3dMap);
-        document.getElementById('btnGoogleStreetView')?.addEventListener('click', showGoogleMap);
+        document.getElementById('btnGoogleStreetView')?.addEventListener('click', toggleGooglePegman);
         document.getElementById('btnResetPanels')?.addEventListener('click', resetPanelWorkspace);
         document.getElementById('btnPrintMap')?.addEventListener('click', printCartographicMap);
         document.getElementById('btnElevation')?.addEventListener('click', toggleElevationDrawing);
@@ -511,6 +512,13 @@
                 state.googleMap.setCenter({ lat:Number(centre.lat), lng:Number(centre.lng) });
                 maps.event.trigger(state.googleMap, 'resize');
             }
+            if (!state.googleSyncBound && state.map) {
+                state.googleSyncBound = true;
+                state.map.on('move zoom', () => {
+                    if (!state.googleMap || !document.getElementById('mapContainer')?.classList.contains('google-map-active')) return;
+                    const current = state.map.getCenter(); state.googleMap.setCenter({ lat:current.lat, lng:current.lng }); state.googleMap.setZoom(state.map.getZoom());
+                });
+            }
             status.hidden = true;
         } catch (error) {
             status.hidden = false; status.textContent = error.message;
@@ -518,10 +526,26 @@
         }
     }
 
+    async function toggleGooglePegman() {
+        const mapContainer = document.getElementById('mapContainer');
+        if (!mapContainer.classList.contains('google-map-active')) await showGoogleMap();
+        if (!state.googleMap) return;
+        const entering = !mapContainer.classList.contains('google-pegman-mode');
+        mapContainer.classList.toggle('google-pegman-mode', entering);
+        const button = document.getElementById('btnGoogleStreetView');
+        if (button) button.title = entering ? 'Return to OilWatch operational overlays' : 'Open native Google Pegman';
+        if (!entering) {
+            const centre = state.googleMap.getCenter();
+            if (centre) state.map?.setView([centre.lat(), centre.lng()], state.googleMap.getZoom(), { animate:false });
+            state.googleMap.getStreetView()?.setVisible(false);
+        }
+    }
+
     function hideGoogleMap() {
         document.getElementById('googleMap').hidden = true;
         document.getElementById('googleMapStatus').hidden = true;
         document.getElementById('mapContainer')?.classList.remove('google-map-active');
+        document.getElementById('mapContainer')?.classList.remove('google-pegman-mode');
         document.getElementById('btnGoogleStreetView')?.classList.remove('map-mode-btn--active');
     }
 

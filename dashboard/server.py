@@ -49,6 +49,7 @@ DATA_DIR = DASHBOARD_DIR.parent / "data" / "reports"
 DOWNLOADS_DIR = DASHBOARD_DIR.parent / "data" / "downloads"
 TILE_CACHE_TTL = 3600  # 1 hour in seconds
 
+
 logger = logging.getLogger("oilwatch.server")
 logging.basicConfig(level=logging.INFO, format="  [%(levelname)s] %(message)s")
 
