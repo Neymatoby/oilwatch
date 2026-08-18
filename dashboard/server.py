@@ -486,7 +486,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         frame_ancestors = "*" if "*" in configured else " ".join(["'self'", *configured])
         self.send_header("Content-Security-Policy", "; ".join([
             "default-src 'self'",
-            "script-src 'self' https://unpkg.com https://cdn.jsdelivr.net",
+            "script-src 'self' https://unpkg.com https://cdn.jsdelivr.net https://maps.googleapis.com https://maps.gstatic.com",
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com",
             "font-src 'self' data: https://fonts.gstatic.com",
             "img-src 'self' data: blob: https:",
@@ -498,7 +498,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             f"frame-ancestors {frame_ancestors}",
         ]))
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), browsing-topics=()")
         self.send_header("Cross-Origin-Resource-Policy", "same-site")
         if not configured:

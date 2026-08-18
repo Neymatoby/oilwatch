@@ -126,6 +126,8 @@
     const state = {
         map: null,
         map3d: null,
+        googleMap: null,
+        googleMapsPromise: null,
         is3d: false,
         chart: null,
         elevationChart: null,
@@ -402,8 +404,7 @@
         }
 
         document.getElementById('btnMap3d')?.addEventListener('click', toggle3dMap);
-        document.getElementById('btnStreetLevel')?.addEventListener('click', beginStreetLevelSelection);
-        document.getElementById('btnStreetLevelClose')?.addEventListener('click', closeStreetLevel);
+        document.getElementById('btnGoogleStreetView')?.addEventListener('click', showGoogleMap);
         document.getElementById('btnResetPanels')?.addEventListener('click', resetPanelWorkspace);
         document.getElementById('btnPrintMap')?.addEventListener('click', printCartographicMap);
         document.getElementById('btnElevation')?.addEventListener('click', toggleElevationDrawing);
@@ -458,6 +459,67 @@
             document.getElementById(button.dataset.paneTarget)?.scrollIntoView({ behavior:'smooth', block:'start' });
         }));
         window.lucide?.createIcons();
+    }
+
+    function requestGoogleMapsKey() {
+        let key = '';
+        try { key = localStorage.getItem('oilwatch:google-maps-browser-key') || ''; } catch (_) {}
+        if (key) return key;
+        key = window.prompt('Paste the restricted OilWatch Google Maps browser key. It will stay in this browser and will not be committed to Git.')?.trim() || '';
+        if (key) {
+            try { localStorage.setItem('oilwatch:google-maps-browser-key', key); } catch (_) {}
+        }
+        return key;
+    }
+
+    function loadGoogleMapsApi() {
+        if (window.google?.maps) return Promise.resolve(window.google.maps);
+        if (state.googleMapsPromise) return state.googleMapsPromise;
+        const key = requestGoogleMapsKey();
+        if (!key) return Promise.reject(new Error('A restricted Google Maps browser key is required.'));
+        state.googleMapsPromise = new Promise((resolve, reject) => {
+            const callback = `oilwatchGoogleMapsReady_${Date.now()}`;
+            window[callback] = () => { delete window[callback]; resolve(window.google.maps); };
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&callback=${callback}&v=weekly&loading=async`;
+            script.onerror = () => { delete window[callback]; state.googleMapsPromise = null; reject(new Error('Google Maps could not load. Check the key, billing and website restriction.')); };
+            document.head.appendChild(script);
+        });
+        return state.googleMapsPromise;
+    }
+
+    async function showGoogleMap() {
+        const container = document.getElementById('googleMap'), status = document.getElementById('googleMapStatus'), select = document.getElementById('basemapSelect');
+        status.hidden = false; status.textContent = 'Loading Google Satellite and Pegman…';
+        try {
+            const maps = await loadGoogleMapsApi(), centre = state.map?.getCenter() || { lat:6.5, lng:7.5 };
+            container.hidden = false;
+            document.getElementById('mapContainer')?.classList.add('google-map-active');
+            document.getElementById('btnGoogleStreetView')?.classList.add('map-mode-btn--active');
+            if (select) select.value = 'google';
+            if (!state.googleMap) {
+                state.googleMap = new maps.Map(container, {
+                    center:{ lat:Number(centre.lat), lng:Number(centre.lng) }, zoom:Math.max(8, state.map?.getZoom() || 8), mapTypeId:'hybrid',
+                    streetViewControl:true, mapTypeControl:true, fullscreenControl:true, scaleControl:true,
+                    gestureHandling:'greedy', clickableIcons:true,
+                });
+            } else {
+                state.googleMap.setCenter({ lat:Number(centre.lat), lng:Number(centre.lng) });
+                maps.event.trigger(state.googleMap, 'resize');
+            }
+            status.hidden = true;
+        } catch (error) {
+            status.hidden = false; status.textContent = error.message;
+            if (select) select.value = 'street';
+        }
+    }
+
+    function hideGoogleMap() {
+        document.getElementById('googleMap').hidden = true;
+        document.getElementById('googleMapStatus').hidden = true;
+        document.getElementById('mapContainer')?.classList.remove('google-map-active');
+        document.getElementById('btnGoogleStreetView')?.classList.remove('map-mode-btn--active');
     }
 
     function beginStreetLevelSelection() {
@@ -1231,6 +1293,8 @@
     }
 
     function selectBasemap(value) {
+        if (value === 'google') { showGoogleMap(); return; }
+        hideGoogleMap();
         if (value === 'streetlevel') {
             activateBaseLayer(state.baseLayers.OpenStreetMap);
             const select = document.getElementById('basemapSelect'); if (select) select.value = 'streetlevel';

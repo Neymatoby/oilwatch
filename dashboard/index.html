@@ -167,7 +167,7 @@
                     <select id="mapFocus"><option value="nigeria">Nigeria</option><option value="delta">Niger Delta</option><option value="akk">AKK corridor</option><option value="offshore">Offshore assets</option></select>
                 </label>
                 <label class="sidecar__field">Basemap
-                    <select id="basemapSelect"><option value="dark" selected>Dark map</option><option value="street">OpenStreetMap</option><option value="streetlevel">Street Level + KartaView</option><option value="recent">Best-clear Sentinel-2</option></select>
+                    <select id="basemapSelect"><option value="dark" selected>Dark map</option><option value="street">OpenStreetMap</option><option value="google">Google Satellite + Pegman</option><option value="recent">Best-clear Sentinel-2</option></select>
                 </label>
                 <div class="sidecar__section-title">Operational layers</div>
                 <label class="layer-row"><input type="checkbox" data-layer="Confirmed active pipelines" checked><i data-lucide="activity"></i><span>Confirmed active pipelines</span></label>
@@ -195,7 +195,7 @@
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
                             </button>
                             <button class="map-mode-btn" id="btnMap3d" title="Toggle terrain view">3D Earth</button>
-                            <button class="map-mode-btn" id="btnStreetLevel" title="Click a location for street-level detail"><i data-lucide="scan-line"></i> Street Level</button>
+                            <button class="map-mode-btn" id="btnGoogleStreetView" title="Open Google Satellite with native Pegman"><i data-lucide="scan-line"></i> Pegman</button>
                             <button class="map-mode-btn" id="btnElevation" title="Draw a line and double-click to generate an elevation profile"><i data-lucide="chart-no-axes-column-increasing"></i> Elevation</button>
                             <button class="map-mode-btn" id="btnResetPanels" title="Restore panel positions"><i data-lucide="layout-dashboard"></i> Reset panels</button>
                             <button class="map-mode-btn" id="btnDataDrawer" title="Toggle asset inspector"><i data-lucide="panel-right"></i></button>
@@ -212,11 +212,8 @@
                         <div class="cartographic-print-title"><img src="assets/ng-energy-map-logo.svg" alt=""><div><strong>Nigeria Niger Delta Energy Concessions</strong><span>Operational reference map · current viewport</span></div><time id="printMapDate"></time></div>
                         <div id="map"></div>
                         <div id="map3d" hidden></div>
-                        <section class="street-level-panel" id="streetLevelPanel" hidden>
-                            <header><div><strong>KartaView · Open Street Imagery</strong><span id="streetLevelStatus">Select a location</span></div><button class="btn-icon" id="btnStreetLevelClose" aria-label="Close street imagery"><i data-lucide="x"></i></button></header>
-                            <div class="street-level-panel__body"><img id="streetLevelImage" alt="Crowdsourced street-level view" hidden><div id="streetLevelEmpty">Click Street Level, then click anywhere on the map.</div></div>
-                            <footer><span>Community imagery may not cover every road.</span><a id="streetLevelSource" href="https://kartaview.org/map" target="_blank" rel="noopener">Open in KartaView</a></footer>
-                        </section>
+                        <div id="googleMap" hidden aria-label="Google satellite map with Street View"></div>
+                        <div class="google-map-status" id="googleMapStatus" hidden>Loading Google Satellite and Pegman…</div>
                         <section class="thermal-buffer" id="thermalBuffer" hidden>
                             <div class="thermal-buffer__header">
                                 <div><strong id="thermalPanelTitle">Thermal Buffer</strong><span id="thermalPanelSubtitle">Fire-energy screening inside a selected region</span></div>
