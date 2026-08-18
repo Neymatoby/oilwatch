@@ -464,18 +464,21 @@
     function requestGoogleMapsKey() {
         let key = '';
         try { key = localStorage.getItem('oilwatch:google-maps-browser-key') || ''; } catch (_) {}
-        if (key) return key;
-        key = window.prompt('Paste the restricted OilWatch Google Maps browser key. It will stay in this browser and will not be committed to Git.')?.trim() || '';
-        if (key) {
-            try { localStorage.setItem('oilwatch:google-maps-browser-key', key); } catch (_) {}
-        }
-        return key;
+        if (key) return Promise.resolve(key);
+        return new Promise(resolve => {
+            const dialog = document.getElementById('googleKeyDialog'), input = document.getElementById('googleKeyInput'), error = document.getElementById('googleKeyError'), save = document.getElementById('btnGoogleKeySave'), cancel = document.getElementById('btnGoogleKeyCancel');
+            dialog.hidden = false; error.textContent = ''; input.value = '';
+            requestAnimationFrame(() => input.focus());
+            const finish = value => { dialog.hidden = true; save.onclick = null; cancel.onclick = null; input.onkeydown = null; resolve(value); };
+            const submit = () => { const value = input.value.trim(); if (!/^AIza[\w-]{20,}$/.test(value)) { error.textContent = 'Enter the complete restricted Google Maps browser key.'; return; } try { localStorage.setItem('oilwatch:google-maps-browser-key', value); } catch (_) {} finish(value); };
+            save.onclick = submit; cancel.onclick = () => finish(''); input.onkeydown = event => { if (event.key === 'Enter') submit(); if (event.key === 'Escape') finish(''); };
+        });
     }
 
-    function loadGoogleMapsApi() {
+    async function loadGoogleMapsApi() {
         if (window.google?.maps) return Promise.resolve(window.google.maps);
         if (state.googleMapsPromise) return state.googleMapsPromise;
-        const key = requestGoogleMapsKey();
+        const key = await requestGoogleMapsKey();
         if (!key) return Promise.reject(new Error('A restricted Google Maps browser key is required.'));
         state.googleMapsPromise = new Promise((resolve, reject) => {
             const callback = `oilwatchGoogleMapsReady_${Date.now()}`;

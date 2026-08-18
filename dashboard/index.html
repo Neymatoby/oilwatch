@@ -214,6 +214,9 @@
                         <div id="map3d" hidden></div>
                         <div id="googleMap" hidden aria-label="Google satellite map with Street View"></div>
                         <div class="google-map-status" id="googleMapStatus" hidden>Loading Google Satellite and Pegman…</div>
+                        <section class="google-key-dialog" id="googleKeyDialog" hidden role="dialog" aria-modal="true" aria-labelledby="googleKeyTitle">
+                            <div class="google-key-dialog__card"><h3 id="googleKeyTitle">Connect Google Maps</h3><p>Paste the restricted OilWatch browser key. It stays in this browser and is never committed to Git.</p><label>Restricted API key<input id="googleKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…"></label><small id="googleKeyError"></small><div><button type="button" id="btnGoogleKeyCancel">Cancel</button><button type="button" id="btnGoogleKeySave">Connect Google Maps</button></div></div>
+                        </section>
                         <section class="thermal-buffer" id="thermalBuffer" hidden>
                             <div class="thermal-buffer__header">
                                 <div><strong id="thermalPanelTitle">Thermal Buffer</strong><span id="thermalPanelSubtitle">Fire-energy screening inside a selected region</span></div>
