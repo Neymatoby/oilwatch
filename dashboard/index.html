@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css?v=5.6.0">
 
     <!-- App CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20260902-sen2sr-zoom">
 </head>
 <body class="layers-collapsed data-collapsed">
     <!-- Ambient background effects -->
@@ -40,6 +40,7 @@
         <button class="workbench-menu" data-workbench-action="layers"><i data-lucide="layers-3"></i>Layers</button>
         <button class="workbench-menu" data-workbench-action="elevation"><i data-lucide="chart-no-axes-column-increasing"></i>Elevation</button>
         <button class="workbench-menu" data-workbench-action="thermal"><i data-lucide="scan"></i>Thermal Buffer</button>
+        <button class="workbench-menu" id="btnAmfatCompare" title="Swipe between original Sentinel-2 and SEN2SRLite ×4 enhancement"><i data-lucide="scan-search"></i>AI Compare</button>
         <button class="workbench-menu" data-workbench-action="tools"><i data-lucide="ruler"></i>Tools</button>
         <button class="workbench-menu" data-workbench-action="earth"><i data-lucide="globe-2"></i>3D Earth</button>
         <button class="workbench-menu workbench-menu--print" id="btnPrintMap"><i data-lucide="file-down"></i>Download PDF</button>
@@ -167,7 +168,10 @@
                     <select id="mapFocus"><option value="nigeria">Nigeria</option><option value="delta">Niger Delta</option><option value="akk">AKK corridor</option><option value="offshore">Offshore assets</option></select>
                 </label>
                 <label class="sidecar__field">Basemap
-                    <select id="basemapSelect"><option value="dark" selected>Dark map</option><option value="street">OpenStreetMap</option><option value="google">Google Satellite + Pegman</option><option value="recent">Best-clear Sentinel-2</option></select>
+                    <select id="basemapSelect"><option value="recent" selected>Best-clear Sentinel-2</option><option value="street">OpenStreetMap</option><option value="google_satellite">Google Satellite</option><option value="google">Google Satellite + Pegman</option><option value="planet">Planet latest mosaic</option></select>
+                </label>
+                <label class="sidecar__field">Feature Font Scale
+                    <select id="sidecarFontScale"><option value="compact">Compact (85%)</option><option value="normal" selected>Standard (100%)</option><option value="large">Large (135%)</option><option value="xlarge">Extra Large (170%)</option></select>
                 </label>
                 <div class="sidecar__section-title">Operational layers</div>
                 <label class="layer-row"><input type="checkbox" data-layer="Confirmed active pipelines" checked><i data-lucide="activity"></i><span>Confirmed active pipelines</span></label>
@@ -211,11 +215,40 @@
                     <div class="map-container" id="mapContainer">
                         <div class="cartographic-print-title"><img src="assets/ng-energy-map-logo.svg" alt=""><div><strong>Nigeria Niger Delta Energy Concessions</strong><span>Operational reference map · current viewport</span></div><time id="printMapDate"></time></div>
                         <div id="map"></div>
+                        <section class="amfat-compare" id="amfatCompare" hidden aria-label="SEN2SRLite AI comparison">
+                            <header><div><strong>SEN2SRLite RGBN ×4</strong><span id="amfatAvailability">Checking model availability…</span></div><button type="button" id="btnAmfatClose" aria-label="Close AI comparison">×</button></header>
+                            <label><span>Original 10 m</span><input id="amfatBlend" type="range" min="0" max="100" value="50"><span>AI ×4</span></label>
+                            <output id="amfatBlendValue">Swipe divider · 50%</output>
+                            <p>Display-only reconstruction. Fine details may be synthetic. Measurements, alerts and evidence continue to use the original 10 m source.</p>
+                        </section>
+                        <div class="amfat-swipe-line" id="amfatSwipeLine" hidden><span>AI ×4</span></div>
+                        <div class="map-zoom-readout" id="mapZoomReadout" aria-live="polite">Zoom --</div>
                         <div id="map3d" hidden></div>
                         <div id="googleMap" hidden aria-label="Google satellite map with Street View"></div>
+                        <div class="streetview-hud" id="streetViewHud" hidden>
+                            <div class="streetview-hud__info">
+                                <i data-lucide="camera"></i>
+                                <span id="streetViewTitle">Google Street View</span>
+                            </div>
+                            <div class="streetview-hud__actions">
+                                <button type="button" class="btn-exit-streetview" id="btnExitStreetView"><i data-lucide="x"></i> Exit Street View</button>
+                            </div>
+                        </div>
                         <div class="google-map-status" id="googleMapStatus" hidden>Loading Google Satellite and Pegman…</div>
                         <section class="google-key-dialog" id="googleKeyDialog" hidden role="dialog" aria-modal="true" aria-labelledby="googleKeyTitle">
-                            <div class="google-key-dialog__card"><h3 id="googleKeyTitle">Connect Google Maps</h3><p>Paste the restricted OilWatch browser key. It stays in this browser and is never committed to Git.</p><label>Restricted API key<input id="googleKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…"></label><small id="googleKeyError"></small><div><button type="button" id="btnGoogleKeyCancel">Cancel</button><button type="button" id="btnGoogleKeySave">Connect Google Maps</button></div></div>
+                            <div class="google-key-dialog__card">
+                                <h3 id="googleKeyTitle">Connect Google Maps & Pegman</h3>
+                                <p>Paste your Google Maps JavaScript API key below to activate Google Satellite, native Pegman, and Street View 360° panoramas. The key stays securely in your browser storage.</p>
+                                <label>Google Maps API Key
+                                    <input id="googleKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="AIzaSy...">
+                                </label>
+                                <small id="googleKeyError"></small>
+                                <div class="google-key-dialog__buttons">
+                                    <button type="button" id="btnGoogleKeyClear" title="Clear stored API key">Clear Key</button>
+                                    <button type="button" id="btnGoogleKeyCancel">Cancel</button>
+                                    <button type="button" id="btnGoogleKeySave">Connect & Launch</button>
+                                </div>
+                            </div>
                         </section>
                         <section class="thermal-buffer" id="thermalBuffer" hidden>
                             <div class="thermal-buffer__header">
@@ -242,6 +275,39 @@
                                     <label><span>Observation</span><input type="color" data-zone-color="observation" value="#2563eb"><input type="number" data-zone-radius="observation" value="2.5" min="0.1" step="0.1" aria-label="Observation radius multiplier"></label>
                                     <label><span>Planned safe</span><input type="color" data-zone-color="safe" value="#16a34a"><input type="number" data-zone-radius="safe" value="3" min="0.1" step="0.1" aria-label="Safe-zone radius multiplier"></label>
                                     <label class="mission-zones__opacity"><span>Fill opacity</span><input id="zoneOpacity" type="range" min="0.04" max="0.35" step="0.01" value="0.14"><output id="zoneOpacityValue">14%</output></label>
+                                </div>
+                            </details>
+                            <details class="mission-zones tools-only" open>
+                                <summary>Line & Annotation Symbology</summary>
+                                <div class="mission-zones__grid">
+                                    <label><span>Line Style</span>
+                                        <select id="toolLinePattern">
+                                            <option value="solid" selected>Solid Line</option>
+                                            <option value="dashed">Dashed (10, 6)</option>
+                                            <option value="dotted">Dotted (3, 6)</option>
+                                            <option value="dashdot">Dash-Dot (12, 4, 3, 4)</option>
+                                        </select>
+                                    </label>
+                                    <label><span>Line Thickness</span>
+                                        <select id="toolLineWidth">
+                                            <option value="2">2 px · Thin</option>
+                                            <option value="4" selected>4 px · Medium</option>
+                                            <option value="6">6 px · Thick</option>
+                                            <option value="8">8 px · Extra Thick</option>
+                                            <option value="12">12 px · Wide Corridor</option>
+                                        </select>
+                                    </label>
+                                    <label><span>Line Color</span>
+                                        <input type="color" id="toolLineColor" value="#f59e0b">
+                                    </label>
+                                    <label><span>Symbology Font Scale</span>
+                                        <select id="toolsFontScale">
+                                            <option value="compact">Compact (85%)</option>
+                                            <option value="normal" selected>Standard (100%)</option>
+                                            <option value="large">Large (135%)</option>
+                                            <option value="xlarge">Extra Large (170%)</option>
+                                        </select>
+                                    </label>
                                 </div>
                             </details>
                             <div class="thermal-buffer__results thermal-analysis-only" id="thermalResults"><div class="thermal-empty">No area selected.</div></div>
@@ -389,6 +455,6 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <!-- App JS -->
-    <script src="js/app.js"></script>
+    <script src="js/app.js?v=20260902-sen2sr-z16-fix"></script>
 </body>
 </html>

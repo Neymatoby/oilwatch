@@ -14,19 +14,47 @@ Available modules
 
 from __future__ import annotations
 
-from datasets import landsat_tirs, modis_thermal, sentinel_swir, viirs
+import logging
 
-DATASETS: dict[str, object] = {
-    "viirs": viirs,
-    "modis_thermal": modis_thermal,
-    "landsat_tirs": landsat_tirs,
-    "sentinel_swir": sentinel_swir,
-}
+logger = logging.getLogger(__name__)
+
+DATASETS: dict[str, object] = {}
+
+try:
+    from datasets import sentinel_leak
+    DATASETS["sentinel_leak"] = sentinel_leak
+except Exception as e:
+    logger.debug("Could not import sentinel_leak: %s", e)
+
+try:
+    from datasets import sentinel_swir
+    DATASETS["sentinel_swir"] = sentinel_swir
+except Exception as e:
+    logger.debug("Could not import sentinel_swir: %s", e)
+
+try:
+    from datasets import modis_thermal
+    DATASETS["modis_thermal"] = modis_thermal
+except Exception as e:
+    logger.debug("Could not import modis_thermal: %s", e)
+
+try:
+    from datasets import landsat_tirs
+    DATASETS["landsat_tirs"] = landsat_tirs
+except Exception as e:
+    logger.debug("Could not import landsat_tirs: %s", e)
+
+try:
+    from datasets import viirs
+    DATASETS["viirs"] = viirs
+except Exception as e:
+    logger.debug("Could not import viirs (requires pandas): %s", e)
 
 __all__ = [
-    "viirs",
+    "sentinel_leak",
+    "sentinel_swir",
     "modis_thermal",
     "landsat_tirs",
-    "sentinel_swir",
+    "viirs",
     "DATASETS",
 ]

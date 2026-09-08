@@ -4,10 +4,16 @@ OilWatch Nigeria is a browser-based geospatial monitoring, incident-planning, an
 
 > The application is a decision-support system. A satellite heat signature, vegetation anomaly, or SAR dark return is not proof of flaring, leakage, bunkering, equipment failure, or an environmental incident. Findings require qualified human and field verification.
 
-## Main capabilities
+## Planned enhancements and Codex handoff
+
+The [OilWatch enhancement brief](OILWATCH_ENHANCEMENT_BRIEF.md) preserves the consolidated voice-note requirements saved on 8 September 2026. It specifies the animated opening globe and satellites, terrain-following pipeline objects, separate 3D clouds and cloud-minimized 2D imagery, discoloration monitoring, 10/15/50/100 metre observation buffers, and buffer-focused AI comparison slider.
+
+These are planned additions, not a statement of completed functionality. Developers and Codex should follow the brief's staged implementation and acceptance criteria while preserving the working application. The separate store, inventory, security, and clearance application is outside this project's scope.
+
+## Current capabilities
 
 - Interactive 2D Leaflet map and 3D Earth view.
-- Dark reference map, OpenStreetMap, and authenticated best-clear Sentinel-2 imagery.
+- OpenStreetMap reference mapping and authenticated best-clear Sentinel-2 imagery.
 - Live rolling seven-day VIIRS fire layer with recent-fire animation.
 - Thermal Buffer analysis for circles, rights-of-way/corridors, rectangles, and freehand regions.
 - All fires in an analyzed region remain visible; only the highest and lowest fire radiative power values receive permanent MW labels.
@@ -19,6 +25,7 @@ OilWatch Nigeria is a browser-based geospatial monitoring, incident-planning, an
 - Current-map PDF download, CSV thermal export, GeoJSON thermal export, and elevation-profile CSV export.
 - Embeddable mode and a small browser API for approved host systems.
 - Offline/fallback operation when Google Earth Engine is unavailable.
+- Optional Planet Basemaps XYZ imagery through a server-side credential proxy.
 
 ## User interface
 
@@ -55,7 +62,6 @@ The application currently uses or references:
 - Google Earth Engine for Sentinel-2, Landsat 8/9, vegetation, temperature, and Sentinel-1 screening layers.
 - NASA/NOAA VIIRS fire and thermal observations, including an ArcGIS-hosted rolling service used by browser workflows.
 - OpenStreetMap and Nominatim for reference mapping and approximate named-location lookup.
-- CARTO Dark Matter for the tokenless dark basemap.
 - NUPRC publications for rig and OML tenure records.
 - World Bank/NOAA flare references.
 - Public operator and infrastructure publications documented in the local datasets.
@@ -171,6 +177,21 @@ Use `python run.py --help` and the individual subcommand help options for the co
 ## Configuration and secrets
 
 Keep secrets in the environment or a production secrets manager. Never commit `.env`, service-account keys, Earth Engine credentials, API tokens, or private keys. The repository `.gitignore` excludes common credential filenames and local runtime packages.
+
+To enable an entitled Planet Basemaps mosaic, add these values to the local `.env` file and restart the dashboard:
+
+```dotenv
+PLANET_API_KEY=your_planet_api_key
+PLANET_MOSAIC_NAME=your_entitled_mosaic_name
+```
+
+The browser receives only local `/api/planet/tiles/...` URLs; the dashboard server adds the Planet credential upstream. “Latest” means the acquisition cadence of the selected Planet mosaic, not a continuous live camera feed.
+
+### Licensed SEN2SRLite enhancement
+
+The map includes an **AI Compare** swipe control backed by ESAOpenSR's pretrained `SEN2SRLite NonReference_RGBN_x4` model. It consumes the best-clear Sentinel-2 L2A B04/B03/B02/B08 reflectance streams and reconstructs a ×4 display layer. The model and repository are CC0-1.0 licensed.
+
+This feature is display-only: its nominal 2.5 m output pixel spacing does not constitute observed 2.5 m ground resolution. Measurements, alerts, and evidence continue to use the original 10 m Sentinel-2 data. Runtime details are in [`dashboard/AMFAT_SETUP.md`](dashboard/AMFAT_SETUP.md); the legacy API path remains `/api/amfat/...` for frontend compatibility.
 
 Important deployment setting:
 

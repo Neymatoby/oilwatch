@@ -22,3 +22,12 @@ output/
 .mypy_cache/
 .DS_Store
 Thumbs.db
+.sen2sr-venv/
+models/SEN2SRLite_RGBN/
+tmp/sen2sr_tiles/
+
+# Local backups and newly generated acquisitions
+*.bak
+data/downloads/
+.env.*
+!.env.example

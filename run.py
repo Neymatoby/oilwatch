@@ -188,34 +188,65 @@ def _cmd_daily(args: argparse.Namespace) -> None:
 
 
 def _cmd_dashboard(args: argparse.Namespace) -> None:
-    """Launch a simple HTTP server to serve the latest report."""
-    import config as cfg
+    """Launch the full dashboard and initialize Earth Engine automatically."""
+    from dashboard import server as dashboard_server
 
     port = args.port
-    report_dir = cfg.REPORT_DIR
-
-    latest = report_dir / "latest.json"
-    if latest.exists():
-        print(f"📊  latest.json found ({latest.stat().st_size} bytes)")
+    print(f"🌐  Starting OilWatch dashboard on http://localhost:{port}")
+    print("    Checking Google Earth Engine credentials...")
+    gee_ok = dashboard_server._try_gee_init()
+    if gee_ok:
+        print("    ✅ Earth Engine connected; live Sentinel-2 tiles are ready.")
     else:
-        print("⚠️  No latest.json found — run 'download' + 'report' first.")
-
-    print(f"🌐  Serving reports from {report_dir} on http://localhost:{port}")
+        print("    ⚠️ Earth Engine is not ready yet; the server will retry automatically.")
+    dashboard_server._start_gee_keepalive()
     print("    Press Ctrl+C to stop.\n")
 
-    import http.server
-    import functools
-
-    handler = functools.partial(
-        http.server.SimpleHTTPRequestHandler,
-        directory=str(report_dir),
-    )
-
-    with http.server.HTTPServer(("", port), handler) as httpd:
+    with dashboard_server.http.server.ThreadingHTTPServer(
+        ("127.0.0.1", port), dashboard_server.DashboardHandler
+    ) as httpd:
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
+            dashboard_server._gee_keepalive_stop.set()
             print("\nDashboard stopped.")
+
+
+def _cmd_leak_detect(args: argparse.Namespace) -> None:
+    """Run Sentinel-2 multi-spectral pipeline leak detection and 10m buffer generation."""
+    from datetime import timedelta
+    from auth import authenticate_gee
+    from analysis.leak_analysis import analyze_all_sites_leaks
+
+    print("🔐  Initialising GEE …")
+    if not authenticate_gee():
+        print("❌  GEE authentication failed.")
+        sys.exit(1)
+
+    sites = None if args.sites == "all" else [s.strip() for s in args.sites.split(",")]
+    days = args.days
+    end_date = args.date or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    start_date = (datetime.strptime(end_date, "%Y-%m-%d") - timedelta(days=days)).strftime("%Y-%m-%d")
+
+    print(f"🛰️  Running Sentinel-2 leak detection for {'all sites' if sites is None else sites} ({start_date} → {end_date}) …")
+    print(f"    Buffer radius: {args.buffer}m search circles\n")
+
+    results = analyze_all_sites_leaks(sites=sites, start_date=start_date, end_date=end_date)
+
+    print("\n" + "=" * 72)
+    print(f"{'Site':<30} {'Total':<8} {'Flares':<8} {'Discoloration':<16} {'Veg Stress'}")
+    print("-" * 72)
+    for res in results:
+        name = res.get("name", res.get("site", "unknown"))
+        summary = res.get("leak_summary", {})
+        total = summary.get("total_alerts", 0)
+        flares = summary.get("flares", 0)
+        spills = summary.get("water_discoloration", 0)
+        veg = summary.get("vegetation_stress", 0)
+        icon = "🔴" if flares > 0 else ("🟡" if total > 0 else "🟢")
+        print(f"{icon} {name:<28} {total:<8} {flares:<8} {spills:<16} {veg}")
+    print("=" * 72)
+    print("✅  GeoJSON 10m search buffer polygons saved under data/downloads/<site>/sentinel_leak/\n")
 
 
 # ---------------------------------------------------------------------------
@@ -286,6 +317,28 @@ def build_parser() -> argparse.ArgumentParser:
         help="Port to serve on (default: 8080)",
     )
 
+    # leak-detect
+    p_lk = sub.add_parser(
+        "leak-detect",
+        help="Run Sentinel-2 multi-spectral pipeline leak detection with 10m search buffers",
+    )
+    p_lk.add_argument(
+        "--sites", default="all",
+        help="Comma-separated site keys, or 'all' (default: all)",
+    )
+    p_lk.add_argument(
+        "--days", type=int, default=30,
+        help="Lookback days for clean imagery (default: 30)",
+    )
+    p_lk.add_argument(
+        "--date", default=None,
+        help="ISO end date (default: today UTC)",
+    )
+    p_lk.add_argument(
+        "--buffer", type=float, default=10.0,
+        help="Search buffer radius in meters for drone dispatch (default: 10.0)",
+    )
+
     return parser
 
 
@@ -307,6 +360,7 @@ def main() -> None:
         "schedule": _cmd_schedule,
         "daily": _cmd_daily,
         "dashboard": _cmd_dashboard,
+        "leak-detect": _cmd_leak_detect,
     }
 
     handler = dispatch.get(args.command)

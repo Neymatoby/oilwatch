@@ -16,8 +16,10 @@
         // Neutral imagery fallback. VIIRS is reserved for on-demand thermal analysis.
         fallbackTileUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
         fallbackAttribution: 'Esri World Imagery',
-        darkTileUrl: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
         tilesEndpoint: '/api/tiles',
+        geeStatusEndpoint: '/api/gee/status',
+        planetStatusEndpoint: '/api/planet/status',
+        amfatStatusEndpoint: '/api/sen2sr/status',
         apiEndpoint: '/api/latest',
         pipelinesUrl: '/data/nigeria_infrastructure.geojson',
         activePipelinesUrl: '/data/active_pipelines_2026.geojson',
@@ -158,6 +160,12 @@
         layerControl: null,
         coordDisplay: null,
         geeTiles: null,
+        geeRetryTimer: null,
+        geeRetryAttempt: 0,
+        planetStatus: null,
+        amfatStatus: null,
+        amfatLayer: null,
+        amfatActive: false,
         flareSitesLayer: null,
         oilBlocksLayer: null,
         oilBlocksGeojson: null,
@@ -267,12 +275,12 @@
         insufficient_data: { fill: '#64748b', glow: 'rgba(100,116,139,0.35)', radius: 7 },
     };
 
-    // Pipeline style map
+    // Pipeline style map (thicker and high visibility)
     const PIPELINE_STYLES = {
-        crude_oil:        { color: '#f59e0b', weight: 2.5, dashArray: '8, 6',  opacity: 0.7 },
-        natural_gas:      { color: '#06b6d4', weight: 2,   dashArray: '10, 5', opacity: 0.7 },
-        refined_products: { color: '#facc15', weight: 2,   dashArray: null,    opacity: 0.65 },
-        pipeline_unspecified_liquid: { color: '#fb7185', weight: 1.5, dashArray: '3, 5', opacity: 0.55 },
+        crude_oil:        { color: '#f59e0b', weight: 4.5, dashArray: '8, 6',  opacity: 0.95 },
+        natural_gas:      { color: '#06b6d4', weight: 4.5, dashArray: '10, 5', opacity: 0.95 },
+        refined_products: { color: '#facc15', weight: 4.5, dashArray: null,    opacity: 0.90 },
+        pipeline_unspecified_liquid: { color: '#fb7185', weight: 4.0, dashArray: '4, 5', opacity: 0.88 },
     };
 
     // ═════════════════════════════════════════════════════════
@@ -406,9 +414,13 @@
 
         document.getElementById('btnMap3d')?.addEventListener('click', toggle3dMap);
         document.getElementById('btnGoogleStreetView')?.addEventListener('click', toggleGooglePegman);
+        document.getElementById('btnExitStreetView')?.addEventListener('click', exitStreetView);
         document.getElementById('btnResetPanels')?.addEventListener('click', resetPanelWorkspace);
         document.getElementById('btnPrintMap')?.addEventListener('click', printCartographicMap);
         document.getElementById('btnElevation')?.addEventListener('click', toggleElevationDrawing);
+        document.getElementById('btnAmfatCompare')?.addEventListener('click', toggleAmfatComparison);
+        document.getElementById('btnAmfatClose')?.addEventListener('click', disableAmfatComparison);
+        document.getElementById('amfatBlend')?.addEventListener('input', updateAmfatBlend);
         document.getElementById('btnElevationDraw')?.addEventListener('click', toggleElevationDrawing);
         document.getElementById('btnElevationClear')?.addEventListener('click', clearElevationLine);
         document.getElementById('btnElevationCsv')?.addEventListener('click', exportElevationCsv);
@@ -455,6 +467,25 @@
             document.getElementById('btnOmlRegistry')?.classList.toggle('map-mode-btn--active', state.showingOmls);
             if (state.showingOmls) renderOmlRegistry(); else renderSiteList(state.data.sites);
         });
+        // Symbology Line Style & Font Scale Listeners
+        const updateLineStyle = () => {
+            if (state.thermalSketch) {
+                const style = getSelectedLineStyle();
+                state.thermalSketch.setStyle?.(style);
+            }
+        };
+        document.getElementById('toolLinePattern')?.addEventListener('change', updateLineStyle);
+        document.getElementById('toolLineWidth')?.addEventListener('change', updateLineStyle);
+        document.getElementById('toolLineColor')?.addEventListener('input', updateLineStyle);
+
+        const onFontScaleChange = (scale) => applySymbologyFontScale(scale);
+        document.getElementById('sidecarFontScale')?.addEventListener('change', e => onFontScaleChange(e.target.value));
+        document.getElementById('toolsFontScale')?.addEventListener('change', e => onFontScaleChange(e.target.value));
+
+        let savedFontScale = 'normal';
+        try { savedFontScale = localStorage.getItem('bornebit:symbologyFontScale') || 'normal'; } catch (_) {}
+        applySymbologyFontScale(savedFontScale);
+
         document.querySelectorAll('[data-pane-target]').forEach(button => button.addEventListener('click', () => {
             document.querySelectorAll('[data-pane-target]').forEach(item => item.classList.toggle('is-active', item === button));
             document.getElementById(button.dataset.paneTarget)?.scrollIntoView({ behavior:'smooth', block:'start' });
@@ -462,91 +493,295 @@
         window.lucide?.createIcons();
     }
 
-    function requestGoogleMapsKey() {
+    function applySymbologyFontScale(scaleKey) {
+        const scaleMap = {
+            compact: '0.85',
+            normal: '1',
+            large: '1.35',
+            xlarge: '1.7'
+        };
+        const scale = scaleMap[scaleKey] || '1';
+        document.documentElement.style.setProperty('--symbology-scale', scale);
+        
+        const sidecarSelect = document.getElementById('sidecarFontScale');
+        const toolsSelect = document.getElementById('toolsFontScale');
+        if (sidecarSelect && sidecarSelect.value !== scaleKey) sidecarSelect.value = scaleKey;
+        if (toolsSelect && toolsSelect.value !== scaleKey) toolsSelect.value = scaleKey;
+        try { localStorage.setItem('bornebit:symbologyFontScale', scaleKey); } catch (_) {}
+    }
+
+    function requestGoogleMapsKey(forcePrompt = false) {
         let key = '';
         try { key = localStorage.getItem('oilwatch:google-maps-browser-key') || ''; } catch (_) {}
-        if (key) return Promise.resolve(key);
+        if (key && !forcePrompt) return Promise.resolve(key);
         return new Promise(resolve => {
-            const dialog = document.getElementById('googleKeyDialog'), input = document.getElementById('googleKeyInput'), error = document.getElementById('googleKeyError'), save = document.getElementById('btnGoogleKeySave'), cancel = document.getElementById('btnGoogleKeyCancel');
-            dialog.hidden = false; error.textContent = ''; input.value = '';
+            const dialog = document.getElementById('googleKeyDialog');
+            const input = document.getElementById('googleKeyInput');
+            const error = document.getElementById('googleKeyError');
+            const save = document.getElementById('btnGoogleKeySave');
+            const clear = document.getElementById('btnGoogleKeyClear');
+            const cancel = document.getElementById('btnGoogleKeyCancel');
+            
+            if (!dialog) return resolve('');
+            dialog.hidden = false;
+            error.textContent = '';
+            input.value = key || '';
             requestAnimationFrame(() => input.focus());
-            const finish = value => { dialog.hidden = true; save.onclick = null; cancel.onclick = null; input.onkeydown = null; resolve(value); };
-            const submit = () => { const value = input.value.trim(); if (!/^AIza[\w-]{20,}$/.test(value)) { error.textContent = 'Enter the complete restricted Google Maps browser key.'; return; } try { localStorage.setItem('oilwatch:google-maps-browser-key', value); } catch (_) {} finish(value); };
-            save.onclick = submit; cancel.onclick = () => finish(''); input.onkeydown = event => { if (event.key === 'Enter') submit(); if (event.key === 'Escape') finish(''); };
+
+            const finish = value => {
+                dialog.hidden = true;
+                if (save) save.onclick = null;
+                if (clear) clear.onclick = null;
+                if (cancel) cancel.onclick = null;
+                input.onkeydown = null;
+                resolve(value);
+            };
+
+            const submit = () => {
+                const value = input.value.trim();
+                if (!value) {
+                    error.textContent = 'Please enter a Google Maps JavaScript API key.';
+                    return;
+                }
+                try { localStorage.setItem('oilwatch:google-maps-browser-key', value); } catch (_) {}
+                finish(value);
+            };
+
+            if (save) save.onclick = submit;
+            if (clear) clear.onclick = () => {
+                try { localStorage.removeItem('oilwatch:google-maps-browser-key'); } catch (_) {}
+                input.value = '';
+                error.textContent = 'Stored API key removed.';
+            };
+            if (cancel) cancel.onclick = () => finish('');
+            input.onkeydown = event => {
+                if (event.key === 'Enter') submit();
+                if (event.key === 'Escape') finish('');
+            };
         });
     }
 
-    async function loadGoogleMapsApi() {
-        if (window.google?.maps) return Promise.resolve(window.google.maps);
-        if (state.googleMapsPromise) return state.googleMapsPromise;
-        const key = await requestGoogleMapsKey();
-        if (!key) return Promise.reject(new Error('A restricted Google Maps browser key is required.'));
+    async function loadGoogleMapsApi(forcePrompt = false) {
+        if (window.google?.maps && !forcePrompt) return Promise.resolve(window.google.maps);
+        if (state.googleMapsPromise && !forcePrompt) return state.googleMapsPromise;
+        const key = await requestGoogleMapsKey(forcePrompt);
+        if (!key) {
+            state.googleMapsPromise = null;
+            return Promise.reject(new Error('Google Maps API key is required to launch native Pegman & Street View.'));
+        }
         state.googleMapsPromise = new Promise((resolve, reject) => {
             const callback = `oilwatchGoogleMapsReady_${Date.now()}`;
-            window[callback] = () => { delete window[callback]; resolve(window.google.maps); };
+            window[callback] = () => {
+                delete window[callback];
+                resolve(window.google.maps);
+            };
+            const existingScript = document.getElementById('googleMapsApiScript');
+            if (existingScript) existingScript.remove();
+
             const script = document.createElement('script');
+            script.id = 'googleMapsApiScript';
             script.async = true;
             script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&callback=${callback}&v=weekly&loading=async`;
-            script.onerror = () => { delete window[callback]; state.googleMapsPromise = null; reject(new Error('Google Maps could not load. Check the key, billing and website restriction.')); };
+            script.onerror = () => {
+                delete window[callback];
+                state.googleMapsPromise = null;
+                reject(new Error('Failed to load Google Maps. Please verify your API key and billing settings.'));
+            };
             document.head.appendChild(script);
         });
         return state.googleMapsPromise;
     }
 
-    async function showGoogleMap() {
-        const container = document.getElementById('googleMap'), status = document.getElementById('googleMapStatus'), select = document.getElementById('basemapSelect');
-        status.hidden = false; status.textContent = 'Loading Google Satellite and Pegman…';
+    async function showGoogleMap(options = {}) {
+        const container = document.getElementById('googleMap');
+        const status = document.getElementById('googleMapStatus');
+        const select = document.getElementById('basemapSelect');
+        if (status) {
+            status.hidden = false;
+            status.innerHTML = '<span>Loading Google Satellite & Pegman…</span>';
+        }
         try {
-            const maps = await loadGoogleMapsApi(), centre = state.map?.getCenter() || { lat:6.5, lng:7.5 };
-            container.hidden = false;
+            const maps = await loadGoogleMapsApi(options.forceKeyPrompt);
+            const centre = state.map?.getCenter() || { lat:6.5, lng:7.5 };
+            const zoom = Math.round(state.map?.getZoom() || 8);
+            if (container) container.hidden = false;
             document.getElementById('mapContainer')?.classList.add('google-map-active');
             document.getElementById('btnGoogleStreetView')?.classList.add('map-mode-btn--active');
             if (select) select.value = 'google';
+
             if (!state.googleMap) {
                 state.googleMap = new maps.Map(container, {
-                    center:{ lat:Number(centre.lat), lng:Number(centre.lng) }, zoom:Math.max(8, state.map?.getZoom() || 8), mapTypeId:'hybrid',
-                    streetViewControl:true, mapTypeControl:true, fullscreenControl:true, scaleControl:true,
-                    gestureHandling:'greedy', clickableIcons:true,
+                    center: { lat:Number(centre.lat), lng:Number(centre.lng) },
+                    zoom: zoom,
+                    mapTypeId: 'hybrid',
+                    streetViewControl: true,
+                    mapTypeControl: true,
+                    fullscreenControl: false,
+                    scaleControl: true,
+                    gestureHandling: 'greedy',
+                    clickableIcons: true,
+                    tilt: 0,
                 });
+
+                // Attach StreetView Panorama listeners
+                const panorama = state.googleMap.getStreetView();
+                if (panorama) {
+                    panorama.addListener('visible_changed', () => {
+                        const isVisible = panorama.getVisible();
+                        const mapContainer = document.getElementById('mapContainer');
+                        if (mapContainer) mapContainer.classList.toggle('google-streetview-active', isVisible);
+                        const hud = document.getElementById('streetViewHud');
+                        if (hud) hud.hidden = !isVisible;
+                        if (isVisible) {
+                            const pos = panorama.getPosition();
+                            if (pos) {
+                                const title = document.getElementById('streetViewTitle');
+                                if (title) title.textContent = `Google Street View · ${pos.lat().toFixed(5)}, ${pos.lng().toFixed(5)}`;
+                            }
+                        } else {
+                            // Resync Leaflet and Google map when exiting street view
+                            const pos = panorama.getPosition();
+                            if (pos) {
+                                state.map?.setView([pos.lat(), pos.lng()], state.googleMap.getZoom() || 18, { animate:false });
+                                state.googleMap.setCenter(pos);
+                            }
+                        }
+                    });
+
+                    panorama.addListener('position_changed', () => {
+                        const pos = panorama.getPosition();
+                        if (pos && panorama.getVisible()) {
+                            const title = document.getElementById('streetViewTitle');
+                            if (title) title.textContent = `Google Street View · ${pos.lat().toFixed(5)}, ${pos.lng().toFixed(5)}`;
+                        }
+                    });
+                }
             } else {
                 state.googleMap.setCenter({ lat:Number(centre.lat), lng:Number(centre.lng) });
+                state.googleMap.setZoom(zoom);
                 maps.event.trigger(state.googleMap, 'resize');
             }
+
+            // Continuous two-way synchronization between Leaflet and Google Map
             if (!state.googleSyncBound && state.map) {
                 state.googleSyncBound = true;
-                state.map.on('move zoom', () => {
-                    if (!state.googleMap || !document.getElementById('mapContainer')?.classList.contains('google-map-active')) return;
-                    const current = state.map.getCenter(); state.googleMap.setCenter({ lat:current.lat, lng:current.lng }); state.googleMap.setZoom(state.map.getZoom());
+                let isSyncing = false;
+
+                // Leaflet -> Google Map
+                const syncLeafletToGoogle = () => {
+                    if (isSyncing || !state.googleMap || !document.getElementById('mapContainer')?.classList.contains('google-map-active')) return;
+                    isSyncing = true;
+                    const center = state.map.getCenter();
+                    state.googleMap.setCenter({ lat:center.lat, lng:center.lng });
+                    state.googleMap.setZoom(Math.round(state.map.getZoom()));
+                    isSyncing = false;
+                };
+                state.map.on('move', syncLeafletToGoogle);
+                state.map.on('zoomend', syncLeafletToGoogle);
+
+                // Google Map -> Leaflet
+                state.googleMap.addListener('center_changed', () => {
+                    if (isSyncing || !state.map || !document.getElementById('mapContainer')?.classList.contains('google-map-active')) return;
+                    isSyncing = true;
+                    const center = state.googleMap.getCenter();
+                    if (center) state.map.setView([center.lat(), center.lng()], state.googleMap.getZoom(), { animate:false });
+                    isSyncing = false;
+                });
+
+                state.googleMap.addListener('zoom_changed', () => {
+                    if (isSyncing || !state.map || !document.getElementById('mapContainer')?.classList.contains('google-map-active')) return;
+                    isSyncing = true;
+                    state.map.setZoom(state.googleMap.getZoom(), { animate:false });
+                    isSyncing = false;
+                });
+
+                // Clicking Leaflet map in Pegman mode drops StreetView at clicked coordinate
+                state.map.on('click', (e) => {
+                    const mapContainer = document.getElementById('mapContainer');
+                    if (mapContainer?.classList.contains('google-pegman-mode') && state.googleMap) {
+                        const svService = new maps.StreetViewService();
+                        svService.getPanorama({ location: e.latlng, radius: 2500 }, (data, status) => {
+                            if (status === 'OK' && data?.location?.latLng) {
+                                const panorama = state.googleMap.getStreetView();
+                                panorama.setPosition(data.location.latLng);
+                                panorama.setVisible(true);
+                            } else {
+                                alert(`No Street View panorama available within 2.5 km of ${e.latlng.lat.toFixed(4)}, ${e.latlng.lng.toFixed(4)}.`);
+                            }
+                        });
+                    }
                 });
             }
-            status.hidden = true;
+
+            if (status) status.hidden = true;
+            state.map?.invalidateSize();
+            return state.googleMap;
         } catch (error) {
-            status.hidden = false; status.textContent = error.message;
+            if (status) {
+                status.hidden = false;
+                status.innerHTML = `<span>${error.message}</span> <button type="button" id="btnRetryGoogleKey" style="margin-left:8px;padding:4px 8px;background:#0284c7;color:#fff;border:none;border-radius:3px;cursor:pointer;font-size:10px;">Set Key</button>`;
+                document.getElementById('btnRetryGoogleKey')?.addEventListener('click', () => {
+                    state.googleMapsPromise = null;
+                    showGoogleMap({ forceKeyPrompt: true });
+                });
+            }
             if (select) select.value = 'street';
+            document.getElementById('btnGoogleStreetView')?.classList.remove('map-mode-btn--active');
+            throw error;
         }
     }
 
     async function toggleGooglePegman() {
         const mapContainer = document.getElementById('mapContainer');
-        if (!mapContainer.classList.contains('google-map-active')) await showGoogleMap();
+        const isGoogleActive = mapContainer?.classList.contains('google-map-active');
+        const panorama = state.googleMap?.getStreetView();
+
+        if (panorama?.getVisible()) {
+            panorama.setVisible(false);
+            return;
+        }
+
+        if (!isGoogleActive) {
+            try {
+                await showGoogleMap();
+            } catch (err) {
+                console.warn('Google Map activation:', err);
+                return;
+            }
+        }
+
         if (!state.googleMap) return;
-        const entering = !mapContainer.classList.contains('google-pegman-mode');
-        mapContainer.classList.toggle('google-pegman-mode', entering);
+        const isPegmanMode = mapContainer.classList.toggle('google-pegman-mode');
         const button = document.getElementById('btnGoogleStreetView');
-        if (button) button.title = entering ? 'Return to OilWatch operational overlays' : 'Open native Google Pegman';
-        if (!entering) {
-            const centre = state.googleMap.getCenter();
-            if (centre) state.map?.setView([centre.lat(), centre.lng()], state.googleMap.getZoom(), { animate:false });
-            state.googleMap.getStreetView()?.setVisible(false);
+        if (button) {
+            button.title = isPegmanMode ? 'Pegman Mode Active: Click map or drag Pegman to open Street View' : 'Open Google Satellite with native Pegman';
+            button.classList.toggle('map-mode-btn--active', isPegmanMode || isGoogleActive);
+        }
+    }
+
+    function exitStreetView() {
+        const panorama = state.googleMap?.getStreetView();
+        if (panorama) {
+            panorama.setVisible(false);
         }
     }
 
     function hideGoogleMap() {
-        document.getElementById('googleMap').hidden = true;
-        document.getElementById('googleMapStatus').hidden = true;
-        document.getElementById('mapContainer')?.classList.remove('google-map-active');
-        document.getElementById('mapContainer')?.classList.remove('google-pegman-mode');
+        const container = document.getElementById('googleMap');
+        if (container) container.hidden = true;
+        const status = document.getElementById('googleMapStatus');
+        if (status) status.hidden = true;
+        const hud = document.getElementById('streetViewHud');
+        if (hud) hud.hidden = true;
+        const mapContainer = document.getElementById('mapContainer');
+        if (mapContainer) {
+            mapContainer.classList.remove('google-map-active');
+            mapContainer.classList.remove('google-pegman-mode');
+            mapContainer.classList.remove('google-streetview-active');
+        }
         document.getElementById('btnGoogleStreetView')?.classList.remove('map-mode-btn--active');
+        state.googleMap?.getStreetView()?.setVisible(false);
+        state.map?.invalidateSize();
     }
 
     function beginStreetLevelSelection() {
@@ -795,7 +1030,10 @@
         state.thermalPlacement = false;
         state.map.getContainer().classList.remove('thermal-crosshair-mode');
         if (shape === 'Circle' && Number.isFinite(layer.getRadius?.())) state.thermalRadiusKm = Math.max(.1, layer.getRadius() / 1000);
-        layer.setStyle?.({ color:'#38bdf8', weight:3, fillColor:'#2563eb', fillOpacity:.08, dashArray:'8 5' });
+        
+        const customStyle = getSelectedLineStyle();
+        layer.setStyle?.(customStyle);
+        
         const sync = () => {
             const feature = layer.toGeoJSON();
             state.thermalGeometry = feature.geometry;
@@ -812,6 +1050,27 @@
         ['pm:edit', 'pm:dragend', 'pm:change', 'pm:update'].forEach(name => layer.on(name, sync));
         layer.pm?.enable({ allowSelfIntersection:false });
         sync();
+    }
+
+    function getSelectedLineStyle() {
+        const pattern = document.getElementById('toolLinePattern')?.value || 'solid';
+        const weight = Number(document.getElementById('toolLineWidth')?.value || 4);
+        const color = document.getElementById('toolLineColor')?.value || '#f59e0b';
+        const dashPatterns = {
+            solid: null,
+            dashed: '10 6',
+            dotted: '3 6',
+            dashdot: '12 4 3 4'
+        };
+        return {
+            color: color,
+            weight: weight,
+            dashArray: dashPatterns[pattern] || null,
+            fillColor: color,
+            fillOpacity: 0.12,
+            lineCap: 'round',
+            lineJoin: 'round'
+        };
     }
 
     function renderMissionZones() {
@@ -1321,7 +1580,12 @@
 
     function selectBasemap(value) {
         if (value === 'google') { showGoogleMap(); return; }
+        if (state.amfatActive && value !== 'recent') disableAmfatComparison();
         hideGoogleMap();
+        if (value === 'google_satellite') {
+            activateBaseLayer(state.baseLayers['Google Satellite']);
+            return;
+        }
         if (value === 'streetlevel') {
             activateBaseLayer(state.baseLayers.OpenStreetMap);
             const select = document.getElementById('basemapSelect'); if (select) select.value = 'streetlevel';
@@ -1330,8 +1594,17 @@
         }
         const target = value === 'street' ? state.baseLayers.OpenStreetMap
             : value === 'recent' ? state.baseLayers['Best clear Sentinel-2']
-            : state.baseLayers['Dark map'];
-        activateBaseLayer(target || state.baseLayers['Dark map']);
+            : value === 'planet' ? state.baseLayers['Planet latest mosaic']
+            : state.baseLayers.OpenStreetMap;
+        if (value === 'planet' && !target) {
+            const el = document.getElementById('imageryStatus');
+            if (el) {
+                el.innerHTML = `<strong>Planet:</strong> ${state.planetStatus?.message || 'checking server configuration…'}`;
+                el.classList.add('imagery-status--warning');
+            }
+            return;
+        }
+        activateBaseLayer(target || state.baseLayers.OpenStreetMap);
     }
 
     function activateBaseLayer(target) {
@@ -1344,7 +1617,7 @@
         const select = document.getElementById('basemapSelect');
         if (select) {
             const name = Object.entries(state.baseLayers).find(([, layer]) => layer === target)?.[0];
-            select.value = name === 'OpenStreetMap' ? 'street' : name === 'Best clear Sentinel-2' ? 'recent' : 'dark';
+            select.value = name === 'Google Satellite' ? 'google_satellite' : name === 'Best clear Sentinel-2' ? 'recent' : name === 'Planet latest mosaic' ? 'planet' : 'street';
             try { localStorage.setItem('bornebit:basemap', select.value); } catch (_) {}
         }
     }
@@ -2004,30 +2277,38 @@
         });
 
         // ── Base Layers ─────────────────────────────────────
-        const charcoalMap = L.tileLayer(CONFIG.darkTileUrl, {
-            attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-            maxZoom: 19,
-            subdomains: 'abcd',
-            crossOrigin: true,
-        });
-
         const streetMap = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; OpenStreetMap contributors', maxZoom: 19, crossOrigin:true,
         });
-        state.baseLayers['Dark map'] = charcoalMap;
-        state.baseLayers['OpenStreetMap'] = streetMap;
 
-        // Use the clean reference map until authenticated best-clear imagery is ready.
+        const googleSatellite = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+            attribution: '&copy; Google Maps', maxZoom: 20, crossOrigin: true,
+        });
+
+        state.baseLayers['OpenStreetMap'] = streetMap;
+        state.baseLayers['Google Satellite'] = googleSatellite;
+
+        // Use OpenStreetMap only while authenticated best-clear imagery starts.
         // VIIRS is never registered as a basemap; Thermal Buffer invokes it on demand.
-        charcoalMap.addTo(state.map);
-        let initialBasemap = 'dark';
-        try { initialBasemap = localStorage.getItem('bornebit:basemap') || 'dark'; } catch (_) {}
+        streetMap.addTo(state.map);
+        let initialBasemap = 'recent';
+        try {
+            initialBasemap = localStorage.getItem('bornebit:basemap') || 'recent';
+            if (initialBasemap === 'dark') {
+                initialBasemap = 'recent';
+                localStorage.setItem('bornebit:basemap', 'recent');
+            }
+        } catch (_) {}
         if (initialBasemap === 'street') activateBaseLayer(streetMap);
+        else if (initialBasemap === 'google_satellite') activateBaseLayer(googleSatellite);
         else if (initialBasemap === 'recent') document.getElementById('basemapSelect').value = 'recent';
-        else activateBaseLayer(charcoalMap);
+        else if (initialBasemap === 'planet') document.getElementById('basemapSelect').value = 'planet';
+        else activateBaseLayer(streetMap);
 
         // ── Try to load GEE tiles ───────────────────────────
         loadGEETiles();
+        loadPlanetTiles();
+        loadAmfatStatus();
 
         // ── Overlay Layers ──────────────────────────────────
         // Fire layer group (populated later)
@@ -2108,7 +2389,9 @@
             container?.classList.toggle('show-fire-annotations', zoom >= 8);
         };
         state.map.on('zoom zoomend', updateMapSymbolScale);
+        state.map.on('zoom zoomend moveend', updateMapZoomReadout);
         updateMapSymbolScale();
+        updateMapZoomReadout();
         state.map.on('click', event => {
             if (state.usingGeoman) return;
             if (state.thermalPlacement) {
@@ -2215,10 +2498,17 @@
             if (data.fallback || !data.satellite_url) {
                 console.log('GEE tiles unavailable — using fallback:', data.message || 'no satellite_url');
                 updateImageryStatus(data);
-                updateGeeChip(false);
-                updateSarStatus(false, data.message || 'Earth Engine is unavailable.');
+                await reconcileGeeStatus(data.message || 'Imagery URLs are not ready.');
+                scheduleGeeRetry();
                 return;
             }
+
+            clearTimeout(state.geeRetryTimer);
+            state.geeRetryAttempt = 0;
+            // Authentication is proven by the server response. Optional layer
+            // rendering below must never downgrade this to "setup required".
+            updateImageryStatus(data);
+            updateGeeChip(true, data.metadata?.newest_scene_date);
 
             // Add GEE Sentinel-2 Live as a base layer
             const geeTileLayer = L.tileLayer(data.satellite_url, {
@@ -2227,6 +2517,9 @@
                 crossOrigin: true,
             });
 
+            const previousGeeLayer = state.baseLayers['Best clear Sentinel-2'];
+            const previousWasActive = previousGeeLayer && state.map.hasLayer(previousGeeLayer);
+            if (previousWasActive) state.map.removeLayer(previousGeeLayer);
             state.baseLayers['Best clear Sentinel-2'] = geeTileLayer;
 
             // Update layer control
@@ -2240,7 +2533,7 @@
 
             // Register imagery without stacking it under the selected basemap.
             // If the user explicitly selected Sentinel-2 while it was loading, honour that choice.
-            if (document.getElementById('basemapSelect')?.value === 'recent') activateBaseLayer(geeTileLayer);
+            if (previousWasActive || document.getElementById('basemapSelect')?.value === 'recent') activateBaseLayer(geeTileLayer);
 
             // Add NDVI overlay
             if (data.ndvi_url) {
@@ -2291,17 +2584,45 @@
                 updateSarStatus(false, 'No usable Sentinel-1 screening layer returned.');
             }
 
-            updateImageryStatus(data);
-            updateGeeChip(true, data.metadata?.newest_scene_date);
-
             console.log('✓ GEE tile layers loaded successfully');
 
         } catch (e) {
-            console.log('GEE tiles fetch failed — using dated NASA fallback:', e.message);
-            updateImageryStatus({ fallback: true, message: e.message });
-            updateGeeChip(false);
-            updateSarStatus(false, e.message);
+            console.error('GEE layer refresh failed:', e);
+            await reconcileGeeStatus(e.message);
+            scheduleGeeRetry();
         }
+    }
+
+    function scheduleGeeRetry() {
+        clearTimeout(state.geeRetryTimer);
+        const delays = [2000, 5000, 15000, 30000, 60000];
+        const delay = delays[Math.min(state.geeRetryAttempt, delays.length - 1)];
+        state.geeRetryAttempt += 1;
+        state.geeRetryTimer = setTimeout(loadGEETiles, delay);
+    }
+
+    async function reconcileGeeStatus(layerError) {
+        let connected = false;
+        let credentialsPresent = false;
+        try {
+            const response = await fetch(CONFIG.geeStatusEndpoint, { cache: 'no-store' });
+            if (response.ok) {
+                const status = await response.json();
+                connected = Boolean(status.connected);
+                credentialsPresent = Boolean(status.credentials_present);
+            }
+        } catch (_) {}
+        updateGeeChip(connected, connected ? 'connected' : undefined, credentialsPresent);
+        const el = document.getElementById('imageryStatus');
+        if (el) {
+            el.innerHTML = connected
+                ? `<strong>Earth Engine connected:</strong> imagery layer refresh is retrying automatically · ${layerError}`
+                : credentialsPresent
+                    ? '<strong>Earth Engine:</strong> credentials found · connection is starting and will retry automatically'
+                    : '<strong>Earth Engine:</strong> credentials are not configured · open the setup guide';
+            el.classList.toggle('imagery-status--warning', !connected);
+        }
+        updateSarStatus(false, connected ? 'Layer refresh pending.' : 'Earth Engine connection pending.');
     }
 
     function updateSarStatus(ready, message) {
@@ -2311,23 +2632,182 @@
         el.textContent = ready ? `SAR ready · ${message}` : `SAR unavailable · ${message}`;
     }
 
-    function updateGeeChip(connected, newestScene) {
+    async function loadPlanetTiles() {
+        try {
+            const response = await fetch(CONFIG.planetStatusEndpoint);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const data = await response.json();
+            state.planetStatus = data;
+            if (!data.configured || !data.tile_url) return;
+            const planetLayer = L.tileLayer(data.tile_url, {
+                attribution: '&copy; Planet Labs PBC',
+                maxZoom: 18,
+                crossOrigin: true,
+            });
+            state.baseLayers['Planet latest mosaic'] = planetLayer;
+            if (state.layerControl) state.layerControl.remove();
+            state.layerControl = L.control.layers(state.baseLayers, state.overlayLayers, {
+                position: 'topright',
+                collapsed: true,
+            }).addTo(state.map);
+            if (document.getElementById('basemapSelect')?.value === 'planet') {
+                activateBaseLayer(planetLayer);
+                const el = document.getElementById('imageryStatus');
+                if (el) {
+                    el.innerHTML = `<strong>Planet mosaic:</strong> ${data.mosaic} · commercial imagery stream via secure server proxy`;
+                    el.classList.remove('imagery-status--warning');
+                }
+            }
+        } catch (error) {
+            state.planetStatus = { configured: false, message: `Planet status unavailable: ${error.message}` };
+        }
+    }
+
+    async function loadAmfatStatus() {
+        const label = document.getElementById('amfatAvailability');
+        try {
+            const response = await fetch(CONFIG.amfatStatusEndpoint);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            state.amfatStatus = await response.json();
+            if (label) {
+                label.textContent = state.amfatStatus.available
+                    ? `Ready · ${state.amfatStatus.model} · 10 m → 2.5 m display spacing`
+                    : `Not configured · ${state.amfatStatus.missing.join(', ')}`;
+            }
+        } catch (error) {
+            state.amfatStatus = { available: false, warning: error.message, missing: ['status service'] };
+            if (label) label.textContent = `Unavailable · ${error.message}`;
+        }
+    }
+
+    function toggleAmfatComparison() {
+        const panel = document.getElementById('amfatCompare');
+        if (!state.amfatStatus?.available) {
+            if (panel) panel.hidden = false;
+            const el = document.getElementById('imageryStatus');
+            if (el) {
+                const missing = state.amfatStatus?.missing?.join(', ') || 'model configuration';
+                el.innerHTML = `<strong>AI enhancement:</strong> waiting for ${missing}.`;
+                el.classList.add('imagery-status--warning');
+            }
+            return;
+        }
+        if (state.amfatActive) {
+            disableAmfatComparison();
+            return;
+        }
+        const original = state.baseLayers['Best clear Sentinel-2'];
+        if (!original) {
+            const el = document.getElementById('imageryStatus');
+            if (el) el.innerHTML = '<strong>AI enhancement:</strong> best-clear Sentinel-2 must be available before enhancement can run.';
+            return;
+        }
+        activateBaseLayer(original);
+        if (state.map.getZoom() !== 16) state.map.setZoom(16);
+        if (!state.amfatLayer) {
+            const pane = state.map.getPane('amfatPane') || state.map.createPane('amfatPane');
+            pane.style.zIndex = '250';
+            pane.style.pointerEvents = 'none';
+            state.amfatLayer = L.tileLayer(state.amfatStatus.tile_url, {
+                attribution: 'AI reconstruction: SEN2SRLite RGBN ×4 · display only · source Sentinel-2 10 m',
+                pane: 'amfatPane',
+                maxNativeZoom: 16,
+                maxZoom: 20,
+                minZoom: 16,
+                opacity: 1,
+                crossOrigin: true,
+                errorTileUrl: '',
+            });
+            state.amfatLayer.on('loading', () => {
+                const label = document.getElementById('amfatAvailability');
+                if (label) label.textContent = 'Generating enhanced tiles… keep the map still';
+            });
+            state.amfatLayer.on('load', () => {
+                const label = document.getElementById('amfatAvailability');
+                if (label) label.textContent = 'Enhanced tiles ready · drag the divider';
+            });
+            state.amfatLayer.on('tileerror', () => {
+                const label = document.getElementById('amfatAvailability');
+                if (label) label.textContent = 'A tile failed; move slightly or retry AI Compare';
+            });
+        }
+        state.amfatLayer.addTo(state.map);
+        state.amfatLayer.setZIndex?.(50);
+        state.amfatActive = true;
+        updateMapZoomReadout();
+        document.getElementById('btnAmfatCompare')?.classList.add('map-mode-btn--active', 'workbench-menu--active');
+        if (panel) panel.hidden = false;
+        updateAmfatBlend();
+        const el = document.getElementById('imageryStatus');
+        if (el) {
+            el.innerHTML = '<strong>AI-enhanced comparison:</strong> SEN2SRLite RGBN ×4 over original Sentinel-2 10 m · visualization only · analysis remains source-resolution.';
+            el.classList.add('imagery-status--warning');
+        }
+    }
+
+    function updateAmfatBlend() {
+        const slider = document.getElementById('amfatBlend');
+        const position = Number(slider?.value || 50);
+        const pane = state.map?.getPane('amfatPane');
+        if (pane) pane.style.clipPath = `inset(0 ${100 - position}% 0 0)`;
+        const line = document.getElementById('amfatSwipeLine');
+        if (line) {
+            line.hidden = !state.amfatActive;
+            line.style.left = `${position}%`;
+        }
+        const output = document.getElementById('amfatBlendValue');
+        if (output) output.textContent = `Swipe divider · ${Math.round(position)}%`;
+    }
+
+    function disableAmfatComparison() {
+        if (state.amfatLayer && state.map?.hasLayer(state.amfatLayer)) state.map.removeLayer(state.amfatLayer);
+        state.amfatActive = false;
+        updateMapZoomReadout();
+        document.getElementById('btnAmfatCompare')?.classList.remove('map-mode-btn--active', 'workbench-menu--active');
+        const panel = document.getElementById('amfatCompare');
+        if (panel) panel.hidden = true;
+        const line = document.getElementById('amfatSwipeLine');
+        if (line) line.hidden = true;
+        if (state.geeTiles) updateImageryStatus(state.geeTiles);
+    }
+
+    function updateGeeChip(connected, newestScene, credentialsPresent = false) {
+        updateMapZoomReadout();
         const chip = document.getElementById('btnGeeStatus');
         const label = document.getElementById('geeChipText');
         chip?.classList.toggle('gee-chip--connected', connected);
-        if (label) label.textContent = connected ? `GEE · ${newestScene || 'ready'}` : 'GEE setup required';
+        if (label) label.textContent = connected
+            ? `GEE · ${newestScene || 'ready'}`
+            : credentialsPresent ? 'GEE connecting…' : 'GEE setup required';
+    }
+
+    function updateMapZoomReadout() {
+        const readout = document.getElementById('mapZoomReadout');
+        if (!readout || !state.map) return;
+        const zoom = state.map.getZoom();
+        const latitude = state.map.getCenter().lat;
+        const metresPerPixel = 156543.03392 * Math.cos(latitude * Math.PI / 180) / (2 ** zoom);
+        const imagery = state.amfatActive
+            ? (zoom === 16 ? 'AI grid ≈2.5 m · source 10 m' : zoom > 16 ? `AI overzoom ×${2 ** (zoom - 16)} · source 10 m` : 'AI hidden below zoom 16')
+            : 'Sentinel-2 source 10 m';
+        readout.textContent = `Zoom ${zoom} · map ${metresPerPixel.toFixed(metresPerPixel < 10 ? 1 : 0)} m/px · ${imagery}`;
+        readout.classList.toggle('map-zoom-readout--warning', state.amfatActive && zoom > 16);
     }
 
     function updateImageryStatus(data) {
         const el = document.getElementById('imageryStatus');
         if (!el) return;
+        if (state.amfatActive) return;
         if (data.fallback || !data.metadata) {
-            el.innerHTML = '<strong>Satellite:</strong> GEE setup required · free dark reference map shown · rolling seven-day VIIRS fire overlay remains available';
+            const configured = Boolean(data.gee_available);
+            el.innerHTML = configured
+                ? `<strong>Earth Engine connected:</strong> ${data.message || 'imagery is refreshing automatically'}`
+                : `<strong>Satellite:</strong> ${data.message || 'Earth Engine is not connected'} · fallback reference map shown · rolling seven-day VIIRS fire overlay remains available`;
             el.classList.add('imagery-status--warning');
             return;
         }
         const m = data.metadata;
-        el.innerHTML = `<strong>Best-clear imagery:</strong> ${m.newest_scene_date || m.date_end} · ${m.scene_count} Sentinel-2 scenes · Cloud Score+ ≥ ${m.clear_threshold} · 10 m optical · Landsat thermal ${m.thermal_resolution_m} m native`;
+        el.innerHTML = `<strong>Best-clear mosaic:</strong> newest catalog scene ${m.newest_scene_date || m.date_end} · pixels selected across ${m.mosaic_window_days || 90} days · ${m.scene_count} Sentinel-2 scenes · Cloud Score+ ≥ ${m.clear_threshold} · masked gaps median-filled · 10 m native`;
         el.classList.remove('imagery-status--warning');
     }
 
@@ -2386,13 +2866,20 @@
                                 <strong>Confidence:</strong> ${p.confidence_score ? `${Math.round(p.confidence_score * 100)}%` : (p.accuracy_tier || 'unclassified')}<br>
                                 ${p.gem_project_id ? `<strong>GEM ID:</strong> ${p.gem_project_id}<br>` : ''}
                                 ${p.status_as_of ? `<strong>Status date:</strong> ${p.status_as_of}<br>` : ''}
-                                <br><small>${geojson.metadata?.safety_warning || geojson.metadata?.warning || 'No source metadata supplied.'}</small>
                             </div>
                         </div>
                     `, {
                         maxWidth: 260,
                         className: 'custom-popup',
                     });
+
+                    if (p.name) {
+                        layer.bindTooltip(`<div class="reference-corridor-label"><strong>${p.name}</strong>${p.operator ? `<span> · ${p.operator}</span>` : ''}</div>`, {
+                            className: 'reference-corridor-tooltip',
+                            direction: 'auto',
+                            sticky: true
+                        });
+                    }
 
                     // Hover highlight
                     layer.on('mouseover', function () {

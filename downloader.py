@@ -181,6 +181,47 @@ def _download_sentinel(
     return result
 
 
+def _download_leak(
+    site_key: str,
+    site: config.SiteInfo,
+    roi: ee.Geometry,
+    start: str,
+    end: str,
+) -> Dict[str, Any]:
+    """Screen site for pipeline leaks, spills, and flares with 10m buffer generation."""
+    logger.info("[%s] Screening for pipeline leaks and water discoloration …", site_key)
+    result: Dict[str, Any] = {"dataset": "sentinel_leak", "status": "skipped"}
+
+    try:
+        from datasets.sentinel_leak import detect_leak_candidates
+        date_str = _today_iso()
+        out_dir = _site_output_dir(site_key, "sentinel_leak", date_str)
+        res = detect_leak_candidates(roi, start, end)
+        summary = res.get("summary", {})
+
+        if summary.get("status") == "no_data":
+            result["status"] = "no_data"
+            return result
+
+        geojson_path = out_dir / "leak_search_buffers.geojson"
+        summary_path = out_dir / "leak_summary.json"
+
+        with open(geojson_path, "w", encoding="utf-8") as f:
+            json.dump(res["geojson"], f, indent=2)
+        with open(summary_path, "w", encoding="utf-8") as f:
+            json.dump(summary, f, indent=2)
+
+        result["file"] = str(geojson_path)
+        result["status"] = "success"
+        result["alerts"] = summary.get("total_alerts", 0)
+    except Exception as exc:
+        logger.error("[%s] Sentinel-2 leak detection failed: %s", site_key, exc)
+        result["status"] = "error"
+        result["error"] = str(exc)
+
+    return result
+
+
 # ---------------------------------------------------------------------------
 # Public API
 # ---------------------------------------------------------------------------
@@ -240,6 +281,7 @@ def download_all_sites(
             ("modis_thermal", _download_modis),
             ("landsat_tirs", _download_landsat),
             ("sentinel_swir", _download_sentinel),
+            ("sentinel_leak", _download_leak),
         ]:
             site_results["datasets"][name] = downloader_fn(
                 key, site, roi, start_date, end_date

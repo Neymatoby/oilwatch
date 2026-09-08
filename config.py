@@ -70,6 +70,7 @@ SITES: Dict[str, SiteInfo] = {
     "dangote": SiteInfo("Dangote Refinery", 6.4587, 4.0141, 10.0),
     "bonga_fpso": SiteInfo("Bonga FPSO (Offshore)", 4.10, 4.80, 15.0),
     "agbami_fpso": SiteInfo("Agbami FPSO (Offshore)", 4.28, 4.65, 15.0),
+    "tantita_wellhead": SiteInfo("Tantita Pipeline / Wellhead Axis", 4.597136, 6.855383, 5.0),
 }
 
 # ---------------------------------------------------------------------------
@@ -126,7 +127,27 @@ class ThermalThresholds:
     frp_critical: float = 100.0
 
     # Normalized Hotspot Index (NHI) default threshold
-    nhi_default: float = 0.5
-
-
 THRESHOLDS = ThermalThresholds()
+
+# ---------------------------------------------------------------------------
+# Pipeline Leak Anomaly Detection thresholds
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class PipelineLeakThresholds:
+    """Configurable thresholds for multi-spectral pipeline leak detection."""
+    # Red-Green index cutoff for orange/brown hydrocarbon water discoloration
+    ndrgi_spill_min: float = 0.12
+    # Oil Spill Index (OSI = (B3 + B4) / B2) cutoff
+    osi_spill_min: float = 1.5
+    # Maximum NDVI for vegetation stress/dieback near water bodies
+    ndvi_stress_max: float = 0.25
+    # Proximity buffer (meters) from water edge to evaluate vegetation stress
+    ndvi_stress_water_buffer_m: float = 50.0
+    # Number of standard deviations above spatial mean to flag SWIR flares
+    swir_flare_sigma: float = 3.0
+    # Circular search buffer radius in meters for drone dispatch
+    drone_buffer_m: float = 10.0
+
+
+LEAK_THRESHOLDS = PipelineLeakThresholds()

@@ -28,12 +28,16 @@ import io
 import threading
 import urllib.request
 import urllib.error
+import subprocess
+import tempfile
 from urllib.parse import parse_qs, urlparse
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
+from dotenv import load_dotenv
 
 # ── Add parent dir to sys.path so we can import auth ────────
 PROJECT_ROOT = Path(__file__).parent.parent.resolve()
+load_dotenv(PROJECT_ROOT / ".env")
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 RUNTIME_PACKAGES = PROJECT_ROOT / ".runtime_packages"
@@ -48,6 +52,9 @@ DASHBOARD_DIR = Path(__file__).parent.resolve()
 DATA_DIR = DASHBOARD_DIR.parent / "data" / "reports"
 DOWNLOADS_DIR = DASHBOARD_DIR.parent / "data" / "downloads"
 TILE_CACHE_TTL = 3600  # 1 hour in seconds
+AMFAT_CACHE_DIR = PROJECT_ROOT / "tmp" / "sen2sr_tiles"
+AMFAT_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+_amfat_inference_lock = threading.Lock()
 
 
 logger = logging.getLogger("oilwatch.server")
@@ -62,6 +69,8 @@ GEE_KEEPALIVE_INTERVAL = 5 * 60
 _gee_keepalive_stop = threading.Event()
 _tile_cache = {
     "satellite_url": None,
+    "sr_rgb_url": None,
+    "sr_nir_url": None,
     "ndvi_url": None,
     "vegetation_anomaly_url": None,
     "thermal_url": None,
@@ -256,11 +265,21 @@ def _generate_tile_urls():
     )
     composite = clear_s2.qualityMosaic(qa_band)
 
-    # True color
-    rgb = composite.select(['B4', 'B3', 'B2'])
+    # True color. Fill strict Cloud Score+ mask holes from the full-window
+    # median so map tiles never expose stepped no-data tears.
+    rgb_fallback = s2.select(['B4', 'B3', 'B2']).median()
+    rgb = composite.select(['B4', 'B3', 'B2']).unmask(rgb_fallback).clip(nigeria)
     rgb_vis = {'min': 0, 'max': 3000}
     rgb_map = rgb.getMapId(rgb_vis)
     satellite_url = rgb_map['tile_fetcher'].url_format
+
+    # SEN2SRLite consumes normalized L2A B04/B03/B02/B08 reflectance. These
+    # private tile streams use a fixed 0..10000 scale so the inference adapter
+    # can reconstruct 0..1 reflectance instead of learning from display colors.
+    model_rgb_map = rgb.getMapId({'min': 0, 'max': 10000})
+    nir_fallback = s2.select('B8').median()
+    nir = composite.select('B8').unmask(nir_fallback).clip(nigeria)
+    model_nir_map = nir.getMapId({'min': 0, 'max': 10000, 'palette': ['000000', 'ffffff']})
 
     # Persistent vegetation products adapted from vegetation.txt. Six monthly
     # SCL-masked composites are compared with a rolling three-year baseline.
@@ -362,6 +381,8 @@ def _generate_tile_urls():
 
     return {
         'satellite_url': satellite_url,
+        'sr_rgb_url': model_rgb_map['tile_fetcher'].url_format,
+        'sr_nir_url': model_nir_map['tile_fetcher'].url_format,
         'ndvi_url': ndvi_url,
         'vegetation_anomaly_url': anomaly_map['tile_fetcher'].url_format,
         'thermal_url': thermal_map['tile_fetcher'].url_format,
@@ -371,6 +392,9 @@ def _generate_tile_urls():
             'optical_dataset': 'COPERNICUS/S2_SR_HARMONIZED + Cloud Score+',
             'optical_resolution_m': 10,
             'quality_method': 'Per-pixel Cloud Score+ cs_cdf quality mosaic',
+            'gap_fill_method': '90-day Sentinel-2 median for masked Cloud Score+ holes',
+            'mosaic_window_days': 90,
+            'newest_scene_scope': 'Newest catalog scene anywhere in Nigeria; individual mosaic pixels may be older',
             'clear_threshold': clear_threshold,
             'date_start': start_date,
             'date_end': end_date,
@@ -406,6 +430,8 @@ def _get_tile_urls():
     if not GEE_AVAILABLE:
         return {
             "satellite_url": None,
+            "sr_rgb_url": None,
+            "sr_nir_url": None,
             "ndvi_url": None,
             "vegetation_anomaly_url": None,
             "thermal_url": None,
@@ -433,6 +459,8 @@ def _get_tile_urls():
         traceback.print_exc()
         return {
             "satellite_url": None,
+            "sr_rgb_url": None,
+            "sr_nir_url": None,
             "ndvi_url": None,
             "vegetation_anomaly_url": None,
             "thermal_url": None,
@@ -543,6 +571,14 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             self._handle_api_tiles()
         elif self.path == "/api/gee/status":
             self._handle_gee_status()
+        elif self.path == "/api/planet/status":
+            self._handle_planet_status()
+        elif self.path.startswith("/api/planet/tiles/"):
+            self._handle_planet_tile()
+        elif self.path in {"/api/amfat/status", "/api/sen2sr/status"}:
+            self._handle_amfat_status()
+        elif self.path.startswith(("/api/amfat/tiles/", "/api/sen2sr/tiles/")):
+            self._handle_amfat_tile()
         elif self.path == "/api/datasets":
             self._handle_api_datasets()
         elif self.path.startswith("/api/download?"):
@@ -677,6 +713,213 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header("Content-Length", str(len(payload)))
         self.end_headers()
         self.wfile.write(payload)
+
+    def _planet_config(self):
+        """Return validated Planet settings without exposing the API key."""
+        api_key = os.getenv("PLANET_API_KEY", "").strip()
+        mosaic = os.getenv("PLANET_MOSAIC_NAME", "").strip()
+        if mosaic and not all(char.isalnum() or char in "-_." for char in mosaic):
+            mosaic = ""
+        return api_key, mosaic
+
+    def _handle_planet_status(self):
+        """Report whether the server can proxy an entitled Planet mosaic."""
+        api_key, mosaic = self._planet_config()
+        configured = bool(api_key and mosaic)
+        message = (
+            "Planet imagery is ready. Imagery date and cadence follow the configured mosaic."
+            if configured else
+            "Set PLANET_API_KEY and PLANET_MOSAIC_NAME in .env, then restart the dashboard."
+        )
+        payload = json.dumps({
+            "configured": configured,
+            "mosaic": mosaic or None,
+            "tile_url": "/api/planet/tiles/{z}/{x}/{y}.png" if configured else None,
+            "message": message,
+        }, indent=2).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
+
+    def _handle_planet_tile(self):
+        """Proxy Planet XYZ tiles so browser clients never receive the API key."""
+        api_key, mosaic = self._planet_config()
+        if not api_key or not mosaic:
+            self.send_error(503, "Planet imagery is not configured")
+            return
+        try:
+            tile_path = urlparse(self.path).path.removeprefix("/api/planet/tiles/")
+            z_text, x_text, y_file = tile_path.split("/")
+            y_text = y_file.removesuffix(".png")
+            z, x, y = int(z_text), int(x_text), int(y_text)
+            if not (0 <= z <= 18 and 0 <= x < 2 ** z and 0 <= y < 2 ** z):
+                raise ValueError("Tile coordinate is outside the valid XYZ range")
+            remote = (
+                f"https://tiles.planet.com/basemaps/v1/planet-tiles/{mosaic}"
+                f"/gmap/{z}/{x}/{y}.png?api_key={api_key}"
+            )
+            request = urllib.request.Request(remote, headers={"User-Agent": "OilWatch-Nigeria/1.0"})
+            with urllib.request.urlopen(request, timeout=15) as response:
+                payload = response.read()
+                content_type = response.headers.get_content_type()
+            self.send_response(200)
+            self.send_header("Content-Type", content_type if content_type.startswith("image/") else "image/png")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+        except ValueError as exc:
+            self.send_error(400, str(exc))
+        except urllib.error.HTTPError as exc:
+            status = exc.code if exc.code in (401, 403, 404) else 502
+            self.send_error(status, "Planet tile request was rejected")
+        except (urllib.error.URLError, TimeoutError):
+            self.send_error(502, "Planet tile service is unavailable")
+
+    def _amfat_config(self):
+        """Resolve the bundled SEN2SRLite adapter and official CC0 model."""
+        runner = PROJECT_ROOT / "tools" / "sen2sr_infer.py"
+        model_dir = PROJECT_ROOT / "models" / "SEN2SRLite_RGBN"
+        python_executable = PROJECT_ROOT / ".sen2sr-venv" / "Scripts" / "python.exe"
+        model_files = (
+            model_dir / "mlm.json", model_dir / "load.py",
+            model_dir / "model.safetensor", model_dir / "hard_constraint.safetensor",
+        )
+        ready_file = model_dir / ".runtime-ok"
+        return {
+            "runner": runner,
+            "model_dir": model_dir,
+            "python": python_executable,
+            "model_files": model_files,
+            "ready_file": ready_file,
+            "available": runner.is_file() and python_executable.is_file() and ready_file.is_file() and all(path.is_file() for path in model_files),
+        }
+
+    def _handle_amfat_status(self):
+        config = self._amfat_config()
+        missing = []
+        if not config["runner"].is_file():
+            missing.append("inference runner")
+        if not all(path.is_file() for path in config["model_files"]):
+            missing.append("official pretrained model")
+        if not config["python"].is_file():
+            missing.append("SEN2SR Python runtime")
+        elif not config["ready_file"].is_file():
+            missing.append("validated GPU inference")
+        payload = json.dumps({
+            "available": config["available"],
+            "model": "SEN2SRLite NonReference_RGBN_x4",
+            "input_resolution_m": 10,
+            "display_pixel_spacing_m": 2.5,
+            "analysis_authorized": False,
+            "source": "Best-clear Sentinel-2 L2A B04/B03/B02/B08 reflectance",
+            "tile_url": "/api/sen2sr/tiles/{z}/{x}/{y}.png" if config["available"] else None,
+            "missing": missing,
+            "license": "CC0-1.0",
+            "warning": "AI-reconstructed visualization; details may be synthetic. Use original 10 m imagery for analysis and evidence.",
+        }, indent=2).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
+
+    @staticmethod
+    def _tile_intersects_nigeria(z, x, y):
+        """Limit expensive experimental inference to the application's operating area."""
+        n = 2 ** z
+        lon_left = x / n * 360.0 - 180.0
+        lon_right = (x + 1) / n * 360.0 - 180.0
+        lat_top = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / n))))
+        lat_bottom = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * (y + 1) / n))))
+        return lon_right >= 2.0 and lon_left <= 15.0 and lat_top >= 3.0 and lat_bottom <= 15.0
+
+    def _handle_amfat_tile(self):
+        """Create and cache one display-only x4 tile with SEN2SRLite."""
+        config = self._amfat_config()
+        if not config["available"]:
+            self.send_error(503, "SEN2SRLite is not configured; see /api/amfat/status")
+            return
+        try:
+            tile_path = urlparse(self.path).path
+            prefix = "/api/sen2sr/tiles/" if tile_path.startswith("/api/sen2sr/tiles/") else "/api/amfat/tiles/"
+            tile_path = tile_path.removeprefix(prefix)
+            z_text, x_text, y_file = tile_path.split("/")
+            z, x, y = int(z_text), int(x_text), int(y_file.removesuffix(".png"))
+            if not (z == 16 and 0 <= x < 2 ** z and 0 <= y < 2 ** z):
+                raise ValueError("SEN2SRLite native inference is available at zoom 16")
+            if not self._tile_intersects_nigeria(z, x, y):
+                raise ValueError("SEN2SRLite inference is limited to Nigeria")
+            tile_data = _get_tile_urls()
+            rgb_template = tile_data.get("sr_rgb_url")
+            nir_template = tile_data.get("sr_nir_url")
+            if not rgb_template or not nir_template or tile_data.get("fallback"):
+                self.send_error(503, "Best-clear Sentinel-2 imagery is unavailable")
+                return
+            raw_scene_id = str(tile_data.get("timestamp") or "unknown")
+            scene_id = "".join(char if char.isalnum() or char in "-_." else "_" for char in raw_scene_id)
+            cache_file = AMFAT_CACHE_DIR / scene_id / str(z) / str(x) / f"{y}.png"
+            if not cache_file.is_file():
+                cache_file.parent.mkdir(parents=True, exist_ok=True)
+                # A source tile two levels lower spans a 4x4 grid at the
+                # requested zoom. SEN2SRLite x4 produces the matching 1024 px image.
+                source_z, source_x, source_y = z - 2, x // 4, y // 4
+                rgb_url = rgb_template.replace("{z}", str(source_z)).replace("{x}", str(source_x)).replace("{y}", str(source_y))
+                nir_url = nir_template.replace("{z}", str(source_z)).replace("{x}", str(source_x)).replace("{y}", str(source_y))
+                with _amfat_inference_lock:
+                    if not cache_file.is_file():
+                        def fetch_tile(url):
+                            request = urllib.request.Request(url, headers={"User-Agent": "OilWatch-Nigeria/1.0"})
+                            with urllib.request.urlopen(request, timeout=20) as response:
+                                return response.read()
+                        rgb_png, nir_png = fetch_tile(rgb_url), fetch_tile(nir_url)
+                        with tempfile.TemporaryDirectory(prefix="oilwatch-sen2sr-") as temp_dir:
+                            rgb_path = Path(temp_dir) / "rgb.png"
+                            nir_path = Path(temp_dir) / "nir.png"
+                            output_path = Path(temp_dir) / "output.png"
+                            rgb_path.write_bytes(rgb_png)
+                            nir_path.write_bytes(nir_png)
+                            completed = subprocess.run([
+                                str(config["python"]), str(config["runner"]),
+                                "--rgb", str(rgb_path), "--nir", str(nir_path),
+                                "--output", str(output_path), "--model-dir", str(config["model_dir"]),
+                            ], capture_output=True, text=True, timeout=180, check=False)
+                            if completed.returncode != 0 or not output_path.is_file():
+                                logger.error("SEN2SR runner failed: %s", completed.stderr[-2000:])
+                                self.send_error(502, "SEN2SR inference failed")
+                                return
+                            from PIL import Image
+                            with Image.open(output_path) as enhanced:
+                                if enhanced.width < 1024 or enhanced.height < 1024:
+                                    raise ValueError("SEN2SR runner must return at least a 1024 x 1024 PNG")
+                                enhanced = enhanced.convert("RGB")
+                                # One inference supplies every 4x4 child tile.
+                                for offset_y in range(4):
+                                    for offset_x in range(4):
+                                        target_x, target_y = source_x * 4 + offset_x, source_y * 4 + offset_y
+                                        target = AMFAT_CACHE_DIR / scene_id / str(z) / str(target_x) / f"{target_y}.png"
+                                        target.parent.mkdir(parents=True, exist_ok=True)
+                                        left, top = offset_x * 256, offset_y * 256
+                                        staging = target.with_suffix(".png.tmp")
+                                        enhanced.crop((left, top, left + 256, top + 256)).save(staging, "PNG", optimize=True)
+                                        staging.replace(target)
+            payload = cache_file.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/png")
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("X-OilWatch-Source", "Sentinel-2-10m")
+            self.send_header("X-OilWatch-Enhancement", "SEN2SRLite-RGBN-x4-display-only")
+            self.send_header("X-OilWatch-Analysis-Authorized", "false")
+            self.end_headers()
+            self.wfile.write(payload)
+        except ValueError as exc:
+            self.send_error(400, str(exc))
+        except subprocess.TimeoutExpired:
+            self.send_error(504, "SEN2SR inference timed out")
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            logger.warning("SEN2SR tile error: %s", exc)
+            self.send_error(502, "SEN2SR source tile is unavailable")
 
     def _handle_elevation_profile(self):
         """Sample SRTM elevation along a user-drawn lon,lat line."""
