@@ -3893,10 +3893,14 @@
                     const shortName = rawName.replace(/ flow station.*/i, '').replace(/ gas plant.*/i, '').replace(/ wellhead.*/i, '').split(' / ')[0].split(' · ')[0].trim();
                     const isValidName = shortName && !/^(na|n\/a|null|undefined|unknown|-|oil & gas field)$/i.test(shortName);
                     const clusterCount = feature.properties._clusterCount || 1;
-                    const multiStackTag = clusterCount > 1 ? ` (Stack ${clusterCount})` : '';
-                    fireLabel = isValidName
-                        ? `${shortName} Flare${multiStackTag} · ${frp < 10 ? frp.toFixed(1) : Math.round(frp)} MW`
-                        : `Oil Facility Flare · ${frp < 10 ? frp.toFixed(1) : Math.round(frp)} MW`;
+                    const labelValue = `${frp < 10 ? frp.toFixed(1) : Math.round(frp)} MW`;
+                    fireLabel = feature.properties.low_thermal_asset_candidate
+                        ? `Low-FRP asset-area candidate · ${labelValue}`
+                        : feature.properties._isCluster
+                            ? `Asset-area thermal cluster (${clusterCount} pixels) · ${labelValue}`
+                            : isValidName
+                                ? `Thermal observation near ${shortName} · ${labelValue}`
+                                : `Asset-area thermal observation · ${labelValue}`;
                 } else if (feature.properties._classification === 'pipeline_corridor_thermal_anomaly') {
                     const corridorName = feature.properties.corridor_association?.name || 'Pipeline Corridor';
                     const offsetKm = feature.properties._pipelineDistKm;
@@ -3907,14 +3911,17 @@
                     const isCluster = Boolean(feature.properties._isCluster);
                     const clusterCount = feature.properties._clusterCount || 1;
                     fireLabel = isCluster
-                        ? `🔥 Suspect Cluster (${clusterCount}) · ${frp < 10 ? frp.toFixed(1) : Math.round(frp)} MW`
-                        : `⚠️ Suspect Hotspot · ${frp < 10 ? frp.toFixed(1) : Math.round(frp)} MW`;
+                        ? `Unverified thermal cluster (${clusterCount} pixels) · ${frp < 10 ? frp.toFixed(1) : Math.round(frp)} MW`
+                        : `Unverified thermal hotspot · ${frp < 10 ? frp.toFixed(1) : Math.round(frp)} MW`;
+                    labelClass = ' viirs-fire-annotation--bunkering';
+                } else if (feature.properties.low_thermal_asset_candidate) {
+                    fireLabel = `Low-FRP asset-area candidate · ${frp.toFixed(1)} MW`;
                     labelClass = ' viirs-fire-annotation--bunkering';
                 } else if (frp > 0 && frp <= 6.0 && feature.properties._minInfraDistKm != null && feature.properties._minInfraDistKm > 1.0) {
                     fireLabel = `🔎 Low-Thermal Hotspot · ${frp.toFixed(1)} MW`;
                     labelClass = ' viirs-fire-annotation--bunkering';
                 } else {
-                    fireLabel = `Flare · ${frp < 10 ? frp.toFixed(1) : Math.round(frp)} MW`;
+                    fireLabel = `VIIRS thermal observation · ${frp < 10 ? frp.toFixed(1) : Math.round(frp)} MW`;
                 }
 
                 const annotation = isRecent ? `<em class="viirs-fire-annotation${labelClass}">${fireLabel}</em>` : '';
@@ -3966,9 +3973,11 @@
                     const facilityName = p._facilityName || '';
                     const shortName = facilityName.replace(/ flow station.*/i, '').replace(/ gas plant.*/i, '').replace(/ wellhead.*/i, '').split(' / ')[0].split(' · ')[0].trim();
                     const isValidName = shortName && !/^(na|n\/a|null|undefined|unknown|-|oil & gas field)$/i.test(shortName);
-                    headerBadge = `<div class="routine-flare-badge" style="background:rgba(34,197,94,0.15);color:#4ade80;border:1px solid rgba(34,197,94,0.4);padding:4px 8px;border-radius:4px;font-weight:bold;font-size:11px;">Verified Facility Flare · Licensed Operational Ground</div>`;
-                    headerEyebrow = `LICENSED FACILITY FLARING (${ageLabel})`;
-                    headerTitle = isValidName ? `${shortName} Operational Flare` : 'Facility Flare';
+                    headerBadge = `<div class="routine-flare-badge" style="background:rgba(34,197,94,0.15);color:#4ade80;border:1px solid rgba(34,197,94,0.4);padding:4px 8px;border-radius:4px;font-weight:bold;font-size:11px;">Asset association · source unconfirmed</div>`;
+                    headerEyebrow = `ASSET-AREA THERMAL OBSERVATION (${ageLabel})`;
+                    headerTitle = p.low_thermal_asset_candidate
+                        ? `Low-FRP observation${isValidName ? ` near ${shortName}` : ''}`
+                        : isValidName ? `${shortName} thermal observation` : 'Asset-area thermal observation';
                 } else if (p._classification === 'pipeline_corridor_thermal_anomaly') {
                     const corridorName = p.corridor_association?.name || 'Pipeline Corridor';
                     headerBadge = `<div class="pipeline-anomaly-badge" style="background:rgba(245,158,11,0.2);color:#fbbf24;border:1px solid rgba(245,158,11,0.5);padding:4px 8px;border-radius:4px;font-weight:bold;font-size:11px;">⚠️ Pipeline Right-of-Way Thermal Hotspot</div>`;
@@ -3978,9 +3987,9 @@
                     const isCluster = Boolean(p._isCluster);
                     const count = p._clusterCount || 1;
                     const offsetKm = p._minInfraDistKm ? p._minInfraDistKm.toFixed(1) : '3+';
-                    headerBadge = `<div class="bunkering-badge" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(239,68,68,0.55);padding:4px 8px;border-radius:4px;font-weight:bold;font-size:11px;">🚨 Requires Questioning · Activity Outside Facility Base (${offsetKm} km)</div>`;
-                    headerEyebrow = isCluster ? `SUSPICIOUS BUSH / CREEK ACTIVITY (${ageLabel})` : `UNVERIFIED REMOTE HIT (${ageLabel})`;
-                    headerTitle = isCluster ? `Suspicious Thermal Cluster (${count} Spots)` : 'Suspicious Remote Hotspot';
+                    headerBadge = `<div class="bunkering-badge" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(239,68,68,0.55);padding:4px 8px;border-radius:4px;font-weight:bold;font-size:11px;">Unverified candidate · review required (${offsetKm} km from mapped references)</div>`;
+                    headerEyebrow = isCluster ? `SAME-PASS THERMAL PIXEL GROUP (${ageLabel})` : `UNVERIFIED THERMAL OBSERVATION (${ageLabel})`;
+                    headerTitle = isCluster ? `Thermal cluster candidate (${count} pixels)` : 'Thermal hotspot candidate';
                 } else {
                     const facilityName = p._facilityName || '';
                     const shortName = facilityName.replace(/ flow station.*/i, '').replace(/ gas plant.*/i, '').replace(/ wellhead.*/i, '').split(' / ')[0].split(' · ')[0].trim();
@@ -3997,6 +4006,7 @@
                        </div>`
                     : '';
                 const infraInfo = p._minInfraDistKm != null ? `<div><span>Distance to asset references</span><strong>${p._minInfraDistKm.toFixed(2)} km</strong></div>` : '';
+                const landSourceCaution = `<div style="margin:6px 0;padding:6px 8px;background:rgba(148,163,184,0.08);border-left:3px solid #94a3b8;border-radius:3px;font-size:11px;color:#cbd5e1;"><strong>Interpretation:</strong> VIIRS identifies thermal pixels, not their cause. Flaring, vegetation burning, possible unlicensed combustion or bunkering, and sensor artefacts remain possible until checked against land cover and independent evidence.</div>${p.low_thermal_candidate_note ? `<small style="display:block;color:#94a3b8;margin:4px 0;">${p.low_thermal_candidate_note}</small>` : ''}`;
                 const pipeInfo = p._pipelineDistKm != null ? `<div><span>Pipeline distance</span><strong>${p._pipelineDistKm.toFixed(2)} km</strong></div>` : '';
                 const wellInfo = p._wellDistKm != null ? `<div><span>Nearest flare reference</span><strong>${p._wellDistKm.toFixed(1)} km</strong></div>` : '';
                 const corridorInfo = infraAlert?.site ? `<div><span>Sector</span><strong>${infraAlert.site}</strong></div>` : '';
@@ -4010,6 +4020,7 @@
                     </header>
                     ${assetTarget}
                     ${opticalMatchBadge}
+                    ${landSourceCaution}
                     <div class="hotspot-card__metrics">
                         <div><span>FRP</span><strong>${Number.isFinite(frp) ? frp.toFixed(2) : '—'} <small>MW</small></strong></div>
                         <div><span>Confidence</span><strong class="hotspot-confidence hotspot-confidence--${confidence}">${confidence}</strong></div>
@@ -4153,7 +4164,7 @@
             });
         });
 
-        // 3. Scan active 24h VIIRS fires for genuine Suspect Bunkering Clusters in Creeks/Bush (>= 3.0 km from facilities)
+        // 3. Surface active, unverified thermal pixel groups for analyst review.
         const reportedClusters = new Set();
         active24hFires.forEach(fire => {
             if (!fire.properties?._isSuspectBunkering || !fire.properties?.review_candidate || state.viirsFeedStatus !== 'available') return;
@@ -4173,18 +4184,18 @@
             alerts.push({
                 id: `viirs-bunker-${clusterKey}`,
                 time: new Date(fire.properties?.acq_time || now),
-                site: isCluster ? `Suspect Creek Cluster (${clusterSize} spots)` : 'Suspect Remote Hotspot',
+                site: isCluster ? `Thermal cluster candidate (${clusterSize} pixels)` : 'Thermal hotspot candidate',
                 layer: 'VIIRS Active Fire (24h)',
                 isViirsFire: true,
-                severity: isCluster ? 'critical' : 'warning',
-                title: isCluster ? 'Suspicious Bush/Creek Cluster' : 'Suspicious Remote Hotspot',
+                severity: 'warning',
+                title: isCluster ? 'Unverified thermal cluster' : 'Unverified thermal hotspot',
                 point: coords,
                 distanceKm: offsetKm,
                 frp: frp,
                 message: isCluster
-                    ? `Cluster of ${clusterSize} small fire spots (${frp.toFixed(1)} MW) in the monitored region (${offsetKm.toFixed(1)} km from asset references)${isNight ? ' · Night detection' : ''}`
-                    : `Low-intensity thermal hotspot (${frp.toFixed(1)} MW) in the monitored region (${offsetKm.toFixed(1)} km from asset references)${isNight ? ' · Night detection' : ''}`,
-                evidence: `Activity detected ${offsetKm.toFixed(1)} km from registered asset reference points. Thermal observation; land cover, source and legality require verification.`
+                    ? `Same-pass group of ${clusterSize} VIIRS pixels (${frp.toFixed(1)} MW FRP) ${offsetKm.toFixed(1)} km from mapped asset references${isNight ? ' · night pass' : ''}`
+                    : `Low-intensity VIIRS thermal observation (${frp.toFixed(1)} MW FRP) ${offsetKm.toFixed(1)} km from mapped asset references${isNight ? ' · night pass' : ''}`,
+                evidence: `Screening candidate only. Possible sources include flaring, vegetation burning, unlicensed combustion or bunkering, and sensor artefacts. VIIRS alone does not establish land cover, source or legality.`
             });
         });
 
@@ -4524,7 +4535,7 @@
             }
         }
 
-        // ── Suspect Bunkering Clusters Navigation & UI ──────
+        // ── Unverified VIIRS thermal cluster review ─────────
         renderSuspectClustersWidget();
         setupSuspectClustersNavigation();
 
@@ -5649,7 +5660,7 @@
     }
 
     // ═════════════════════════════════════════════════════════
-    // SUSPECT BUNKERING CLUSTERS & ALERTS FEED
+    // VIIRS THERMAL CLUSTER REVIEW & ALERTS FEED
     // ═════════════════════════════════════════════════════════
     const SUSPECT_BUNKERING_CLUSTERS = [];
     function refreshObservedClusters() {
@@ -5683,7 +5694,7 @@
                         <span class="viirs-flare viirs-flare--recent" style="--flare-size:24px">
                             <i></i><b></b>
                             <em class="viirs-fire-annotation viirs-fire-annotation--bunkering" style="display:block!important;">
-                                🔥 Suspect Cluster (${cluster.fires}) · ${cluster.peakFrp} MW
+                                Unverified thermal pixel group (${cluster.fires}) · ${cluster.peakFrp} MW
                             </em>
                         </span>
                     `,
@@ -5702,9 +5713,9 @@
                     <article class="hotspot-card" style="margin:0;padding:4px;">
                         <header class="hotspot-card__header">
                             <div class="bunkering-badge" style="background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(239,68,68,0.55);padding:4px 8px;border-radius:4px;font-weight:bold;font-size:11px;">
-                                🚨 THERMAL PIXEL GROUP · SOURCE UNCONFIRMED
+                                UNVERIFIED THERMAL PIXEL GROUP · SOURCE UNKNOWN
                             </div>
-                            <span class="hotspot-card__eyebrow">SURVEILLANCE FLIGHT TARGET</span>
+                            <span class="hotspot-card__eyebrow">REVIEW CANDIDATE · VERIFY BEFORE DISPATCH</span>
                             <h3>${cluster.name}</h3>
                             <p>${cluster.environment}</p>
                         </header>
@@ -5805,7 +5816,7 @@
             liveAlerts.push({
                 time: new Date(cluster.observed_at),
                 site: cluster.name,
-                message: `Group of ${cluster.fires} thermal pixel observations (${cluster.peakFrp} MW) in secluded creek/tree canopy (${cluster.distKm} km from asset references) · ${cluster.time}`,
+                message: `Group of ${cluster.fires} VIIRS thermal pixel observations (${cluster.peakFrp} MW) ${cluster.distKm} km from mapped asset references · ${cluster.time}`,
                 severity: 'warning',
                 evidence: `[VIIRS Thermal Intelligence] Spatially separated near-simultaneous satellite observations. Cause, land cover and number of physical sources require verification.`,
                 point: [cluster.lon, cluster.lat],

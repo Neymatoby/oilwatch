@@ -256,7 +256,7 @@ def screen(features, assets, corridors, history=()):
         p["_associatedFacilityCoords"] = nearest["coordinates"] if nearest and d <= 2.5 else None
 
         if is_at_facility:
-            p["_assetTarget"] = f"Verified facility perimeter: {nearest['name']}"
+            p["_assetTarget"] = f"Mapped facility reference: {nearest['name']}"
             flare_candidate = bool(p.get("frp", 0) and p["frp"] >= 8.0)
             p["_isOperationalFlare"] = False
             p["classification_hypothesis"] = "operational_flare" if flare_candidate else "facility_low_thermal_hotspot"
@@ -273,6 +273,20 @@ def screen(features, assets, corridors, history=()):
 
         p["_isIndustrialFlare"] = False
         p["industrial_flare_candidate"] = is_at_facility and bool(p.get("frp", 0) and p["frp"] >= 15.0)
+        # Preserve lower-energy detections near assets for analyst review. FRP and
+        # proximity are prioritization cues only; neither establishes a flare,
+        # bunkering, or a non-vegetation source.
+        p["low_thermal_asset_candidate"] = bool(
+            p.get("frp") is not None and 0 < p["frp"] <= 6.0
+            and ((d is not None and d <= 3.0)
+                 or (pipe["distance_km"] is not None and pipe["distance_km"] <= 1.0))
+            and p.get("confidence") in {"nominal", "high"}
+        )
+        if p["low_thermal_asset_candidate"]:
+            p["low_thermal_candidate_note"] = (
+                "Working review filter: 0-6 MW FRP, nominal/high confidence, and within 3 km of a mapped asset "
+                "or 1 km of a mapped corridor. Threshold is not a validated cause or bunkering classifier."
+            )
         p["_snappedToInfrastructure"] = False
         p["_isSuspectBunkering"] = False
         p["_isCluster"] = False
@@ -288,6 +302,8 @@ def screen(features, assets, corridors, history=()):
             p["priority_reasons"].append("near_reference_corridor")
         if d is not None and d <= 3:
             p["priority_reasons"].append("near_registered_asset")
+        if p["low_thermal_asset_candidate"]:
+            p["priority_reasons"].append("low_frp_near_oil_gas_reference_requires_review")
         if anomaly:
             p["priority_reasons"].append("historical_baseline_exceedance")
         if p["frp"] is not None and p["frp"] >= 100:
