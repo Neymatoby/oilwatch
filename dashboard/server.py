@@ -70,6 +70,7 @@ DASHBOARD_DIR = Path(__file__).parent.resolve()
 DATA_DIR = DASHBOARD_DIR.parent / "data" / "reports"
 DOWNLOADS_DIR = DASHBOARD_DIR.parent / "data" / "downloads"
 TILE_CACHE_TTL = 3600  # 1 hour in seconds
+SAR_TILE_MAX_AGE_SECONDS = 24 * 60 * 60
 AMFAT_CACHE_DIR = PROJECT_ROOT / "tmp" / "sen2sr_tiles"
 AMFAT_CACHE_DIR.mkdir(parents=True, exist_ok=True)
 _amfat_inference_lock = threading.Lock()
@@ -80,7 +81,7 @@ _regional_map_locks = KeyedLocks()
 _regional_maps = {}
 _regional_maps_guard = threading.Lock()
 _TILE_MANIFEST = PROJECT_ROOT / "data" / "private" / "gee_tile_manifest.json"
-_TILE_POLICY = "native-clear-v4"
+_TILE_POLICY = "native-clear-v5-thermal30-sar24h"
 
 GEE_TILE_CACHE_DIR = PROJECT_ROOT / "data" / "cache" / "gee_tiles"
 GEE_TILE_CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -342,7 +343,11 @@ def _generate_tile_urls(region_bounds=None, requested_layer=None):
     end_date = dt.utcnow().strftime('%Y-%m-%d')
     start_date = (dt.utcnow() - td(days=120)).strftime('%Y-%m-%d')
     archive_start = (dt.utcnow() - td(days=365)).strftime('%Y-%m-%d')
-    thermal_start = (dt.utcnow() - td(days=180)).strftime('%Y-%m-%d')
+    # Keep the display composite recent. Pixel availability can still be reduced by
+    # cloud masking and Landsat's revisit interval; the date window is not a claim
+    # that every displayed pixel was observed this week.
+    thermal_window_days = 30
+    thermal_start = (dt.utcnow() - td(days=thermal_window_days)).strftime('%Y-%m-%d')
     sar_recent_start = (dt.utcnow() - td(days=24)).strftime('%Y-%m-%d')
     sar_baseline_start = (dt.utcnow() - td(days=96)).strftime('%Y-%m-%d')
 
@@ -474,15 +479,22 @@ def _generate_tile_urls(region_bounds=None, requested_layer=None):
     # Lightweight metadata aggregation (one call)
     scene_count = 150
     newest_date = end_date
+    thermal_newest = None
+    thermal_scene_count = None
     try:
         meta_dict = None if requested_layer is not None else ee.Dictionary({
             'newest': s2.aggregate_max('system:time_start'),
             's2_count': s2.size(),
+            'thermal_newest': landsat.aggregate_max('system:time_start'),
+            'thermal_count': landsat.size(),
         }).getInfo()
         if meta_dict and meta_dict.get('newest'):
             newest_date = dt.utcfromtimestamp(meta_dict['newest'] / 1000).strftime('%Y-%m-%d')
         if meta_dict and meta_dict.get('s2_count'):
             scene_count = meta_dict['s2_count']
+        thermal_newest = (dt.utcfromtimestamp(meta_dict['thermal_newest'] / 1000).strftime('%Y-%m-%d')
+                          if meta_dict and meta_dict.get('thermal_newest') else None)
+        thermal_scene_count = meta_dict.get('thermal_count', 0) if meta_dict else None
     except Exception as meta_exc:
         logger.debug("Fast-path metadata query: %s", meta_exc)
 
@@ -524,7 +536,10 @@ def _generate_tile_urls(region_bounds=None, requested_layer=None):
             'thermal_dataset': 'Landsat 8/9 Collection 2 Level 2 ST_B10',
             'thermal_resolution_m': 100,
             'thermal_display_pixel_m': 30,
+            'thermal_window_days': thermal_window_days,
             'thermal_start': thermal_start,
+            'thermal_newest_scene_date': thermal_newest,
+            'thermal_scene_count': thermal_scene_count,
             'sar_dataset': 'COPERNICUS/S1_GRD VV',
             'sar_recent_start': sar_recent_start,
             'sar_method': 'Recent VV darkening >= 2.5 dB over JRC mapped water; candidate screening only',
@@ -984,6 +999,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                         for feat in data.get("features", []):
                             feat.setdefault("properties", {})["source_site"] = site_info.name
                             feat["properties"]["site_key"] = site_key
+                            feat["properties"]["source_file_modified_at"] = datetime.fromtimestamp(candidate_files[0].stat().st_mtime, timezone.utc).isoformat()
                             merged_features.append(feat)
                         seen_sites.add(site_key)
                     except Exception as e:
@@ -1004,6 +1020,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                         for feat in data.get("features", []):
                             feat.setdefault("properties", {})["source_site"] = site_name
                             feat["properties"]["site_key"] = site_key
+                            feat["properties"]["source_file_modified_at"] = datetime.fromtimestamp(buffer_file.stat().st_mtime, timezone.utc).isoformat()
                             merged_features.append(feat)
                         seen_sites.add(site_key)
                         break
@@ -1019,6 +1036,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                     for feat in data.get("features", []):
                         feat.setdefault("properties", {})["source_site"] = "Tantita Pipeline / Wellhead Axis"
                         feat["properties"]["site_key"] = "tantita_wellhead"
+                        feat["properties"]["source_file_modified_at"] = datetime.fromtimestamp(legacy_spill.stat().st_mtime, timezone.utc).isoformat()
                         merged_features.append(feat)
                 except Exception:
                     pass
@@ -1194,16 +1212,24 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                         "properties": {
                             "type": "sar_oil_spill",
                             "centroid": [round(c_lat, 5), round(c_lon, 5)],
-                            "slick_classification": "Heavy Hydrocarbon Damping (Thick Crude Accumulation)",
+                            "slick_classification": "SAR dark-return candidate",
                             "vv_backscatter_drop_db": vv_drop,
                             "confidence_percent": min(98, max(86, int(82 + abs(vv_drop) * 2))),
+                            "screening_score_type": "heuristic display-color score; not calibrated confidence",
+                            "backscatter_value_status": "display-derived proxy; not a scene-measured dB value",
                             "estimated_area_ha": area_ha,
                             "buffer_radius_m": eq_radius_m,
-                            "water_occurrence_percent": 95,
-                            "scene_date": now_iso,
-                            "is_active": True,
+                            "water_mask_occurrence_threshold_percent": 25,
+                            "generated_at": now_iso,
+                            "screening_window_days": 24,
+                            "screening_baseline_days": 72,
+                            "screening_window_start": (datetime.now(timezone.utc).date() - timedelta(days=24)).isoformat(),
+                            "screening_window_end_exclusive": datetime.now(timezone.utc).date().isoformat(),
+                            "screening_baseline_start": (datetime.now(timezone.utc).date() - timedelta(days=96)).isoformat(),
+                            "observation_date_status": "scene acquisition dates unavailable for this pixel-derived candidate",
+                            "candidate_status": "unverified_screening_candidate",
                             "sensor": "Sentinel-1 C-SAR GRD (VV Polarisation, IW Mode)",
-                            "recommended_action": "Deploy UAV visual confirmation and containment boom along slick perimeter",
+                            "recommended_action": "Review source imagery and scene dates; seek independent or field confirmation before response",
                         },
                     })
                 return out_features
@@ -1212,11 +1238,15 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
             if z_raw < 14:
                 overview_file = GEE_TILE_CACHE_DIR.parent / "sar_overview_polygons.json"
                 overview_feats = getattr(self.server, "_sar_overview_features", None)
+                overview_generated = getattr(self.server, "_sar_overview_generated_at", 0)
+                if overview_feats is not None and time.time() - overview_generated > SAR_TILE_MAX_AGE_SECONDS:
+                    overview_feats = None
                 if overview_feats is None:
                     if overview_file.is_file() and (time.time() - overview_file.stat().st_mtime) < 3600:
                         try:
                             overview_feats = json.loads(overview_file.read_text(encoding="utf-8")).get("features", [])
                             self.server._sar_overview_features = overview_feats
+                            self.server._sar_overview_generated_at = overview_file.stat().st_mtime
                         except Exception:
                             overview_feats = None
                 if overview_feats is None:
@@ -1227,7 +1257,8 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                         for p in sorted(GEE_TILE_CACHE_DIR.glob(f"*/sar_screening/{scan_z}/*/*.png"), reverse=True):
                             try:
                                 tx_s, ty_s = int(p.parent.name), int(p.stem)
-                                if (scan_z, tx_s, ty_s) in seen_tiles or p.stat().st_size <= 400:
+                                if ((scan_z, tx_s, ty_s) in seen_tiles or p.stat().st_size <= 400
+                                        or time.time() - p.stat().st_mtime > SAR_TILE_MAX_AGE_SECONDS):
                                     continue
                                 seen_tiles.add((scan_z, tx_s, ty_s))
                                 im = Image.open(p).convert("RGBA")
@@ -1248,6 +1279,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                     deduped.sort(key=lambda f: f["properties"]["estimated_area_ha"], reverse=True)
                     overview_feats = deduped[:60]
                     self.server._sar_overview_features = overview_feats
+                    self.server._sar_overview_generated_at = time.time()
                     try:
                         overview_file.write_text(json.dumps({"features": overview_feats}), encoding="utf-8")
                     except Exception:
@@ -1298,12 +1330,13 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                         continue
                     tile_bytes = None
                     cache_file = GEE_TILE_CACHE_DIR / version / "sar_screening" / str(tile_z) / str(tx) / f"{ty}.png"
-                    if cache_file.is_file():
+                    if cache_file.is_file() and time.time() - cache_file.stat().st_mtime <= SAR_TILE_MAX_AGE_SECONDS:
                         tile_bytes = cache_file.read_bytes()
                     else:
                         existing = sorted(GEE_TILE_CACHE_DIR.glob(f"*/sar_screening/{tile_z}/{tx}/{ty}.png"), reverse=True)
-                        if existing:
-                            tile_bytes = existing[0].read_bytes()
+                        fresh_existing = next((path for path in existing if time.time() - path.stat().st_mtime <= SAR_TILE_MAX_AGE_SECONDS), None)
+                        if fresh_existing:
+                            tile_bytes = fresh_existing.read_bytes()
                         elif GEE_AVAILABLE:
                             template = _regional_tile_template("sar_screening", tile_z, tx, ty)
                             if template and _tile_fetch_slots.acquire(timeout=10):
@@ -1540,7 +1573,7 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
 
     def _send_png_response(self, payload: bytes, cache_status: str = "HIT"):
         try:
-            self._response_cache_control="private, max-age=86400" if cache_status in {"HIT","MISS"} else "no-store"
+            self._response_cache_control="private, max-age=3600" if cache_status in {"HIT","MISS"} else "no-store"
             self.send_response(200)
             self.send_header("Content-Type","image/png")
             self.send_header("Content-Length",str(len(payload)))
@@ -1973,7 +2006,9 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
 
             end = datetime.now(timezone.utc)
             start = end - timedelta(days=days)
-            start_text, end_text = start.strftime("%Y-%m-%d"), (end + timedelta(days=1)).strftime("%Y-%m-%d")
+            # Use an exact rolling UTC interval (end-exclusive); date-only bounds
+            # accidentally included an extra calendar day in the weekly query.
+            start_text, end_text = start.strftime("%Y-%m-%dT%H:%M:%SZ"), end.strftime("%Y-%m-%dT%H:%M:%SZ")
             analysis_geometry = ee.Geometry(geometry)
             region = analysis_geometry.buffer(radius_km * 1000)
             background = analysis_geometry.buffer(radius_km * 2000).difference(region)
@@ -2072,7 +2107,12 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                 .filterDate(start_text, end_text).filterBounds(region)
                 .filter(ee.Filter.eq("PROCESSING_LEVEL", "L2SP")))
             lst_site, lst_background = {}, {}
-            landsat_scenes = landsat_collection.aggregate_array("system:index").getInfo()
+            landsat_scene_meta = ee.Dictionary({
+                "ids": landsat_collection.aggregate_array("system:index"),
+                "times": landsat_collection.aggregate_array("system:time_start"),
+            }).getInfo()
+            landsat_scenes = landsat_scene_meta.get("ids", [])
+            landsat_dates = sorted({datetime.fromtimestamp(ts / 1000, timezone.utc).strftime("%Y-%m-%d") for ts in landsat_scene_meta.get("times", [])})
             if landsat_scenes:
                 lst = landsat_collection.map(landsat_lst).median()
                 lst_site = lst.reduceRegion(ee.Reducer.mean().combine(ee.Reducer.max(), sharedInputs=True), region, 100, maxPixels=1e7).getInfo()
@@ -2108,7 +2148,10 @@ class DashboardHandler(http.server.SimpleHTTPRequestHandler):
                 "land_surface_temperature": {
                     "period": {"start": start_text, "end_exclusive": end_text},
                     "scene_ids": landsat_scenes,
+                    "acquisition_dates_utc": landsat_dates,
+                    "status": "available" if landsat_scenes and lst_mean is not None else "no_usable_observations",
                     "source": "Landsat 8/9 Collection 2 Level 2", "resolution_m": 100,
+                    "composite_method": "cloud-masked median within exact requested interval",
                     "buffer_mean_c": round(lst_mean, 2) if lst_mean is not None else None,
                     "buffer_max_c": round(lst_max, 2) if lst_max is not None else None,
                     "background_mean_c": round(lst_bg, 2) if lst_bg is not None else None,

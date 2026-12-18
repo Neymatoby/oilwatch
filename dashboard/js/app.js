@@ -2311,6 +2311,9 @@
                     : (observations.length ? `${observations.length} thermal observations returned across VIIRS feeds; repeated observations may share a source.` : 'No detection in available observations; this does not establish absence of hazards.')}</p>
             </div>`;
 
+        const lstStatus = lst.status === 'no_usable_observations'
+            ? 'No usable Landsat 8/9 surface-temperature scenes in this requested window. Values are left blank; use a longer interval or another sensor.'
+            : `Landsat acquisition date(s), UTC: ${(lst.acquisition_dates_utc || []).join(', ') || 'not returned'} · ${lst.scene_ids?.length || 0} scene(s) · cloud-masked median for the exact ${data.period.days}-day interval.`;
         document.getElementById('thermalResults').innerHTML = `
             <div class="thermal-assessment thermal-assessment--${assessmentConf}"><strong>${assessmentLabel}</strong><span>${assessmentConf} evidence confidence</span></div>
             <div class="thermal-feed-grid">${counts}</div>
@@ -2322,6 +2325,7 @@
                 <div><span>Mean surface temp.</span><strong>${lst.buffer_mean_c ?? '—'}${lst.buffer_mean_c == null ? '' : ' °C'}</strong></div>
                 <div><span>Background delta</span><strong>${lst.delta_c ?? '—'}${lst.delta_c == null ? '' : ' °C'}</strong></div>
             </div>
+            <div class="thermal-event-diag"><p>${lstStatus} Landsat revisit and cloud cover mean a weekly interval cannot guarantee a clear observation at every location; this result reports the scenes actually used.</p></div>
             <details class="thermal-evidence"><summary>${observations.length} observations in evidence table</summary><div>${observations.map(row => `<span>${row.observed_date || 'Unknown'} · ${row.sensor || 'Sensor'} · ${row.frp_mw ?? '—'} MW</span>`).join('')}</div></details>
             <div class="thermal-date">Observed ${data.period.start} to ${data.period.end} · generated ${new Date(data.generated_at).toLocaleString()}</div>`;
         state.thermalResultLayer?.clearLayers();
@@ -3443,7 +3447,7 @@
     function renderSingleSpillFeature(feat, targetLayer, isHistorical = false) {
         if (isHistorical) return; // Historical orange search rings disabled by operator preference
         const p = feat.properties || {};
-        if (p.type !== 'sar_oil_spill') return; // Only render verified deep-magenta SAR oil spill slicks
+        if (p.type !== 'sar_oil_spill') return; // Render SAR dark-return screening candidates.
 
         const geom = feat.geometry;
         if (!geom || !geom.coordinates) return;
@@ -3491,7 +3495,7 @@
             icon: L.divIcon({
                 className: 'spill-pulse-marker',
                 html: `
-                    <div class="radar-buzz-wrapper" title="SAR Oil Spill Slick (${p.vv_backscatter_drop_db || '-6.5'} dB damping · ${p.estimated_area_ha || '?'} ha)">
+                    <div class="radar-buzz-wrapper" title="SAR dark-return candidate · screening score ${p.confidence_percent ?? '—'} (not calibrated) · ${p.estimated_area_ha || '?'} ha">
                         <span class="radar-buzz-ring radar-buzz-ring--outer"></span>
                         <span class="radar-buzz-ring radar-buzz-ring--inner"></span>
                         <span class="radar-buzz-center"></span>
@@ -3508,19 +3512,21 @@
         const popupHTML = `
             <div class="spill-popup" style="min-width:270px;">
                 <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
-                    <span style="background:#ec4899;color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;text-transform:uppercase;">🚨 SAR Spill Slick Mask</span>
-                    <span style="background:rgba(168,85,247,0.22);color:#f472b6;border:1px solid #ec4899;font-size:9px;padding:2px 5px;border-radius:3px;">${p.confidence_percent || 94}% Confidence</span>
+                    <span style="background:#9d174d;color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;text-transform:uppercase;">SAR dark-return candidate</span>
+                    <span style="background:rgba(168,85,247,0.22);color:#f472b6;border:1px solid #ec4899;font-size:9px;padding:2px 5px;border-radius:3px;">Heuristic score ${p.confidence_percent ?? '—'} · not calibrated</span>
                 </div>
-                <strong style="color:#f472b6;font-size:13px;display:block;">${p.slick_classification || 'Heavy Hydrocarbon Damping Slick'}</strong>
+                <strong style="color:#f472b6;font-size:13px;display:block;">${p.slick_classification || 'SAR dark-return candidate'}</strong>
                 <div style="margin-top:6px;"><strong>Waterway / Zone:</strong> ${facilityName}</div>
                 <div><strong>Centroid:</strong> ${lat.toFixed(5)}°N, ${lng.toFixed(5)}°E</div>
-                <div><strong>Radar Damping:</strong> <span style="color:#ec4899;font-weight:700;">${p.vv_backscatter_drop_db || '-6.5'} dB</span> (Capillary wave suppression)</div>
+                <div><strong>Display-derived damping proxy:</strong> <span style="color:#ec4899;font-weight:700;">${p.vv_backscatter_drop_db ?? '—'}</span> (not a calibrated scene-measured dB value)</div>
                 <div><strong>Mapped Slick Area:</strong> ${p.estimated_area_ha || '?'} ha (~${p.buffer_radius_m || '?'}m equiv. radius)</div>
-                <div><strong>Surface Water Occurrence:</strong> ${p.water_occurrence_percent || 95}% (JRC Water Mask)</div>
+                <div><strong>Screening window:</strong> ${p.screening_window_start || `recent ${p.screening_window_days || 24} days`} to ${p.screening_window_end_exclusive || 'unknown'}; baseline starts ${p.screening_baseline_start || 'unknown'}</div>
+                <div><strong>Acquisition date:</strong> unavailable for this pixel-derived candidate</div>
+                <div><strong>Generated:</strong> ${p.generated_at || 'unknown'}</div>
                 <div style="margin-top:6px;padding:6px;background:rgba(236,72,153,0.12);border-left:2px solid #ec4899;font-size:10px;color:#fce7f3;line-height:1.4;">
                     <strong>Tactical Action:</strong> ${p.recommended_action || 'Deploy UAV visual confirmation and containment boom along slick perimeter.'}
                 </div>
-                <small style="display:block;margin-top:6px;color:#94a3b8;font-size:9px;">Sensor: Sentinel-1 C-SAR GRD (VV) · Dynamic pixel-contour mask</small>
+                <small style="display:block;margin-top:6px;color:#94a3b8;font-size:9px;">Sentinel-1 VV screening candidate. Dark returns can have other causes; verify scene dates, wind/sea state, vessel activity, and independent evidence before attributing oil or dispatching response.</small>
             </div>
         `;
         pulsingMarker.bindPopup(popupHTML, { maxWidth: 320 });
@@ -3807,8 +3813,9 @@
         const selected=selection.selected;
         const badge=document.getElementById('timelineCountBadge');
         if (badge) {
-            badge.textContent=`${selected.length.toLocaleString()} observations · ${visibleFires.length.toLocaleString()} on map`;
-            badge.title=selection.grouped?'Overview markers represent nearby observations. Zoom in to resolve them. All seven days remain loaded.':'All observations in the selected period remain loaded; the map draws the current viewport.';
+            const freshnessLabel = state.viirsFeedStatus === 'available' ? '' : ` · ${state.viirsFeedStatus === 'stale' ? 'STALE CACHE' : 'FEED UNAVAILABLE'}`;
+            badge.textContent=`${selected.length.toLocaleString()} observations · ${visibleFires.length.toLocaleString()} on map${freshnessLabel}`;
+            badge.title=`${selection.grouped?'Overview markers represent nearby observations. Zoom in to resolve them. ':''}${state.viirsFeedStatus === 'available' ? 'Current provider refresh is available. ' : `Historical cached observations only; provider refresh is ${state.viirsFeedStatus}. Last successful fetch: ${state.viirsFetchedAt || 'unknown'}. `}All seven days remain loaded.`;
         }
         const sliderVal=document.getElementById('timelineSliderValue');
         if (sliderVal) sliderVal.textContent=maxHours<=24?`${maxHours} hours`:`${Math.round(maxHours/24)} days`;
@@ -3924,10 +3931,11 @@
                     fireLabel = `VIIRS thermal observation · ${frp < 10 ? frp.toFixed(1) : Math.round(frp)} MW`;
                 }
 
-                const annotation = isRecent ? `<em class="viirs-fire-annotation${labelClass}">${fireLabel}</em>` : '';
+                const annotationText = state.viirsFeedStatus === 'available' ? fireLabel : `CACHED HISTORY · ${fireLabel}`;
+                const annotation = isRecent ? `<em class="viirs-fire-annotation${labelClass}">${annotationText}</em>` : '';
 
                 // Radar pulse ONLY for genuine trend anomalies (spikes/explosions) or suspect illegal bunkering
-                const alertPulse = isTrendAnomaly
+                const alertPulse = state.viirsFeedStatus !== 'available' ? '' : isTrendAnomaly
                     ? '<span class="viirs-pipeline-alert-pulse" title="7-day Trend Anomaly Spike"></span>'
                     : (isSuspect ? '<span class="viirs-bunkering-pulse" title="Thermal group near oil and gas infrastructure"></span>' : '');
 
@@ -4720,7 +4728,7 @@
                 const thermalTileLayer = createReliableGeeLayer(data.thermal_url, {
                     ...TILE_OPTS,
                     pane: 'analyticalRasterPane',
-                    attribution: 'Landsat 8/9 Collection 2 Level 2 surface temperature · native thermal resolution approximately 100 m',
+                    attribution: `Landsat 8/9 L2 surface-temperature context · ${data.metadata?.thermal_window_days || 30}-day cloud-masked composite (${data.metadata?.thermal_start || 'date unavailable'} to ${data.metadata?.date_end || 'latest'}) · newest scene ${data.metadata?.thermal_newest_scene_date || 'unknown'} · ${data.metadata?.thermal_scene_count ?? 'unknown'} scenes · ~100 m native; pixel dates vary`,
                     maxNativeZoom: 11,
                     opacity: 0.78,
                 });
@@ -5668,7 +5676,7 @@
         if(state.clusterSelectionKey===key)return;
         state.clusterSelectionKey=key;
         SUSPECT_BUNKERING_CLUSTERS.length=0;
-        if (!['available','stale'].includes(state.viirsFeedStatus)) return;
+        if (state.viirsFeedStatus !== 'available') return;
         SUSPECT_BUNKERING_CLUSTERS.push(...OilWatchViirs.clusterCandidates(state.allOilFires || [],state.viirsTimelineHours || 24));
         currentClusterIdx=Math.min(currentClusterIdx, Math.max(0,SUSPECT_BUNKERING_CLUSTERS.length-1));
     }
