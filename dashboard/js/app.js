@@ -3889,50 +3889,22 @@
 
                 const { isTrendAnomaly } = checkTrendAnomaly(feature);
 
-                let fireLabel = '';
-                let labelClass = '';
-
-                if (isTrendAnomaly) {
-                    fireLabel = `⚠️ Trend Anomaly · ${frp < 10 ? frp.toFixed(1) : Math.round(frp)} MW`;
-                    labelClass = ' viirs-fire-annotation--trend';
-                } else if (feature.properties._classification === 'facility_operational_flare' || feature.properties._classification === 'facility_low_thermal_hotspot' || feature.properties._facilityName) {
-                    const rawName = feature.properties._facilityName || '';
-                    const shortName = rawName.replace(/ flow station.*/i, '').replace(/ gas plant.*/i, '').replace(/ wellhead.*/i, '').split(' / ')[0].split(' · ')[0].trim();
-                    const isValidName = shortName && !/^(na|n\/a|null|undefined|unknown|-|oil & gas field)$/i.test(shortName);
-                    const clusterCount = feature.properties._clusterCount || 1;
-                    const labelValue = `${frp < 10 ? frp.toFixed(1) : Math.round(frp)} MW`;
-                    fireLabel = feature.properties.low_thermal_asset_candidate
-                        ? `Low-FRP asset-area candidate · ${labelValue}`
-                        : feature.properties._isCluster
-                            ? `Asset-area thermal cluster (${clusterCount} pixels) · ${labelValue}`
-                            : isValidName
-                                ? `Thermal observation near ${shortName} · ${labelValue}`
-                                : `Asset-area thermal observation · ${labelValue}`;
-                } else if (feature.properties._classification === 'pipeline_corridor_thermal_anomaly') {
-                    const corridorName = feature.properties.corridor_association?.name || 'Pipeline Corridor';
-                    const offsetKm = feature.properties._pipelineDistKm;
-                    const offsetLabel = offsetKm != null ? ` · ${offsetKm.toFixed(1)} km offset` : '';
-                    fireLabel = `⚠️ ${corridorName} ROW Anomaly · ${frp < 10 ? frp.toFixed(1) : Math.round(frp)} MW${offsetLabel}`;
-                    labelClass = ' viirs-fire-annotation--trend';
-                } else if (isSuspect) {
-                    const isCluster = Boolean(feature.properties._isCluster);
-                    const clusterCount = feature.properties._clusterCount || 1;
-                    fireLabel = isCluster
-                        ? `Unverified thermal cluster (${clusterCount} pixels) · ${frp < 10 ? frp.toFixed(1) : Math.round(frp)} MW`
-                        : `Unverified thermal hotspot · ${frp < 10 ? frp.toFixed(1) : Math.round(frp)} MW`;
-                    labelClass = ' viirs-fire-annotation--bunkering';
-                } else if (feature.properties.low_thermal_asset_candidate) {
-                    fireLabel = `Low-FRP asset-area candidate · ${frp.toFixed(1)} MW`;
-                    labelClass = ' viirs-fire-annotation--bunkering';
-                } else if (frp > 0 && frp <= 6.0 && feature.properties._minInfraDistKm != null && feature.properties._minInfraDistKm > 1.0) {
-                    fireLabel = `🔎 Low-Thermal Hotspot · ${frp.toFixed(1)} MW`;
-                    labelClass = ' viirs-fire-annotation--bunkering';
-                } else {
-                    fireLabel = `VIIRS thermal observation · ${frp < 10 ? frp.toFixed(1) : Math.round(frp)} MW`;
-                }
-
-                const annotationText = state.viirsFeedStatus === 'available' ? fireLabel : `CACHED HISTORY · ${fireLabel}`;
-                const annotation = isRecent ? `<em class="viirs-fire-annotation${labelClass}">${annotationText}</em>` : '';
+                const classification = feature.properties._classification;
+                const isPipeline = classification === 'pipeline_corridor_thermal_anomaly';
+                const isAsset = ['facility_operational_flare', 'facility_low_thermal_hotspot'].includes(classification) || Boolean(feature.properties._facilityName);
+                const isLowFrpCandidate = Boolean(feature.properties.low_thermal_asset_candidate || feature.properties.low_thermal_candidate);
+                const frpLabel = `${frp < 10 ? frp.toFixed(1) : Math.round(frp)} MW`;
+                const fireLabel = isTrendAnomaly || isPipeline ? `ROW · ${frpLabel}`
+                    : isSuspect ? `Review · ${frpLabel}`
+                    : isLowFrpCandidate ? `Low FRP · ${frpLabel}`
+                    : isAsset ? `Asset · ${frpLabel}`
+                    : `VIIRS · ${frpLabel}`;
+                const labelClass = isTrendAnomaly || isPipeline ? ' viirs-fire-annotation--trend'
+                    : isSuspect || isLowFrpCandidate ? ' viirs-fire-annotation--bunkering' : '';
+                // Keep labels for detailed inspection zooms; names, offsets and evidence remain in the popup.
+                const showAnnotation = isRecent && state.map.getZoom() >= 11;
+                const annotationText = state.viirsFeedStatus === 'available' ? fireLabel : `History · ${fireLabel}`;
+                const annotation = showAnnotation ? `<em class="viirs-fire-annotation${labelClass}">${annotationText}</em>` : '';
 
                 // Radar pulse ONLY for genuine trend anomalies (spikes/explosions) or suspect illegal bunkering
                 const alertPulse = state.viirsFeedStatus !== 'available' ? '' : isTrendAnomaly

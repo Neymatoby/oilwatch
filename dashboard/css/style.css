@@ -2270,7 +2270,7 @@ body.layers-collapsed .layer-sidecar.workspace-panel { transform: translateX(-11
 .viirs-flare--recent i { background:linear-gradient(135deg,#fff7ed 8%,#fb923c 38%,#ef4444 76%,#991b1b); }
 .viirs-flare--recent::after { background:rgba(239,68,68,.62); }
 /* ── Sleek, professional fire telemetry place cards (compact, static, no bouncing) ── */
-.viirs-fire-annotation { position:absolute; left:50%; bottom:calc(100% + 4px); display:none; min-width:max-content; padding:2px 5.5px; border:1px solid rgba(255,255,255,0.22); border-radius:3px; color:#f1f5f9; background:rgba(15,23,42,0.88); backdrop-filter:blur(4px); box-shadow:0 2px 6px rgba(0,0,0,0.45); font:600 8.5px/1.2 'Inter',-apple-system,sans-serif; font-style:normal; letter-spacing:0.04em; transform:translateX(-50%); pointer-events:none; white-space:nowrap; }
+.viirs-fire-annotation { position:absolute; left:50%; bottom:calc(100% + 4px); display:none; width:max-content; max-width:128px; min-width:0; overflow:hidden; text-overflow:ellipsis; padding:2px 5.5px; border:1px solid rgba(255,255,255,0.22); border-radius:3px; color:#f1f5f9; background:rgba(15,23,42,0.88); backdrop-filter:blur(4px); box-shadow:0 2px 6px rgba(0,0,0,0.45); font:600 8.5px/1.2 'Inter',-apple-system,sans-serif; font-style:normal; letter-spacing:0.04em; transform:translateX(-50%); pointer-events:none; white-space:nowrap; }
 .show-fire-annotations .viirs-fire-annotation { display:block; }
 .viirs-flare--recent .viirs-fire-annotation { border-color:rgba(251,146,60,0.55); background:rgba(15,23,42,0.92); color:#fed7aa; }
 .viirs-fire-annotation--trend { border-color:#f59e0b!important; background:rgba(30,27,75,0.95)!important; color:#fef08a!important; box-shadow:0 0 10px rgba(245,158,11,0.35)!important; }
