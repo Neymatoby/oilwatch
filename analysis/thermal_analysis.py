@@ -17,6 +17,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 
 import config
+from monitoring.baselines import temperature_baseline
 
 logger = logging.getLogger(__name__)
 
@@ -55,7 +56,7 @@ class AnomalyResult:
 # Internal helpers
 # ---------------------------------------------------------------------------
 
-def _load_geotiff_as_array(filepath: Path) -> Optional[np.ndarray]:
+def _load_geotiff_as_array(filepath: Path, variable: str = "temperature") -> Optional[np.ndarray]:
     """Load a single-band GeoTIFF as a masked numpy array.
 
     Returns *None* if the file cannot be read or has no valid pixels.
@@ -81,7 +82,14 @@ def _load_geotiff_as_array(filepath: Path) -> Optional[np.ndarray]:
         valid = data[np.isfinite(data)]
         # Physically plausible land-surface temperature guardrail. This also
         # prevents binary masks/indices from being mistaken for Celsius data.
-        valid = valid[(valid >= 5.0) & (valid <= 90.0)]
+        if variable == "temperature":
+            valid = valid[(valid >= 5.0) & (valid <= 90.0)]
+        elif variable == "binary_mask":
+            valid = valid[np.isin(valid, [0.0, 1.0])]
+        elif variable == "spectral_index":
+            valid = valid[(valid >= -1.0) & (valid <= 1.0)]
+        else:
+            raise ValueError("Unknown raster variable")
 
         if valid.size == 0:
             logger.warning("No valid pixels in %s", filepath)
@@ -173,13 +181,13 @@ def detect_anomalies(
     AnomalyResult
     """
     temps = np.asarray(temperatures, dtype=np.float64)
-    temps = temps[~np.isnan(temps)]
+    temps = temps[np.isfinite(temps)]
 
-    if temps.size == 0 or np.isnan(baseline_mean) or baseline_std <= 0:
+    if temps.size == 0 or not np.isfinite(baseline_mean) or not np.isfinite(baseline_std) or baseline_std <= 0:
         return AnomalyResult(
             is_anomaly=False,
             deviation_sigma=0.0,
-            severity="normal",
+            severity="insufficient_data",
             details="Insufficient data for anomaly detection.",
         )
 
@@ -187,9 +195,9 @@ def detect_anomalies(
     deviation = (current_mean - baseline_mean) / baseline_std
     thresholds = config.THRESHOLDS
 
-    if deviation >= thresholds.critical_sigma:
+    if deviation >= max(threshold_sigma, thresholds.critical_sigma):
         severity = "critical"
-    elif deviation >= thresholds.warning_sigma:
+    elif deviation >= threshold_sigma:
         severity = "warning"
     else:
         severity = "normal"
@@ -318,10 +326,11 @@ def analyze_site(
         "lat": site_info.lat,
         "lon": site_info.lon,
         "date": date,
+        "facility_type": getattr(site_info, "facility_type", "oilwell"),
         "datasets": {},
         "data_quality": {
             "baseline": "site_historical" if baseline_mean is not None and baseline_std is not None else "provisional_climatology",
-            "alert_confidence": "high" if baseline_mean is not None and baseline_std is not None else "low",
+            "alert_confidence": "unvalidated" if baseline_mean is not None and baseline_std is not None else "none",
             "limitations": [] if baseline_mean is not None and baseline_std is not None else [
                 "Uses a generic 30±3°C baseline; do not treat status as a validated incident alert."
             ],
@@ -347,16 +356,24 @@ def analyze_site(
                 "reason": "All pixels were masked by source QA or failed physical-range validation.",
             }
             continue
+        matched = temperature_baseline(config.OUTPUT_DIR / site_name / dataset_name, date)
+        matched_available = matched["status"] == "available"
+        has_baseline = (baseline_mean is not None and baseline_std is not None) or matched_available
+        dataset_mean = baseline_mean if baseline_mean is not None else matched.get("mean", bl_mean)
+        dataset_std = baseline_std if baseline_std is not None else matched.get("std", bl_std)
         anomaly = detect_anomalies(
             [stats.mean] if not np.isnan(stats.mean) else [],
-            bl_mean,
-            bl_std,
-        )
+            dataset_mean,
+            dataset_std,
+        ) if has_baseline else AnomalyResult(severity="insufficient_data", details="Matched historical baseline unavailable")
 
         results["datasets"][dataset_name] = {
             "status": "analyzed",
             "stats": stats.to_dict(),
-            "anomaly": anomaly.to_dict(),
+            "baseline": matched,
+            "anomaly": anomaly.to_dict() if has_baseline else {
+                "is_anomaly": False, "severity": "insufficient_data", "deviation_sigma": None,
+                "details": "No matched site historical baseline; temperature context only."},
             "provenance": {
                 "variable": "land_surface_temperature_celsius",
                 "spatial_resolution_m": 1000 if dataset_name == "modis_thermal" else 100,
@@ -371,7 +388,7 @@ def analyze_site(
         hotspot_files = sorted(swir_path.rglob("*.tif"))
         hotspot_pixels = []
         for hotspot_file in hotspot_files:
-            values = _load_geotiff_as_array(hotspot_file)
+            values = _load_geotiff_as_array(hotspot_file, variable="binary_mask")
             if values is not None:
                 hotspot_pixels.append(values)
         if hotspot_pixels:
@@ -420,6 +437,8 @@ def analyze_site(
         results["data_quality"]["limitations"].append(
             "No QA-valid thermal pixels were available; no thermal status was assigned."
         )
+    elif all(value == "insufficient_data" for value in severities):
+        results["status"] = "insufficient_data"
     elif "critical" in severities:
         results["status"] = "critical"
     elif "warning" in severities:

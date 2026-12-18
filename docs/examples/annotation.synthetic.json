@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "event_id": "example-001",
+  "observation": {
+    "type": "Point",
+    "coordinates": [
+      0,
+      0
+    ],
+    "timestamp": "2026-01-01T12:00:00Z",
+    "source": "Fictional example",
+    "coordinate_uncertainty_m": 500
+  },
+  "claim": {
+    "text": "Possible thermal anomaly",
+    "status": "unverified",
+    "validation_required": [
+      "review original imagery",
+      "compare temporal baseline",
+      "independent field review"
+    ]
+  }
+}

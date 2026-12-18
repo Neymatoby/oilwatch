@@ -35,11 +35,26 @@ _HEALTH_FILE = config.REPORT_DIR / "scheduler_health.json"
 # ---------------------------------------------------------------------------
 
 def run_scheduled_job() -> None:
+    """Release run locks on all error paths, including report/health failures."""
+    try:
+        _run_scheduled_job_impl()
+    finally:
+        # Only the process that acquired the lock may remove it.
+        if globals().get("_owned_run_lock"):
+            _LOCK_FILE.unlink(missing_ok=True)
+            globals()["_owned_run_lock"] = False
+
+
+def _run_scheduled_job_impl() -> None:
     """Execute a single pipeline iteration: download → analyse → report.
 
     This function is safe to call directly for a one-shot run or to
     be registered with the ``schedule`` library for recurring execution.
     """
+    global _owned_run_lock
+    _owned_run_lock = False
+    _LOCK_FILE.parent.mkdir(parents=True, exist_ok=True)
+    _HEALTH_FILE.parent.mkdir(parents=True, exist_ok=True)
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     if _LOCK_FILE.exists() and time.time() - _LOCK_FILE.stat().st_mtime > 12 * 3600:
         logger.warning("Removing stale acquisition lock older than 12 hours.")
@@ -48,6 +63,7 @@ def run_scheduled_job() -> None:
         lock_fd = os.open(_LOCK_FILE, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
         os.write(lock_fd, run_id.encode("ascii"))
         os.close(lock_fd)
+        _owned_run_lock = True
     except FileExistsError:
         logger.warning("A daily acquisition is already running; skipping %s.", run_id)
         return
@@ -95,9 +111,11 @@ def run_scheduled_job() -> None:
         )
 
     # ── Step 3: Generate report ───────────────────────────────────────
+    report_ok = False
     try:
         logger.info("[3/3] Generating report …")
         report_path = generate_report(analysis_results, date=today)
+        report_ok = True
         logger.info("[3/3] Report saved → %s", report_path)
     except Exception:
         logger.error(
@@ -116,7 +134,8 @@ def run_scheduled_job() -> None:
     )
     health.update({
         "finished_at": datetime.now(timezone.utc).isoformat(),
-        "status": "success" if successful and not errors else ("partial" if successful else "failed"),
+        "status": "success" if successful and not errors and report_ok else ("partial" if successful else "failed"),
+        "report_generated": report_ok,
         "successful_datasets": successful,
         "dataset_errors": errors,
     })

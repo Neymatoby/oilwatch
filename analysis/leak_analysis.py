@@ -108,12 +108,10 @@ def analyze_site_leaks(
     # Determine alert status
     total = summary.get("total_alerts", 0)
     flares = summary.get("flares", 0)
-    if flares > 0:
-        status = "critical"
-    elif total > 0:
+    if total > 0:
         status = "warning"
     else:
-        status = "normal"
+        status = "no_detected_anomaly"
 
     return {
         "site": site_key,

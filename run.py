@@ -187,11 +187,239 @@ def _cmd_daily(args: argparse.Namespace) -> None:
     run_scheduled_job()
 
 
+_tunnel_proc = None
+
+
+def _stop_public_tunnel() -> None:
+    """Terminate any running public SSH tunnel subprocess."""
+    global _tunnel_proc
+    if _tunnel_proc is not None:
+        try:
+            _tunnel_proc.terminate()
+            _tunnel_proc.wait(timeout=2)
+        except Exception:
+            try:
+                _tunnel_proc.kill()
+            except Exception:
+                pass
+        _tunnel_proc = None
+
+
+def _start_public_tunnel(port: int, wait_for_url: bool = False) -> str | None:
+    """Spawn an SSH tunnel to localhost.run for temporary public access.
+
+    Uses 127.0.0.1 directly to prevent IPv6 localhost resolution failures on Windows.
+    Runs entirely in a background daemon thread so the main server is not blocked.
+    The public URL is logged, printed, and saved to tmp/public_url.txt.
+    """
+    global _tunnel_proc
+    import subprocess
+    import threading
+    import re
+    import time
+    import atexit
+
+    tmp_dir = _PROJECT_ROOT / "tmp"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+    tunnel_out = tmp_dir / "tunnel_output.log"
+    tunnel_url_file = tmp_dir / "public_url.txt"
+    pid_file = tmp_dir / "tunnel.pid"
+
+    # Check if an existing tunnel process is already healthy and running
+    if _tunnel_proc is not None and _tunnel_proc.poll() is None:
+        if tunnel_url_file.exists():
+            current_url = tunnel_url_file.read_text(encoding="utf-8").strip()
+            if current_url:
+                print(f"  ℹ️  Public tunnel already active: {current_url}", flush=True)
+                return current_url
+
+    # Check if a detached tunnel from pid_file is still running
+    if pid_file.exists():
+        try:
+            saved_pid = int(pid_file.read_text(encoding="utf-8").strip())
+            # Check if this PID is an active ssh process
+            import ctypes
+            kernel32 = ctypes.windll.kernel32
+            SYNCHRONIZE = 0x00100000
+            h = kernel32.OpenProcess(SYNCHRONIZE, False, saved_pid)
+            if h:
+                kernel32.CloseHandle(h)
+                if tunnel_url_file.exists():
+                    current_url = tunnel_url_file.read_text(encoding="utf-8").strip()
+                    if current_url:
+                        print()
+                        print("  ┌────────────────────────────────────────────────────────┐")
+                        print("  │            🌐  PUBLIC ACCESS LINK ACTIVE               │")
+                        print(f"  │  {current_url : <54}│")
+                        print("  │                                                        │")
+                        print("  │  Active HTTPS address for external viewers.            │")
+                        print("  └────────────────────────────────────────────────────────┘")
+                        print(flush=True)
+                        return current_url
+        except Exception:
+            pass
+
+    # Clear previous run's files
+    for f in (tunnel_out, tunnel_url_file, pid_file):
+        try:
+            if f.exists():
+                f.unlink()
+        except Exception:
+            pass
+
+    found_url = [None]
+    url_event = threading.Event()
+
+    def _tunnel_worker() -> None:
+        global _tunnel_proc
+        fout = None
+        try:
+            fout = open(tunnel_out, "w", encoding="utf-8", errors="replace")
+            _tunnel_proc = subprocess.Popen(
+                [
+                    "ssh",
+                    "-o", "StrictHostKeyChecking=no",
+                    "-o", "ServerAliveInterval=30",
+                    "-o", "ServerAliveCountMax=3",
+                    "-R", f"80:127.0.0.1:{port}",
+                    "nokey@localhost.run",
+                ],
+                stdout=fout,
+                stderr=subprocess.STDOUT,
+                stdin=subprocess.DEVNULL,
+            )
+            try:
+                pid_file.write_text(str(_tunnel_proc.pid), encoding="utf-8")
+            except Exception:
+                pass
+            atexit.register(_stop_public_tunnel)
+
+            # Poll the output file for the public HTTPS address
+            for _ in range(60):
+                time.sleep(0.5)
+                if not tunnel_out.exists():
+                    continue
+                try:
+                    text = tunnel_out.read_text(encoding="utf-8", errors="replace")
+                    match = re.search(r"https://[a-z0-9]+\.lhr\.life", text)
+                    if match:
+                        url = match.group(0)
+                        found_url[0] = url
+                        tunnel_url_file.write_text(url, encoding="utf-8")
+                        print()
+                        print("  ┌────────────────────────────────────────────────────────┐")
+                        print("  │            🌐  PUBLIC ACCESS LINK ONLINE               │")
+                        print(f"  │  {url : <54}│")
+                        print("  │                                                        │")
+                        print("  │  Temporary HTTPS address for external viewers.         │")
+                        print("  │  Link expires automatically when server stops.         │")
+                        print("  └────────────────────────────────────────────────────────┘")
+                        print(flush=True)
+                        url_event.set()
+                        break
+                except Exception:
+                    pass
+            else:
+                print("  ⚠️  Public tunnel: could not obtain URL within 30 seconds.", flush=True)
+                url_event.set()
+
+            _tunnel_proc.wait()
+        except FileNotFoundError:
+            print("  ⚠️  Public tunnel skipped: ssh.exe not found on PATH.", flush=True)
+            url_event.set()
+        except Exception as exc:
+            print(f"  ⚠️  Public tunnel failed: {exc}", flush=True)
+            url_event.set()
+        finally:
+            if fout:
+                try:
+                    fout.close()
+                except Exception:
+                    pass
+
+    thread = threading.Thread(target=_tunnel_worker, daemon=True, name="public-tunnel")
+    thread.start()
+
+    if wait_for_url:
+        url_event.wait(timeout=25)
+        return found_url[0]
+    return None
+
+
+
+def _is_oilwatch_server(p: int) -> bool:
+    """Check if the service on port p is actually the OilWatch/NG Energy Map dashboard."""
+    try:
+        import urllib.request
+        req = urllib.request.Request(f"http://127.0.0.1:{p}/", headers={"User-Agent": "OilWatch-Check"})
+        with urllib.request.urlopen(req, timeout=1.2) as resp:
+            content = resp.read().decode("utf-8", errors="ignore")
+            if "NG Energy Map" in content or "OilWatch" in content or "geoworkbench" in content or "api/latest" in content:
+                return True
+    except Exception:
+        pass
+    return False
+
+
+def _find_free_port(preferred: int = 8080) -> int:
+    """Find a free port starting with preferred, checking if it is available or already OilWatch."""
+    import socket
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.settimeout(0.3)
+        if s.connect_ex(("127.0.0.1", preferred)) != 0:
+            return preferred
+    if _is_oilwatch_server(preferred):
+        return preferred
+    for candidate in [8085, 8086, 8087, 8089, 8090, 8091, 8092]:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.settimeout(0.3)
+            if s.connect_ex(("127.0.0.1", candidate)) != 0:
+                return candidate
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("", 0))
+        return s.getsockname()[1]
+
+
 def _cmd_dashboard(args: argparse.Namespace) -> None:
     """Launch the full dashboard and initialize Earth Engine automatically."""
+    import socket
+    port = args.port
+
+    # Check if requested port is active
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.settimeout(0.5)
+        is_port_open = (s.connect_ex(("127.0.0.1", port)) == 0)
+
+    if is_port_open:
+        if _is_oilwatch_server(port):
+            print(f"⚡  OilWatch server is already running on http://localhost:{port}!")
+            if not getattr(args, "no_browser", False):
+                import os, webbrowser
+                print(f"🌐  Opening dashboard at http://localhost:{port}")
+                if os.name == 'nt':
+                    os.system(f'start http://localhost:{port}')
+                else:
+                    webbrowser.open(f"http://localhost:{port}")
+            if not getattr(args, "no_public", False):
+                print("🚀  Starting public access tunnel for the running dashboard...")
+                _start_public_tunnel(port, wait_for_url=False)
+                print("    Press Ctrl+C to stop the tunnel.\n")
+                try:
+                    while True:
+                        import time
+                        time.sleep(1)
+                except KeyboardInterrupt:
+                    _stop_public_tunnel()
+                    print("\nTunnel stopped.")
+            return
+        else:
+            old_port = port
+            port = _find_free_port(preferred=8085)
+            print(f"⚠️  Port {old_port} is occupied by another service (e.g. Origin Weather Forecast).")
+            print(f"👉  Automatically redirecting OilWatch to available port: http://localhost:{port}")
+
     from dashboard import server as dashboard_server
 
-    port = args.port
     print(f"🌐  Starting OilWatch dashboard on http://localhost:{port}")
     print("    Checking Google Earth Engine credentials...")
     gee_ok = dashboard_server._try_gee_init()
@@ -200,16 +428,80 @@ def _cmd_dashboard(args: argparse.Namespace) -> None:
     else:
         print("    ⚠️ Earth Engine is not ready yet; the server will retry automatically.")
     dashboard_server._start_gee_keepalive()
+    dashboard_server.get_monitor().start()
+
+    # Try creating server socket
+    try:
+        httpd = dashboard_server.http.server.ThreadingHTTPServer(
+            ("0.0.0.0", port), dashboard_server.DashboardHandler
+        )
+    except OSError as err:
+        if getattr(err, "winerror", None) == 10048 or "Address already in use" in str(err):
+            if _is_oilwatch_server(port):
+                print(f"\n⚡ Port {port} is already active and serving OilWatch.")
+                if not getattr(args, "no_browser", False):
+                    import os
+                    import webbrowser
+                    print(f"🌐  Opening dashboard at http://localhost:{port}")
+                    if os.name == 'nt':
+                        os.system(f'start http://localhost:{port}')
+                    else:
+                        webbrowser.open(f"http://localhost:{port}")
+                if not getattr(args, "no_public", False):
+                    print("🚀  Starting public access tunnel for the running dashboard...")
+                    _start_public_tunnel(port, wait_for_url=True)
+                    print("    Press Ctrl+C to stop the tunnel.\n")
+                    try:
+                        while True:
+                            import time
+                            time.sleep(1)
+                    except KeyboardInterrupt:
+                        _stop_public_tunnel()
+                        print("\nTunnel stopped.")
+                return
+            else:
+                old_port = port
+                port = _find_free_port(preferred=8085)
+                print(f"⚠️  Port {old_port} was taken; switching OilWatch to port {port}.")
+                httpd = dashboard_server.http.server.ThreadingHTTPServer(
+                    ("0.0.0.0", port), dashboard_server.DashboardHandler
+                )
+        else:
+            raise
+
+    if not getattr(args, "no_browser", False):
+        import os
+        import time
+        import threading
+        import webbrowser
+
+        def _open_browser() -> None:
+            time.sleep(1.2)
+            try:
+                if os.name == 'nt':
+                    os.system(f'start http://localhost:{port}')
+                else:
+                    webbrowser.open(f"http://localhost:{port}")
+            except Exception:
+                pass
+
+        threading.Thread(target=_open_browser, daemon=True).start()
+
+    print(f"🚀  OilWatch running at http://localhost:{port}")
     print("    Press Ctrl+C to stop.\n")
 
-    with dashboard_server.http.server.ThreadingHTTPServer(
-        ("127.0.0.1", port), dashboard_server.DashboardHandler
-    ) as httpd:
+    # Start public SSH tunnel for remote access
+    if not getattr(args, "no_public", False):
+        _start_public_tunnel(port)
+
+    with httpd:
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
+            _stop_public_tunnel()
             dashboard_server._gee_keepalive_stop.set()
             print("\nDashboard stopped.")
+
 
 
 def _cmd_leak_detect(args: argparse.Namespace) -> None:
@@ -315,6 +607,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_db.add_argument(
         "--port", type=int, default=8080,
         help="Port to serve on (default: 8080)",
+    )
+    p_db.add_argument(
+        "--no-browser", action="store_true",
+        help="Do not automatically open the default browser",
+    )
+    p_db.add_argument(
+        "--no-public", action="store_true",
+        help="Do not generate a public access link on startup",
     )
 
     # leak-detect

@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Nigeria energy infrastructure, environmental and satellite intelligence map.">
     <meta name="theme-color" content="#0a0e1a">
-    <title>NG Energy Map — Satellite & Infrastructure Intelligence</title>
+    <title>NG Energy Map — Satellite & Infrastructure Intelligence</title>
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,9 +19,10 @@
     <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css?v=5.6.0">
 
     <!-- App CSS -->
-    <link rel="stylesheet" href="css/style.css?v=20260902-sen2sr-zoom">
+    <link rel="stylesheet" href="css/style.css?v=20261017-sleek-v2">
+    <link rel="stylesheet" href="css/neon-globe.css?v=20260926-drag-fix-v14">
 </head>
-<body class="layers-collapsed data-collapsed">
+<body class="layers-collapsed data-collapsed orbit-intro-active">
     <!-- Ambient background effects -->
     <div class="bg-pattern"></div>
     <div class="bg-glow bg-glow--1"></div>
@@ -29,10 +30,11 @@
 
     <nav class="geoworkbench-bar" aria-label="Map workspace">
         <a class="geoworkbench-brand" href="#" aria-label="Nigeria energy intelligence map"><span class="geoworkbench-logo"><img src="assets/ng-energy-map-logo.svg" alt=""></span><span>NG Energy Map</span></a>
+        <button class="workbench-menu" id="btnCopilotMenu" style="background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.5); color: #34d399; font-weight: 700;" title="Borne AI: Paste news text or coordinates to pinpoint and query live satellites"><i data-lucide="sparkles"></i>Borne AI</button>
         <div class="project-menu-wrap">
             <button class="workbench-menu" data-workbench-action="project" id="btnProjectMenu" aria-haspopup="true" aria-expanded="false"><i data-lucide="folder"></i>Project</button>
             <div class="project-menu" id="projectMenu" hidden>
-                <label class="project-add-data"><i data-lucide="upload"></i><span><strong>Add Data</strong><small>KML, GeoJSON or Shapefile</small></span><input id="pipelineFile" type="file" multiple accept=".kml,.geojson,.json,.zip,.shp,.shx,.dbf,.prj,.cpg,application/zip,application/vnd.google-earth.kml+xml,application/geo+json,application/json"></label>
+                <label class="project-add-data"><i data-lucide="upload"></i><span><strong>Add Data</strong><small>Excel (.xlsx, .xls), CSV, KML, KMZ, GPX, GeoJSON or Shapefile</small></span><input id="pipelineFile" type="file" multiple accept=".xlsx,.xls,.csv,.tsv,.kml,.kmz,.gpx,.geojson,.json,.topojson,.zip,.shp,.shx,.dbf,.prj,.cpg,.txt,.wkt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,application/zip,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz,application/geo+json,application/json"></label>
                 <small class="project-import-status" id="pipelineImportStatus">No project data loaded.</small>
             </div>
         </div>
@@ -40,10 +42,46 @@
         <button class="workbench-menu" data-workbench-action="layers"><i data-lucide="layers-3"></i>Layers</button>
         <button class="workbench-menu" data-workbench-action="elevation"><i data-lucide="chart-no-axes-column-increasing"></i>Elevation</button>
         <button class="workbench-menu" data-workbench-action="thermal"><i data-lucide="scan"></i>Thermal Buffer</button>
-        <button class="workbench-menu" id="btnAmfatCompare" title="Swipe between original Sentinel-2 and SEN2SRLite ×4 enhancement"><i data-lucide="scan-search"></i>AI Compare</button>
+        <button class="workbench-menu" id="btnAmfatCompare" title="Swipe between Google Satellite and latest available native Sentinel-2 10 m imagery"><i data-lucide="scan-search"></i>AI Compare</button>
         <button class="workbench-menu" data-workbench-action="tools"><i data-lucide="ruler"></i>Tools</button>
+        <button class="workbench-menu" id="btnToggleTimeline" title="Thermal Timeline Search"><i data-lucide="calendar-clock"></i>Timeline</button>
+        <button class="workbench-menu" id="btnToggleWindFlow" title="Toggle Live Wind Streamlines & Plume Dispersion"><i data-lucide="wind"></i>Wind Flow <span id="windStatusBadge" style="margin-left:4px;font-size:10px;opacity:0.8;"></span></button>
+        <button class="workbench-menu" id="btnFlySuspectClusters" title="Jump to Suspect Bunkering Clusters in Niger Delta Creeks & Bush"><i data-lucide="flame" style="color:#ef4444;"></i>Suspect Clusters</button>
+        <button class="workbench-menu" id="btnDrawAoiFocus" title="Draw a box to focus rendering and data on a specific area"><i data-lucide="scan-line"></i>Focus AOI</button>
+        <button class="workbench-menu" id="btnCaptureWaypoints" style="border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;" title="Click spots on map to record GPS coordinates, copy list, or export CSV"><i data-lucide="crosshair"></i>Capture GPS <span id="waypointCountBadge" style="display:none;margin-left:4px;padding:1px 5px;background:#38bdf8;color:#0f172a;border-radius:10px;font-size:9px;font-weight:700;">0</span></button>
+        <span id="networkBadge" style="font-size:10px;padding:2px 8px;border-radius:4px;background:rgba(16,185,129,0.12);color:#94a3b8;cursor:default;white-space:nowrap;" title="Adaptive network quality">🟢</span>
+        <div class="project-menu-wrap">
+            <button class="workbench-menu" id="btnCaseStudiesMenu" aria-haspopup="true" aria-expanded="false" title="Conserved 7-day incident snapshots for client presentations"><i data-lucide="bookmark-check"></i>Case Studies</button>
+            <div class="project-menu case-studies-dropdown" id="caseStudiesMenu" hidden>
+                <div class="case-study-dd-header">
+                    <strong>Client Demo Case Studies</strong>
+                    <small>Preserved multi-sensor infrastructure & incident baselines</small>
+                </div>
+                <div class="case-studies-scroll-list">
+                    <div class="case-study-item" id="itemElemeCaseStudy" role="button" tabindex="0">
+                        <div class="case-study-item__badge"><span class="badge-dot"></span>VERIFIED INCIDENT</div>
+                        <div class="case-study-item__title">Eleme Crude Pipeline Rupture</div>
+                        <div class="case-study-item__desc">Alesa/Ogale corridor · Reported field incident · Multi-sensor validation</div>
+                        <div class="case-study-item__action"><span>Load Incident Dataset &amp; Dossier</span> <i data-lucide="chevron-right"></i></div>
+                    </div>
+                    <div class="case-study-item" id="itemUzereCaseStudy" role="button" tabindex="0">
+                        <div class="case-study-item__badge" style="background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3);"><span class="badge-dot" style="background:#ef4444;"></span>ACTIVE HAZARD</div>
+                        <div class="case-study-item__title">Uzere Well 14 Gas Leak &amp; Collapse</div>
+                        <div class="case-study-item__desc">Isoko South LGA, Delta State · ITV News Field Alert · Unignited Subterranean Venting</div>
+                        <div class="case-study-item__action"><span>Load Community Site &amp; Buffer</span> <i data-lucide="chevron-right"></i></div>
+                    </div>
+                    <div class="case-study-item" id="itemOb3CaseStudy" role="button" tabindex="0">
+                        <div class="case-study-item__badge case-study-item__badge--emerald"><span class="badge-dot" style="background:#10b981;"></span>OPERATIONAL CORRIDOR</div>
+                        <div class="case-study-item__title">OB3 Gas Pipeline Corridor (130 km)</div>
+                        <div class="case-study-item__desc">Obiafu-Obrikom to Oben · 27 Active Hotspot Facilities · Waste Heat &amp; Flaring</div>
+                        <div class="case-study-item__action"><span>Load 130 km Corridor &amp; Facilities</span> <i data-lucide="chevron-right"></i></div>
+                    </div>
+                </div></div>
+        </div>
         <button class="workbench-menu" data-workbench-action="earth"><i data-lucide="globe-2"></i>3D Earth</button>
         <button class="workbench-menu workbench-menu--print" id="btnPrintMap"><i data-lucide="file-down"></i>Download PDF</button>
+        <button class="workbench-menu" id="btnDailyBriefing" style="background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); color: #fbbf24; font-weight: 600;" title="Daily Tactical Intelligence Briefing & Wind Vectors for Field Actors"><i data-lucide="clipboard-list"></i>Daily Briefing</button>
+        <button class="workbench-menu" id="btnSelfAudit" style="background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.4); color: #a5b4fc; font-weight: 600;" title="Run Self-Auditing Integrity Query on Active Detections"><i data-lucide="shield-check"></i>Self Audit</button>
         <span class="workbench-spacer"></span>
         <form class="coordinate-search" id="coordinateSearch" role="search">
             <i data-lucide="locate-fixed"></i><input id="coordinateInput" aria-label="Search coordinates" placeholder="Latitude, longitude" autocomplete="off">
@@ -52,9 +90,9 @@
         <button class="gee-chip" id="btnGeeStatus" title="Earth Engine connection status"><span class="gee-chip__dot"></span><span id="geeChipText">GEE checking</span></button>
     </nav>
 
-    <!-- ═══════════════════════════════════════════════ -->
+    <!-- ─────────────────────────────────────────────── -->
     <!-- HEADER -->
-    <!-- ═══════════════════════════════════════════════ -->
+    <!-- ─────────────────────────────────────────────── -->
     <header class="header" id="appHeader">
         <div class="header__gradient-bar"></div>
         <div class="header__content">
@@ -94,9 +132,9 @@
         </div>
     </header>
 
-    <!-- ═══════════════════════════════════════════════ -->
+    <!-- ─────────────────────────────────────────────── -->
     <!-- MAIN CONTENT -->
-    <!-- ═══════════════════════════════════════════════ -->
+    <!-- ─────────────────────────────────────────────── -->
     <main class="main">
         <!-- Summary Cards Row -->
         <section class="summary-row" id="summaryRow" aria-label="Summary statistics">
@@ -168,21 +206,26 @@
                     <select id="mapFocus"><option value="nigeria">Nigeria</option><option value="delta">Niger Delta</option><option value="akk">AKK corridor</option><option value="offshore">Offshore assets</option></select>
                 </label>
                 <label class="sidecar__field">Basemap
-                    <select id="basemapSelect"><option value="recent" selected>Best-clear Sentinel-2</option><option value="street">OpenStreetMap</option><option value="google_satellite">Google Satellite</option><option value="google">Google Satellite + Pegman</option><option value="planet">Planet latest mosaic</option></select>
+                    <select id="basemapSelect"><option value="recent" selected>Best-clear Sentinel-2</option><option value="latest">Latest Sentinel-2</option><option value="street">OpenStreetMap</option><option value="google_satellite">Google Satellite</option><option value="google">Google Satellite + Pegman</option><option value="planet">Planet latest mosaic</option></select>
                 </label>
                 <label class="sidecar__field">Feature Font Scale
                     <select id="sidecarFontScale"><option value="compact">Compact (85%)</option><option value="normal" selected>Standard (100%)</option><option value="large">Large (135%)</option><option value="xlarge">Extra Large (170%)</option></select>
                 </label>
                 <div class="sidecar__section-title">Operational layers</div>
+                <label class="layer-row"><input type="checkbox" data-layer="Refineries & terminals" checked><i data-lucide="factory"></i><span>Refineries & export terminals</span></label>
+                <label class="layer-row"><input type="checkbox" data-layer="Flow stations & gas plants" checked><i data-lucide="gauge"></i><span>Flow stations & gas processing</span></label>
                 <label class="layer-row"><input type="checkbox" data-layer="Confirmed active pipelines" checked><i data-lucide="activity"></i><span>Confirmed active pipelines</span></label>
                 <label class="layer-row"><input type="checkbox" data-layer="Reference corridors"><i data-lucide="route"></i><span>Other identified/reference corridors</span></label>
-                <label class="layer-row"><input type="checkbox" data-layer="Live VIIRS fires" checked><i data-lucide="flame"></i><span>Live VIIRS fires · 7 days</span></label>
+                <label class="layer-row"><input type="checkbox" data-layer="Live VIIRS fires" checked><i data-lucide="flame"></i><span>Live VIIRS fires (Pipeline & Refinery corridor)</span></label>
                 <label class="layer-row"><input type="checkbox" data-layer="Flare sites"><i data-lucide="flame-kindling"></i><span>Flare sites</span></label>
                 <label class="layer-row"><input type="checkbox" data-layer="Oil concession blocks"><i data-lucide="land-plot"></i><span>Oil blocks · verified + OPL exploration</span></label>
                 <label class="layer-row"><input type="checkbox" data-layer="NDVI"><i data-lucide="leaf"></i><span>Vegetation health (NDVI)</span></label>
                 <label class="layer-row"><input type="checkbox" data-layer="Vegetation anomaly"><i data-lucide="chart-spline"></i><span>Vegetation anomaly</span></label>
                 <label class="layer-row"><input type="checkbox" data-layer="Landsat surface temperature"><i data-lucide="thermometer-sun"></i><span>Surface temperature</span></label>
-                <label class="layer-row"><input type="checkbox" data-layer="SAR spill screening"><i data-lucide="waves"></i><span>SAR slick candidates</span></label>
+                <label class="layer-row"><input type="checkbox" data-layer="Multi-layer infrastructure alerts" checked><i data-lucide="shield-alert"></i><span>Multi-layer non-fire anomalies (Landsat & NDVI)</span></label>
+                <label class="layer-row"><input type="checkbox" data-layer="SAR spill screening"><i data-lucide="waves"></i><span>SAR oil spill screening</span></label>
+                <label class="layer-row"><input type="checkbox" data-layer="Oil spill search buffers" checked><i data-lucide="droplets"></i><span>Oil spill search buffers (24h Live)</span></label>
+                <label class="layer-row layer-row--sub"><input type="checkbox" data-layer="Historical spill buffers"><i data-lucide="archive"></i><span>Show historical search buffers (>24h)</span></label>
                 <div class="sar-status" id="sarStatus">SAR screening · checking availability</div>
                 <div class="sidecar__note">Routes show public-reference geometry. Rig points appear only after coordinate verification or a clearly labelled approximate geocode.</div>
             </aside>
@@ -215,15 +258,37 @@
                     <div class="map-container" id="mapContainer">
                         <div class="cartographic-print-title"><img src="assets/ng-energy-map-logo.svg" alt=""><div><strong>Nigeria Niger Delta Energy Concessions</strong><span>Operational reference map · current viewport</span></div><time id="printMapDate"></time></div>
                         <div id="map"></div>
-                        <section class="amfat-compare" id="amfatCompare" hidden aria-label="SEN2SRLite AI comparison">
-                            <header><div><strong>SEN2SRLite RGBN ×4</strong><span id="amfatAvailability">Checking model availability…</span></div><button type="button" id="btnAmfatClose" aria-label="Close AI comparison">×</button></header>
-                            <label><span>Original 10 m</span><input id="amfatBlend" type="range" min="0" max="100" value="50"><span>AI ×4</span></label>
+                        <section class="amfat-compare" id="amfatCompare" hidden aria-label="Google Satellite and native Sentinel-2 comparison">
+                            <header><div><strong>Google Satellite / Sentinel-2 10 m</strong><span id="amfatAvailability">Checking satellite imagery…</span></div><button type="button" id="btnAmfatClose" aria-label="Close AI comparison">×</button></header>
+                            <label><span>Sentinel-2 10 m</span><input id="amfatBlend" type="range" min="0" max="100" value="50"><span>Google Satellite</span></label>
                             <output id="amfatBlendValue">Swipe divider · 50%</output>
-                            <p>Display-only reconstruction. Fine details may be synthetic. Measurements, alerts and evidence continue to use the original 10 m source.</p>
+                            <p>Latest available clear Sentinel-2 pixels over Google Satellite. Acquisition dates vary; this is native 10 m imagery, not a live video feed or AI reconstruction.</p>
                         </section>
-                        <div class="amfat-swipe-line" id="amfatSwipeLine" hidden><span>AI ×4</span></div>
+                        <div class="amfat-swipe-line" id="amfatSwipeLine" hidden><span>Sentinel-2 10 m</span></div>
                         <div class="map-zoom-readout" id="mapZoomReadout" aria-live="polite">Zoom --</div>
                         <div id="map3d" hidden></div>
+                        <section class="orbit-intro" id="orbitIntro" aria-label="OilWatch orbital intelligence opening">
+                            <div class="orbit-intro__stars" aria-hidden="true"></div>
+                            <div id="globeV2" class="orbit-intro__globe" aria-hidden="true"></div>
+                            <header class="orbit-intro__header">
+                                <div class="orbit-intro__brand"><span class="orbit-intro__mark">■</span><div><strong>OILWATCH</strong><small>NIGERIA · ORBITAL INTELLIGENCE</small></div></div>
+                                <div class="orbit-intro__live"><i></i> LIVE SYSTEMS</div>
+                                <button type="button" class="orbit-intro__enter" id="btnEnter2dOperations" onclick="(function(){document.body.classList.remove('orbit-intro-active');var el=document.getElementById('orbitIntro');if(el)el.hidden=true;if(window.state&&window.state.map){window.state.map.invalidateSize();}})()">ENTER 2D OPERATIONS <span>→</span></button>
+                            </header>
+                            <aside class="orbit-intro__overview">
+                                <span class="orbit-intro__eyebrow">LIVE GEOSPATIAL OVERVIEW</span>
+                                <h1>NIGERIA</h1>
+                                <p>Energy infrastructure and thermal intelligence viewed from orbit.</p>
+                                <dl>
+                                    <div><dt>MONITORED ASSETS</dt><dd id="orbitAssetCount">—</dd></div>
+                                    <div><dt>THERMAL OBSERVATIONS</dt><dd id="orbitThermalCount">—</dd></div>
+                                    <div><dt>ORBITAL SENSORS</dt><dd>7</dd></div>
+                                    <div><dt>DATA STATUS</dt><dd id="orbitDataStatus">LIVE</dd></div>
+                                </dl>
+                                <ul><li><i class="orbit-dot orbit-dot--pipeline"></i>ACTIVE PIPELINE</li><li><i class="orbit-dot orbit-dot--thermal"></i>THERMAL / FLARE</li><li><i class="orbit-dot orbit-dot--sensor"></i>SATELLITE TRACK</li></ul>
+                            </aside>
+                            <div class="orbit-intro__hint">DRAG TO ROTATE <b> · </b> SCROLL TO ZOOM <b> · </b> UTC <time id="orbitClock">00:00:00</time></div>
+                        </section>
                         <div id="googleMap" hidden aria-label="Google satellite map with Street View"></div>
                         <div class="streetview-hud" id="streetViewHud" hidden>
                             <div class="streetview-hud__info">
@@ -257,16 +322,39 @@
                             </div>
                             <p class="thermal-buffer__hint" id="thermalHint">Choose a shape and radius, then draw anywhere on the 2D map.</p>
                             <div class="thermal-buffer__controls">
-                                <div class="radius-picker" role="group" aria-label="Buffer radius">
-                                    <button data-radius="1">1 km</button><button class="is-active" data-radius="5">5 km</button><button data-radius="10">10 km</button>
+                                <div class="buffer-mode-selector" style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 2px;">
+                                    <span style="font-size: 10px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: .05em;">Buffer Mode</span>
+                                    <div class="buffer-mode-buttons" role="group" style="display: flex; gap: 4px;">
+                                        <button type="button" id="btnBufferModeSingle" class="is-active" data-buffer-mode="single" style="padding: 4px 10px; font-size: 10px; font-weight: 700; border: 1px solid #334155; border-radius: 4px; background: #c2410c; color: #fff; cursor: pointer;">Single Buffer</button>
+                                        <button type="button" id="btnBufferModeMulti" data-buffer-mode="multi" style="padding: 4px 10px; font-size: 10px; font-weight: 700; border: 1px solid #334155; border-radius: 4px; background: #111c2e; color: #94a3b8; cursor: pointer;">Multi-Zone (Incident)</button>
+                                    </div>
+                                </div>
+                                <div class="radius-picker-wrapper" style="grid-column: 1 / -1;">
+                                    <div class="radius-picker" role="group" aria-label="Buffer radius" style="display: grid; grid-template-columns: repeat(6, 1fr);">
+                                        <button data-radius="0.003">3 m</button>
+                                        <button data-radius="0.1">100 m</button>
+                                        <button data-radius="0.5">500 m</button>
+                                        <button data-radius="1">1 km</button>
+                                        <button class="is-active" data-radius="5">5 km</button>
+                                        <button data-radius="10">10 km</button>
+                                    </div>
+                                    <div class="custom-radius-box" style="display: flex; align-items: center; gap: 6px; margin-top: 6px;">
+                                        <span style="font-size: 10px; color: #94a3b8;">Custom:</span>
+                                        <input type="number" id="customRadiusVal" min="0.001" step="any" placeholder="3" style="width: 70px; height: 25px; padding: 0 6px; font-size: 11px; background: #111c2e; color: #fff; border: 1px solid #334155; border-radius: 4px;">
+                                        <select id="customRadiusUnit" style="height: 25px; font-size: 11px; background: #111c2e; color: #fff; border: 1px solid #334155; border-radius: 4px;">
+                                            <option value="m">meters (m)</option>
+                                            <option value="km" selected>kilometers (km)</option>
+                                        </select>
+                                        <button type="button" id="btnCustomRadiusApply" style="height: 25px; padding: 0 10px; font-size: 10px; font-weight: 700; background: #0284c7; color: #fff; border: none; border-radius: 4px; cursor: pointer;">Set</button>
+                                    </div>
                                 </div>
                                 <label>Shape <select id="thermalDrawMode"><option value="point">Point / circle</option><option value="line">Line / corridor</option><option value="rectangle">Rectangle</option><option value="triangle">Adjustable triangle</option><option value="polygon">Polygon / area</option><option value="freehand">Freehand area</option></select></label>
                                 <label class="thermal-analysis-only">Period <select id="thermalDays"><option value="3">3 days</option><option value="7" selected>7 days</option><option value="14">14 days</option><option value="30">30 days</option></select></label>
-                                <label class="thermal-analysis-only">Analyze zone <select id="thermalAnalysisZone"><option value="incident">Incident</option><option value="escalation">Escalation</option><option value="caution">Caution</option><option value="observation">Observation</option><option value="safe">Planned safe</option></select></label>
+                                <label class="thermal-analysis-only" id="thermalZoneSelectLabel" style="display: none;">Analyze zone <select id="thermalAnalysisZone"><option value="incident">Incident</option><option value="escalation">Escalation</option><option value="caution">Caution</option><option value="observation">Observation</option><option value="safe">Planned safe</option></select></label>
                                 <button class="thermal-primary" id="btnPlaceThermal"><i data-lucide="pencil-ruler"></i> Draw selection</button>
                                 <button class="thermal-primary thermal-analysis-only" id="btnRunThermal" disabled>Analyze fires</button>
                             </div>
-                            <details class="mission-zones tools-only" open>
+                            <details class="mission-zones tools-only" id="missionZonesDetails" style="display: none;">
                                 <summary>Incident zones and colours</summary>
                                 <div class="mission-zones__grid">
                                     <label><span>Incident</span><input type="color" data-zone-color="incident" value="#7f1d1d"><input type="number" data-zone-radius="incident" value="1" min="0.1" step="0.1" aria-label="Incident radius multiplier"></label>
@@ -314,7 +402,7 @@
                             <div class="thermal-buffer__exports thermal-analysis-only">
                                 <button id="btnThermalCsv" disabled>Export CSV</button><button id="btnThermalGeojson" disabled>Export GeoJSON</button><button id="btnThermalClear">Clear</button>
                             </div>
-                            <small>Detection indicates heat near the selected area—not automatically flaring, bunkering, leakage or equipment status.</small>
+                            <small>Detection indicates heat near the selected area—not automatically flaring, bunkering, leakage or equipment status.</small>
                         </section>
                         <section class="elevation-profile" id="elevationProfile" hidden>
                             <div class="elevation-profile__header">
@@ -344,17 +432,40 @@
                             <div class="map-legend__item"><span class="legend-dot legend-dot--critical"></span> Critical</div>
                             <div class="map-legend__item"><span class="legend-dot legend-dot--fire"></span> Fire Detected</div>
                             <div class="map-legend__item"><span class="legend-dot" style="background:#64748b"></span> Insufficient data</div>
+                            <h4 class="map-legend__title" style="margin-top:8px">Facility Type</h4>
+                            <div class="map-legend__item"><img src="assets/icon-refinery.jpg" alt="" style="width:16px;height:16px;object-fit:contain;vertical-align:middle;margin-right:4px"> Refinery</div>
+                            <div class="map-legend__item"><img src="assets/icon-oilwell.jpg" alt="" style="width:16px;height:16px;object-fit:contain;vertical-align:middle;margin-right:4px"> Oil Well / Terminal / FPSO</div>
                         </div>
                         <div class="oil-block-legend glass-panel" id="oilBlockLegend" hidden>
-                            <div class="oil-block-legend__title"><strong>Oil blocks</strong><span>Schematic geometry</span></div>
+                            <div class="oil-block-legend__title"><strong>Oil blocks (OML/OPL)</strong><span>Surveyed cadastre</span></div>
                             <div class="oil-block-filters" role="group" aria-label="Filter oil blocks by terrain">
-                                <button class="is-active" data-oil-zone="all">All</button><button data-oil-zone="deepwater">Deepwater</button><button data-oil-zone="swamp">Swamp</button><button data-oil-zone="onshore">Onshore</button>
+                                <button class="is-active" data-oil-zone="all">All</button><button data-oil-zone="deepwater">Deepwater</button><button data-oil-zone="shallow">Shallow</button><button data-oil-zone="swamp">Swamp</button><button data-oil-zone="onshore">Onshore</button>
                             </div>
                             <div class="oil-block-legend__items" id="oilBlockLegendItems"></div>
-                            <small>Approximate display envelopes—not cadastral boundaries.</small>
+                            <small>Approximate display envelopes—not cadastral boundaries.</small>
                         </div>
-                        <div class="viirs-age-legend" aria-label="VIIRS observation age legend"><strong>VIIRS fires</strong><span><i class="viirs-age-dot viirs-age-dot--recent"></i>Last 24 h</span><span><i class="viirs-age-dot viirs-age-dot--history"></i>24 h–7 days</span></div>
-                        <div class="map-alert-status map-alert-status--pending" id="mapAlertStatus" role="status" aria-live="polite"><strong>Thermal corridor screen</strong><span>Waiting for VIIRS and pipeline data…</span></div>
+                        <div class="thermal-timeline-widget glass-panel" id="thermalTimelineWidget" aria-label="Thermal Timeline Search">
+                            <div class="timeline-header">
+                                <div class="timeline-title"><i data-lucide="clock-rewind"></i><strong>Timeline Search</strong></div>
+                                <span class="timeline-count-badge" id="timelineCountBadge">Last 24h</span>
+                            </div>
+                            <div class="timeline-presets">
+                                <button type="button" class="timeline-btn is-active" data-timeline-hours="24">Last 24h</button>
+                                <button type="button" class="timeline-btn" data-timeline-hours="48">48h</button>
+                                <button type="button" class="timeline-btn" data-timeline-hours="72">3 Days</button>
+                                <button type="button" class="timeline-btn" data-timeline-hours="168">7 Days</button>
+                            </div>
+                            <div class="timeline-slider-row">
+                                <input type="range" id="timelineHoursSlider" min="1" max="168" value="24" step="1" title="Scrub through detection hours">
+                                <div class="timeline-slider-labels">
+                                    <span>Live (1h)</span>
+                                    <span id="timelineSliderValue">24 hours</span>
+                                    <span>History (7d)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="viirs-age-legend" aria-label="VIIRS observation age legend"><strong>VIIRS fires</strong><span><i class="viirs-age-dot viirs-age-dot--recent"></i>Last 24 h</span><span><i class="viirs-age-dot viirs-age-dot--history"></i>24 h—œ7 days</span></div>
+                        <div class="map-alert-status" id="mapAlertStatus" role="status" aria-live="polite" style="display:none"></div>
                         <div class="cartographic-north" aria-label="North"><span>N</span><i data-lucide="navigation"></i></div>
                         <div class="cartographic-print-footer"><span>NUPRC and operator publications · approximate reference geometry</span><span>NG Energy Map · EPSG:3857 display</span></div>
                     </div>
@@ -370,7 +481,17 @@
                         <h2 class="panel__title"><i data-lucide="bell-ring"></i>Queued Scans & Alerts</h2>
                         <span class="panel__badge panel__badge--alert" id="alertCount">0 alerts</span>
                     </div>
-                    <p class="alert-method-note">One-minute queued VIIRS corridor scans · retained locally for 24 hours · possible thermal incidents are not confirmed leaks</p>
+                    <p class="alert-method-note">Server-side VIIRS screening · persistent investigation records · possible thermal incidents require verification</p>
+                    <div class="suspect-clusters-container" id="suspectClustersBox" style="margin-bottom:12px;background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.3);border-radius:6px;padding:10px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                            <strong style="font-size:12px;color:#fca5a5;display:flex;align-items:center;gap:6px;"><i data-lucide="flame" style="width:14px;height:14px;color:#ef4444;"></i>Suspect Creek & Bush Clusters</strong>
+                            <span class="panel__badge panel__badge--alert" id="suspectClustersCount" style="background:#ef4444;color:#fff;font-size:10px;padding:2px 6px;">5 Zones</span>
+                        </div>
+                        <p style="font-size:11px;color:#cbd5e1;margin:0 0 8px;line-height:1.4;">Satellite thermal observation groups requiring verification. Source, land cover and legality are unconfirmed. Click a card to inspect its location:</p>
+                        <div id="suspectClustersList" style="display:flex;flex-direction:column;gap:6px;">
+                            <!-- Populated dynamically with 1-click fly-to cards -->
+                        </div>
+                    </div>
                     <div class="alerts-feed" id="alertsFeed"><div class="skeleton-loader"><div class="skeleton-item"></div><div class="skeleton-item"></div></div></div>
                 </div>
                 <!-- Panel 1: Site Status List -->
@@ -417,9 +538,93 @@
         </section>
     </main>
 
-    <!-- ═══════════════════════════════════════════════ -->
+    <!-- ─────────────────────────────────────────────── -->
+    <!-- CASE STUDY DOSSIER MODAL (CLIENT PRESENTATIONS) -->
+    <!-- ─────────────────────────────────────────────── -->
+    <div class="case-study-modal" id="caseStudyModal" hidden>
+        <div class="case-study-modal__backdrop" id="caseStudyBackdrop"></div>
+        <div class="case-study-modal__content glass-panel">
+            <div class="case-study-modal__header">
+                <div>
+                    <div class="case-study-modal__tag"><i data-lucide="shield-alert"></i> VERIFIED INCIDENT DOSSIER · CONSERVED 7-DAY SNAPSHOT</div>
+                    <h2 class="case-study-modal__title" id="caseStudyTitle">Eleme Crude Oil Pipeline Rupture</h2>
+                    <p class="case-study-modal__subtitle" id="caseStudySubtitle">Alesa / Ogale Corridor, Eleme LGA, Rivers State · 16 October 2026</p>
+                </div>
+                <button class="btn-icon" id="btnCloseCaseStudyModal" aria-label="Close Case Study"><i data-lucide="x"></i></button>
+            </div>
+            <div class="case-study-modal__body">
+                <div class="case-study-columns">
+                    <!-- Left: Verified Ground Truth Media -->
+                    <div class="case-study-card">
+                        <div class="case-study-card__header">
+                            <i data-lucide="video"></i>
+                            <strong>Ground Truth Verification</strong>
+                        </div>
+                        <div class="case-study-media-wrap">
+                            <img src="assets/case_studies/eleme_incident_oct2026.jpg" alt="Eleme Pipeline Rupture Blowout Geyser" class="case-study-media-img">
+                            <div class="case-study-media-caption">
+                                <strong>Reels: nigerdeltainsider (Reported Citizen Field Footage)</strong>
+                                <span>High-pressure crude oil geyser shooting ~40m above residential buildings along the Alesa-Ogale axis.</span>
+                            </div>
+                        </div>
+                        <div class="case-study-pill-row">
+                            <span class="pill pill--red"><i data-lucide="alert-triangle"></i> Pressurized Blowout</span>
+                            <span class="pill pill--blue"><i data-lucide="flame"></i> Unignited (No Flame)</span>
+                            <span class="pill pill--amber"><i data-lucide="git-commit"></i> Pipeline offset unverified</span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Satellite Multi-Sensor Intelligence -->
+                    <div class="case-study-card">
+                        <div class="case-study-card__header">
+                            <i data-lucide="satellite"></i>
+                            <strong>Satellite Multi-Sensor Telemetry</strong>
+                        </div>
+                        <div class="case-study-stats-grid">
+                            <div class="case-stat">
+                                <span class="case-stat__label">VIIRS Active Fire (375 m)</span>
+                                <strong class="case-stat__value text-neutral">Not validated</strong>
+                                <small class="case-stat__sub">No validated acquisition record attached; absence of detections does not confirm absence of combustion</small>
+                            </div>
+                            <div class="case-stat">
+                                <span class="case-stat__label">Landsat 8/9 Surface Temp (ST_B10)</span>
+                                <strong class="case-stat__value text-amber">Not validated</strong>
+                                <small class="case-stat__sub">Scene identifier, acquisition time and local quality evidence required</small>
+                            </div>
+                            <div class="case-stat">
+                                <span class="case-stat__label">Sentinel-2 SWIR & Canopy Stress</span>
+                                <strong class="case-stat__value text-cyan">Not validated</strong>
+                                <small class="case-stat__sub">Spectral anomalies require original imagery and independent interpretation</small>
+                            </div>
+                            <div class="case-stat">
+                                <span class="case-stat__label">Infrastructure Proximity</span>
+                                <strong class="case-stat__value text-green">Reference location</strong>
+                                <small class="case-stat__sub">Exact offset requires a verified incident location and pipeline alignment</small>
+                            </div>
+                        </div>
+
+                        <!-- Client Pitch & Talking Points -->
+                        <div class="case-study-pitch">
+                            <div class="case-study-pitch__title"><i data-lucide="presentation"></i> <strong>Client Presentation Talking Points</strong></div>
+                            <ul class="case-study-pitch__list">
+                                <li><strong>The Flaw of Single-Sensor Monitoring:</strong> VIIRS screens thermal activity and cannot reliably identify non-burning liquid releases. Observation timing and quality affect detection.</li>
+                                <li><strong>The Multi-Layer Solution:</strong> OilWatch combines thermal, optical and infrastructure context to prioritize investigations. Field validation determines usefulness and response timing.</li>
+                                <li><strong>Permanent Conserved Evidence:</strong> Original field material is preserved. Satellite measurements need acquisition provenance and validation before evidentiary or regulatory use.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="case-study-modal__footer">
+                <button class="thermal-primary" id="btnApplyCaseStudyToMap"><i data-lucide="map-pin"></i> Load Conserved 7-Day Layers on Map</button>
+                <button class="map-mode-btn" id="btnExportCaseStudyPdf"><i data-lucide="file-text"></i> Export Client Dossier</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────── -->
     <!-- FOOTER -->
-    <!-- ═══════════════════════════════════════════════ -->
+    <!-- ─────────────────────────────────────────────── -->
     <footer class="footer" id="appFooter">
         <div class="footer__content">
             <div class="footer__sources">
@@ -437,13 +642,14 @@
         </div>
     </footer>
 
-    <!-- ═══════════════════════════════════════════════ -->
+    <!-- ─────────────────────────────────────────────── -->
     <!-- SCRIPTS -->
-    <!-- ═══════════════════════════════════════════════ -->
+    <!-- ─────────────────────────────────────────────── -->
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
             integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="vendor/leaflet-geoman.min.js?v=2.20.0"></script>
+    <script src="vendor/xlsx.full.min.js?v=0.18.5"></script>
     <script src="vendor/shp.js?v=6.2.0"></script>
     <script src="vendor/turf.min.js?v=7.2.0"></script>
     <script src="vendor/html2canvas.min.js?v=1.4.1"></script>
@@ -455,6 +661,114 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <!-- App JS -->
-    <script src="js/app.js?v=20260902-sen2sr-z16-fix"></script>
+    <script src="js/wind-streamlines.js?v=20261022-trail"></script>
+    <script src="js/globe-intro.js?v=20260909-parallax"></script>
+    <script src="js/viirs-performance.js?v=20261022-asset-scope"></script>
+    <script src="js/raster-loader.js?v=20261022-progressive2"></script>
+    <script src="js/app.js?v=20261022-progressive2"></script>
+    <script type="module" src="js/globe-opening-v2.js?v=20260926-drag-fix-v14"></script>
+
+    <!-- AI Incident Copilot Modal -->
+    <div class="case-study-modal" id="copilotModal" hidden>
+        <div class="case-study-modal__backdrop" id="copilotBackdrop"></div>
+        <div class="case-study-modal__content glass-panel" style="max-width: 600px; padding: 0;">
+            <div class="case-study-modal__header" style="background: rgba(16, 185, 129, 0.1); border-bottom: 1px solid rgba(16, 185, 129, 0.2);">
+                <div>
+                    <div class="case-study-modal__tag" style="color: #34d399;"><i data-lucide="sparkles"></i> BORNE AI · INCIDENT COPILOT</div>
+                    <h2 class="case-study-modal__title" style="font-size: 1.15rem;">Pinpoint &amp; Analyze Incident from Text</h2>
+                    <p class="case-study-modal__subtitle">Paste news text, social media report, community alert, or raw GPS coordinates</p>
+                </div>
+                <button class="btn-icon" id="btnCloseCopilotModal" aria-label="Close Copilot"><i data-lucide="x"></i></button>
+            </div>
+            <div style="padding: 20px;">
+                <label style="display:block; font-size: 0.8rem; font-weight: 600; color: #cbd5e1; margin-bottom: 8px;">
+                    Incident News Report / Dispatch Text:
+                </label>
+                <textarea id="copilotInputText" rows="4" style="width: 100%; box-sizing: border-box; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; color: #f8fafc; padding: 10px; font-family: inherit; font-size: 0.85rem; resize: vertical;" placeholder="e.g. Well 14 in Uzere Community Isoko South Delta State collapsed and is leaking gas into community farmlands"></textarea>
+                
+                <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
+                    <button type="button" class="copilot-sample-btn" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; color: #94a3b8; font-size: 0.72rem; padding: 4px 8px; cursor: pointer;">Sample: Uzere Well 14</button>
+                    <button type="button" class="copilot-sample-btn" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; color: #94a3b8; font-size: 0.72rem; padding: 4px 8px; cursor: pointer;">Sample: Eleme Pipeline Rupture</button>
+                    <button type="button" class="copilot-sample-btn" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; color: #94a3b8; font-size: 0.72rem; padding: 4px 8px; cursor: pointer;">Sample: Oben Gas Terminal</button>
+                </div>
+
+                <div id="copilotStatusArea" style="margin-top: 14px; display: none;"></div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px;">
+                    <button id="btnCancelCopilot" style="background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #cbd5e1; border-radius: 6px; padding: 8px 14px; font-size: 0.82rem; cursor: pointer;">Cancel</button>
+                    <button id="btnRunCopilot" style="background: #10b981; border: none; color: #ffffff; font-weight: 600; border-radius: 6px; padding: 8px 18px; font-size: 0.82rem; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                        <i data-lucide="crosshair"></i> Pinpoint &amp; Analyze
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Interactive Coordinate Capture & CSV Export Dock -->
+    <div id="waypointCaptureDock" class="waypoint-capture-dock" style="display:none;">
+        <div class="waypoint-dock-header">
+            <div class="waypoint-dock-title">
+                <i data-lucide="map-pin" style="color:#38bdf8;width:15px;height:15px;"></i>
+                <strong style="color:#f8fafc;font-size:12px;">GPS Coordinate Capture</strong>
+                <span id="waypointDockCount" class="waypoint-count-pill">0 points</span>
+            </div>
+            <div class="waypoint-dock-actions-top">
+                <button id="btnMinimizeWaypointDock" class="waypoint-tool-btn" title="Minimize / Expand Dock">−</button>
+                <button id="btnCloseWaypointDock" class="waypoint-tool-btn" title="Exit Capture Mode">✕</button>
+            </div>
+        </div>
+        <div id="waypointDockBody" class="waypoint-dock-body">
+            <div class="waypoint-dock-hint">
+                <i data-lucide="info" style="width:13px;height:13px;flex-shrink:0;color:#38bdf8;"></i>
+                <span>Click any spot on the map to log GPS coordinates for drone flights, inspection waypoints, and field exports.</span>
+            </div>
+            <div id="waypointListContainer" class="waypoint-list-container">
+                <div class="waypoint-empty-state">No points captured yet.<br>Click any spot on the map to drop a coordinate pin.</div>
+            </div>
+            <div class="waypoint-dock-footer">
+                <button id="btnCopyAllWaypoints" class="waypoint-action-btn waypoint-action-btn--copy" title="Copy all captured coordinates to clipboard">
+                    <i data-lucide="copy" style="width:12px;height:12px;"></i> Copy All
+                </button>
+                <button id="btnExportWaypointsCsv" class="waypoint-action-btn waypoint-action-btn--csv" title="Export captured coordinates as clean CSV file">
+                    <i data-lucide="file-spreadsheet" style="width:12px;height:12px;"></i> Export CSV
+                </button>
+                <button id="btnClearAllWaypoints" class="waypoint-action-btn waypoint-action-btn--clear" title="Clear all points">
+                    <i data-lucide="trash-2" style="width:12px;height:12px;"></i> Clear
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daily Tactical Briefing & Self-Audit Modal -->
+    <div id="tacticalBriefingModal" style="display:none; position:fixed; inset:0; z-index:99999; background:rgba(10,14,26,0.85); backdrop-filter:blur(8px); align-items:center; justify-content:center; padding:20px;">
+        <div style="background:#0f172a; border:1px solid rgba(245,158,11,0.3); border-radius:12px; width:100%; max-width:880px; max-height:90vh; display:flex; flex-direction:column; box-shadow:0 25px 50px -12px rgba(0,0,0,0.7); overflow:hidden;">
+            <!-- Modal Header -->
+            <div style="padding:16px 20px; border-bottom:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:space-between; background:linear-gradient(90deg, rgba(245,158,11,0.1), rgba(15,23,42,0.9));">
+                <div>
+                    <h3 style="margin:0; font-size:16px; color:#f8fafc; font-weight:700; display:flex; align-items:center; gap:8px;">
+                        <span>📋 Daily Tactical Intelligence Briefing</span>
+                        <span id="briefingAuditBadge" style="font-size:10px; padding:2px 8px; border-radius:4px; background:rgba(16,185,129,0.2); border:1px solid rgba(16,185,129,0.4); color:#34d399;">Audit pending</span>
+                        <span style="font-size:10px; padding:2px 8px; border-radius:4px; background:rgba(56,189,248,0.2); border:1px solid rgba(56,189,248,0.4); color:#38bdf8;">90th percentile accuracy · unvalidated</span>
+                    </h3>
+                    <small style="color:#94a3b8; font-size:11px;">Operational guidance for patrol pilots, field actors & dispatchers · Generated <span id="briefingGenTime">live</span></small>
+                </div>
+                <button id="btnCloseBriefingModal" style="background:transparent; border:none; color:#94a3b8; font-size:18px; cursor:pointer; padding:4px 8px;">✕</button>
+            </div>
+            <!-- Modal Body -->
+            <div id="briefingModalBody" style="padding:20px; overflow-y:auto; flex:1; font-size:12px; color:#cbd5e1; display:flex; flex-direction:column; gap:16px;">
+                <!-- Content dynamically populated via JS -->
+                <div style="text-align:center; padding:40px; color:#64748b;">Loading tactical telemetry…</div>
+            </div>
+            <!-- Modal Footer -->
+            <div style="padding:12px 20px; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center; background:#0b1120;">
+                <span style="font-size:11px; color:#64748b;">Strict facility flare perimeter gating (≤1.0 km) · Corridor misattribution filter active</span>
+                <div style="display:flex; gap:10px;">
+                    <button id="btnExportBriefingJson" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); color:#cbd5e1; padding:6px 14px; border-radius:6px; cursor:pointer; font-size:11px;">Export JSON</button>
+                    <button id="btnDoneBriefingModal" style="background:#f59e0b; border:none; color:#0f172a; font-weight:700; padding:6px 16px; border-radius:6px; cursor:pointer; font-size:11px;">Close Briefing</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

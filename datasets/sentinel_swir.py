@@ -32,7 +32,7 @@ _SCL: str = "SCL"   # Scene Classification Layer
 # SCL classes to mask out:
 #   3 = Cloud shadow, 8 = Cloud medium probability,
 #   9 = Cloud high probability, 10 = Thin cirrus
-_BAD_SCL_CLASSES = [3, 8, 9, 10]
+_BAD_SCL_CLASSES = [0, 1, 3, 7, 8, 9, 10, 11]
 
 
 # ---------------------------------------------------------------------------

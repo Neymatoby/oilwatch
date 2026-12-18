@@ -1,0 +1,8 @@
+<svg viewBox="0 0 100 100" width="100%" height="100%">
+      <rect width="100" height="100" rx="16" fill="#facc15"/>
+      <!-- Six-legged dog stylized silhouette -->
+      <circle cx="50" cy="36" r="10" fill="#000000"/>
+      <path d="M30 45 Q50 38 70 45 L68 65 Q50 60 32 65 Z" fill="#000000"/>
+      <path d="M35 65 L30 85 M42 65 L40 85 M50 65 L50 85 M58 65 L60 85 M65 65 L70 85 M72 65 L78 85" stroke="#000000" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="54" cy="34" r="2" fill="#ef4444"/>
+    </svg>

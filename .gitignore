@@ -6,7 +6,7 @@
 .runtime_packages/
 .venv/
 venv/
-vendor/
+/vendor/
 __pycache__/
 *.pyc
 *.pyo
@@ -31,3 +31,18 @@ tmp/sen2sr_tiles/
 data/downloads/
 .env.*
 !.env.example
+
+# Confidential operator evidence and incident persistence
+data/private/
+
+# Local data, backups and generated tooling
+/data/cache/
+/data/case_studies/
+/data/reports/case_studies/
+/dashboard/assets/case_studies/
+/backup_build_*/
+/borne-portfolio/
+/project-briefs/
+/tools/node_modules/
+/tools/*.exe
+/dashboard/globe-reference.mp4

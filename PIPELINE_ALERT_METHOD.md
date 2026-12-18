@@ -1,48 +1,36 @@
-# Pipeline Thermal Alert Method
+# Pipeline thermal screening method
 
-## Operational conclusion
+Updated 22 October 2026. See docs/ACCURACY_AND_OPERATIONS.md for deployment and validation.
 
-VIIRS can screen for **possible burning pipeline incidents or heat-producing activity near a mapped corridor**. It cannot confirm a pipeline leak, attribute a hotspot to bunkering, or detect most non-ignited liquid releases. Every alert requires corroboration and field/operator verification.
+## Interpretation
 
-## Why the supplied FRP matrix is not used as a leak classifier
+Satellite thermal observations identify candidate heat-producing activity. They do not establish a leak, equipment condition, pressure, legality, or bunkering. Non-burning releases and activity between observations may be missed.
 
-NASA defines Fire Radiative Power (FRP) as pixel-integrated radiative power in megawatts. It is affected by sensor resolution, saturation, view angle, observation time, and the mixture of burning area inside a pixel. NASA FIRMS does not attribute near-real-time thermal anomalies to pipeline ruptures, illegal refining, agriculture, flares, or other causes. Therefore, fixed claims such as “FRP above 750 MW equals a major pipeline explosion” are not evidence-based classifications.
+## Implemented rules
 
-## Implemented screening rule
+The server polls the public VIIRS feed every five minutes, pages the provider response, validates coordinates and timezone-aware acquisition times, and retains all valid seven-day observations. Exact source duplicates are removed. Separate passes keep their original coordinates and FRP.
 
-The application refreshes the live VIIRS feed every five minutes and evaluates detections from the latest 24 hours.
+Candidate investigation priority uses nominal/high-confidence detections in the latest 24 hours with infrastructure proximity, provisional matched historical baseline exceedance, remote-night context within the Niger Delta operating region, or high radiative power as context. All classifications remain screening hypotheses.
 
-1. Find the nearest segment in the public-reference Nigeria pipeline network.
-2. Retain detections within 1 km of a mapped corridor.
-3. Exclude detections within 1 km of a known GFMR/NOAA flare site.
-4. Score corridor proximity, VIIRS confidence, recency, FRP as intensity context, and repeat detections within 1 km.
-5. Show candidates scoring at least 5 as “Possible pipeline thermal incident — field verification required.”
-6. Use critical presentation only at score 8 or above; this is urgency, not leak confirmation.
-7. When no candidate qualifies, show a completed-screen informational status.
+Known flare references are associations, not automatic exclusions. No facility radius certifies legitimate activity. FRP is never converted to a production-flare, explosion or leak cause class.
 
-The 1 km corridor is intentionally wider than a legal right-of-way because VIIRS pixels are 375 m and the project pipeline geometry is public-reference rather than surveyed alignment.
+Same-sensor observations within ten minutes may be grouped only when provisional footprints are separated. Groups are not a count of proven physical fires. Historical repeats are not concurrent sources.
 
-## Required interpretation
+Baselines require independent historical dates and sensor/day-night/season matching. Missing history is insufficient data. Pixel-centre observations and provisional search polygons remain separate from facilities and reference corridors. Corridor matching is limited to 25 km and never implies surveyed alignment.
 
-- FRP changes urgency, not cause attribution.
-- A detection can be an agricultural fire, industrial heat source, flare, wildfire, or geolocation artifact.
-- Cloud and satellite overpass timing can cause missed detections.
-- VIIRS does not provide continuous coverage and generally cannot detect a cold/non-burning oil leak.
-- Known-flare exclusion reduces false alarms but can also mask a genuine incident near an industrial flare; operators should audit the exclusion list.
-- SAR dark features can support spill investigation over water, but low wind, natural films, rain cells, currents, and other look-alikes require expert validation.
+## Operations
 
-## Primary references
+Feed failures retain explicitly stale snapshots. Missing data never become simulated measurements. Server-side incidents, observation links, acknowledgment, ownership, escalation, closure findings and notification delivery attempts persist privately in SQLite. No flight is automatically authorized.
 
-- NASA FIRMS VIIRS fire description: https://firms.modaps.eosdis.nasa.gov/content/descriptions/FIRMS_VIIRS_Firehotspots.html
-- NASA VIIRS Active Fire User Guide: https://www.earthdata.nasa.gov/s3fs-public/imported/VIIRS_activefire_User_Guide.pdf
-- NASA FIRMS caveats: https://forum.earthdata.nasa.gov/viewtopic.php?t=5188
-- ESA oil-spill SAR training material: https://eo4society.esa.int/wp-content/uploads/2022/01/OCEA03_OilSpill_Kuwait.pdf
+The existing browser scan queue is a display convenience. The private server incident store is the operational record. Historical field reports and case studies remain distinct from current alerts.
 
-## Production upgrades
+## Evidence
 
-- Replace public-reference routes with surveyed/licensed right-of-way geometry.
-- Add persistent server-side polling and durable alert storage; browser-only refresh is not a 24/7 service.
-- Add operator SCADA/CPM pressure-flow alarms as the primary leak signal.
-- Add Sentinel-1 or commercial SAR candidate screening for non-burning spills, with look-alike rejection.
-- Add Sentinel-2 vegetation/water change evidence and incident case management.
-- Deliver notifications through an authenticated webhook/SMS/email service with acknowledgement and escalation rules.
+The supplied field workbook and pilot images are recognized and preserved. Ambiguous coordinates, missing timezones, unclear footprints and cloud-covered opportunities are recorded as unresolved/unobservable. Field-confirmed incidents do not automatically establish satellite detection accuracy.
+
+## References
+
+- https://firms.modaps.eosdis.nasa.gov/content/descriptions/FIRMS_VIIRS_Firehotspots.html
+- https://developers.google.com/earth-engine/datasets/catalog/NASA_LANCE_SNPP_VIIRS_C2
+- https://firms.modaps.eosdis.nasa.gov/api/area/
+- https://www.emsa.europa.eu/earth-observation-products/how-does-sar-detection-work.html

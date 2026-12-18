@@ -77,7 +77,10 @@ def generate_report(
             "lat": res.get("lat"),
             "lon": res.get("lon"),
             "status": site_status,
-            "observed_at": report_date,
+            "observed_at": res.get("observed_at"),
+            "analysis_date": report_date,
+            "observation_period": res.get("observation_period"),
+            "facility_type": res.get("facility_type", "oilwell"),
             "thermal": thermal,
             "data_quality": res.get("data_quality", {}),
             "fires": {
@@ -124,7 +127,9 @@ def generate_report(
 
     # Update latest.json
     latest_path = out / "latest.json"
-    shutil.copy2(report_path, latest_path)
+    temporary_latest = out / "latest.json.tmp"
+    shutil.copy2(report_path, temporary_latest)
+    temporary_latest.replace(latest_path)
     logger.info("latest.json updated → %s", latest_path)
 
     return report_path
@@ -218,8 +223,8 @@ def _best_thermal_stats(result: Dict[str, Any]) -> Dict[str, Any]:
             return {
                 "mean_lst_celsius": stats.get("mean"),
                 "max_lst_celsius": stats.get("max_val"),
-                "anomaly_score": abs(anomaly.get("deviation_sigma", 0)),
-                "baseline_deviation_sigma": anomaly.get("deviation_sigma", 0),
+                "anomaly_score": abs(anomaly.get("deviation_sigma") or 0),
+                "baseline_deviation_sigma": anomaly.get("deviation_sigma"),
                 "source": "Landsat 8/9 Collection 2 L2 ST_B10" if dataset == "landsat_tirs" else "MODIS MOD11A1 LST",
                 "provenance": ds.get("provenance", {}),
             }

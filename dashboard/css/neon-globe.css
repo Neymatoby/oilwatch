@@ -1,0 +1,64 @@
+/* Globe-only treatment inspired by the supplied Cybermap reference. */
+#map3d, .map-container { background: #010807 !important; }
+#map3d .maplibregl-canvas-container { background: transparent !important; }
+.orbit-intro { overflow:hidden; background:#01040b!important; }
+.orbit-intro__stars { position:absolute; inset:-12%; background:#01040b url('../assets/space-nebula-v2.png') center/cover no-repeat; opacity:.68; filter:saturate(1.35) contrast(1.15); will-change:transform; pointer-events:none!important; }
+.orbit-intro__stars:after { content:""; position:absolute; inset:0; background:radial-gradient(circle at 63% 48%,rgba(12,74,110,.2),transparent 28%),radial-gradient(ellipse at center,transparent 20%,rgba(0,0,0,.75) 88%); pointer-events:none!important; }
+.orbit-intro__globe { position:absolute; inset:0; z-index:1; touch-action:none; pointer-events:auto!important; }
+.orbit-intro__globe canvas { display:block; width:100%; height:100%; outline:none; pointer-events:auto!important; cursor:grab!important; }
+.orbit-intro__globe canvas:active { cursor:grabbing!important; }
+.orbit-intro__header,.orbit-intro__overview { z-index:3; pointer-events:auto; }
+.orbit-intro__hint { z-index:3; pointer-events:none!important; }
+.neon-panel-close { flex-shrink:0; margin-left:6px; width:28px; height:28px; font-size:23px; line-height:22px; color:var(--text-secondary); background:var(--surface-hover); border:1px solid var(--border-light); border-radius:4px; cursor:pointer; }
+.neon-panel-close:hover { color:var(--text-primary); border-color:var(--accent-blue); box-shadow:0 0 10px var(--accent-blue-glow); }
+.neon-panel-close:focus-visible { outline:2px solid #00eaff; outline-offset:3px; }
+#alertsPanel[hidden], #siteListPanel[hidden], #chartPanel[hidden] { display:none!important; }
+/* Persist the requested launch state even when a prior panel dock was saved. */
+body.data-collapsed .data-column.workspace-panel { display:none!important; width:0!important; padding:0!important; opacity:0!important; transform:translateX(100%)!important; pointer-events:none!important; }
+
+/* Full-screen opening state modeled on the supplied OilWatch reference. */
+body.orbit-intro-active { background:#010807; }
+body.orbit-intro-active .geoworkbench-bar,
+body.orbit-intro-active .workspace-rail,
+body.orbit-intro-active .layer-sidecar,
+body.orbit-intro-active .data-column,
+body.orbit-intro-active .map-panel-header,
+body.orbit-intro-active .imagery-status,
+body.orbit-intro-active .map-zoom-readout,
+body.orbit-intro-active .viirs-age-legend,
+body.orbit-intro-active .map-alert-status,
+body.orbit-intro-active .cartographic-north,
+body.orbit-intro-active .cartographic-print-title,
+body.orbit-intro-active .cartographic-print-footer { display:none!important; }
+body.orbit-intro-active .dashboard-grid { display:block!important; position:fixed!important; inset:0!important; }
+body.orbit-intro-active .map-column { position:absolute!important; inset:0!important; width:100%!important; height:100%!important; }
+body.orbit-intro-active .map-container { position:absolute!important; inset:0!important; height:100%!important; border:0!important; border-radius:0!important; }
+body.orbit-intro-active #map { display:none!important; }
+body.orbit-intro-active #map3d { display:none!important; }
+.orbit-intro { display:block; position:absolute; inset:0; z-index:20; pointer-events:none; color:#d8e6f2; font-family:Inter, sans-serif; }
+.orbit-intro[hidden] { display:none!important; }
+.orbit-intro__header { pointer-events:auto; position:absolute; inset:0 0 auto; height:74px; display:flex; align-items:center; gap:28px; padding:0 30px; border-bottom:1px solid rgba(43,102,117,.28); background:rgba(1,8,7,.72); }
+.orbit-intro__brand { display:flex; gap:12px; align-items:center; letter-spacing:.12em; }
+.orbit-intro__mark { display:grid; place-items:center; width:30px; height:30px; background:#ffbe2e; color:#08100e; border-radius:5px; font-size:14px; transform:skew(-9deg); }
+.orbit-intro__brand strong { display:block; color:#f2f7fb; font-size:16px; font-weight:800; }
+.orbit-intro__brand small { display:block; margin-top:3px; color:#43b8d8; font-size:8px; font-weight:700; letter-spacing:.16em; }
+.orbit-intro__live { margin-left:auto; color:#95aeba; font-size:9px; font-weight:700; letter-spacing:.16em; }
+.orbit-intro__live i { display:inline-block; width:7px; height:7px; margin-right:8px; border-radius:50%; background:#35e6b0; box-shadow:0 0 11px #35e6b0; }
+.orbit-intro__enter { pointer-events:auto; height:36px; padding:0 18px; border:1px solid #2789a5; color:#dff9ff; background:#092b3b; font-size:10px; font-weight:800; letter-spacing:.12em; cursor:pointer; }
+.orbit-intro__enter:hover { border-color:#45e7ff; box-shadow:0 0 18px #24d8ff42; }
+.orbit-intro__enter span { margin-left:14px; color:#55ddf2; font-size:16px; }
+.orbit-intro__overview { pointer-events:auto; position:absolute; top:108px; left:36px; width:285px; padding:25px 24px 23px; border-left:2px solid #23c5ee; background:rgba(3,16,31,.91); box-shadow:0 12px 36px #0007; }
+.orbit-intro__eyebrow { color:#44d8ff; font-size:9px; font-weight:800; letter-spacing:.17em; }
+.orbit-intro__overview h1 { margin:12px 0 2px; color:#e8f4ff; font-size:38px; line-height:1; letter-spacing:.03em; }
+.orbit-intro__overview p { margin:0; color:#92a8b9; font-size:11px; line-height:1.5; }
+.orbit-intro__overview dl { margin:20px 0 18px; border-top:1px solid #1b3245; }
+.orbit-intro__overview dl div { display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid #162a3c; }
+.orbit-intro__overview dt { color:#8096a7; font-size:8px; font-weight:700; letter-spacing:.13em; }
+.orbit-intro__overview dd { margin:0; color:#e3f2fb; font-size:11px; font-weight:800; }
+.orbit-intro__overview dl div:last-child dd { color:#29e7a9; }
+.orbit-intro__overview ul { display:grid; gap:10px; margin:0; padding:0; list-style:none; color:#8199aa; font-size:8px; font-weight:700; letter-spacing:.12em; }
+.orbit-dot { display:inline-block; width:7px; height:7px; margin-right:9px; border-radius:50%; box-shadow:0 0 8px currentColor; }
+.orbit-dot--pipeline { background:#2ce7b4; color:#2ce7b4; }.orbit-dot--thermal { background:#ff6483; color:#ff6483; }.orbit-dot--sensor { background:#41cfff; color:#41cfff; }
+.orbit-intro__hint { position:absolute; right:30px; bottom:20px; color:#738c9c; font-size:8px; letter-spacing:.14em; }
+.orbit-intro__hint b { margin:0 10px; color:#2a7787; }
+@media (max-width:700px) { .orbit-intro__overview { left:16px; top:90px; width:230px; padding:18px; }.orbit-intro__live { display:none; }.orbit-intro__header { padding:0 16px; gap:12px; }.orbit-intro__enter { margin-left:auto; padding:0 10px; font-size:8px; }.orbit-intro__hint { right:12px; font-size:7px; } }

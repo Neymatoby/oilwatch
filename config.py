@@ -30,9 +30,9 @@ GEE_PROJECT_ID: str = os.getenv("GEE_PROJECT_ID", "gis-course-automation")
 # ---------------------------------------------------------------------------
 # Directory paths (resolved relative to the project root)
 # ---------------------------------------------------------------------------
-OUTPUT_DIR: Path = Path(os.getenv("OUTPUT_DIR", "./data/downloads")).resolve()
-REPORT_DIR: Path = Path(os.getenv("REPORT_DIR", "./data/reports")).resolve()
-LOG_DIR: Path = Path(os.getenv("LOG_DIR", "./logs")).resolve()
+OUTPUT_DIR: Path = Path(os.getenv("OUTPUT_DIR", str(_PROJECT_ROOT / "data" / "downloads"))).resolve()
+REPORT_DIR: Path = Path(os.getenv("REPORT_DIR", str(_PROJECT_ROOT / "data" / "reports"))).resolve()
+LOG_DIR: Path = Path(os.getenv("LOG_DIR", str(_PROJECT_ROOT / "logs"))).resolve()
 
 # Ensure directories exist on import
 for _dir in (OUTPUT_DIR, REPORT_DIR, LOG_DIR):
@@ -56,21 +56,22 @@ class SiteInfo:
     lat: float
     lon: float
     buffer_km: float = 10.0
+    facility_type: str = "oilwell"  # "refinery" | "terminal" | "fpso" | "oilwell"
 
 
 SITES: Dict[str, SiteInfo] = {
-    "bonny_island": SiteInfo("Bonny Export Terminal", 4.4167, 7.1500, 10.0),
-    "forcados": SiteInfo("Forcados Offshore Terminal", 5.1667, 5.1833, 10.0),
-    "escravos": SiteInfo("Escravos Terminal", 5.6000, 5.2000, 10.0),
-    "brass": SiteInfo("Brass Terminal", 4.0667, 6.2833, 10.0),
-    "qua_iboe": SiteInfo("Qua Iboe Terminal", 4.5500, 7.9833, 10.0),
-    "port_harcourt": SiteInfo("Port Harcourt Refinery", 4.7600, 7.1055, 10.0),
-    "warri": SiteInfo("Warri Refinery", 5.5672, 5.7158, 10.0),
-    "kaduna": SiteInfo("Kaduna Refinery", 10.4104, 7.4905, 10.0),
-    "dangote": SiteInfo("Dangote Refinery", 6.4587, 4.0141, 10.0),
-    "bonga_fpso": SiteInfo("Bonga FPSO (Offshore)", 4.10, 4.80, 15.0),
-    "agbami_fpso": SiteInfo("Agbami FPSO (Offshore)", 4.28, 4.65, 15.0),
-    "tantita_wellhead": SiteInfo("Tantita Pipeline / Wellhead Axis", 4.597136, 6.855383, 5.0),
+    "bonny_island": SiteInfo("Bonny Export Terminal", 4.4167, 7.1500, 10.0, "terminal"),
+    "forcados": SiteInfo("Forcados Offshore Terminal", 5.1667, 5.1833, 10.0, "terminal"),
+    "escravos": SiteInfo("Escravos Terminal", 5.6000, 5.2000, 10.0, "terminal"),
+    "brass": SiteInfo("Brass Terminal", 4.0667, 6.2833, 10.0, "terminal"),
+    "qua_iboe": SiteInfo("Qua Iboe Terminal", 4.5500, 7.9833, 10.0, "terminal"),
+    "port_harcourt": SiteInfo("Port Harcourt Refinery", 4.7600, 7.1055, 10.0, "refinery"),
+    "warri": SiteInfo("Warri Refinery", 5.5672, 5.7158, 10.0, "refinery"),
+    "kaduna": SiteInfo("Kaduna Refinery", 10.4104, 7.4905, 10.0, "refinery"),
+    "dangote": SiteInfo("Dangote Refinery", 6.4587, 4.0141, 10.0, "refinery"),
+    "bonga_fpso": SiteInfo("Bonga FPSO (Offshore)", 4.10, 4.80, 15.0, "fpso"),
+    "agbami_fpso": SiteInfo("Agbami FPSO (Offshore)", 4.28, 4.65, 15.0, "fpso"),
+    "tantita_wellhead": SiteInfo("Tantita Pipeline / Wellhead Axis", 4.597136, 6.855383, 5.0, "oilwell"),
 }
 
 # ---------------------------------------------------------------------------
@@ -147,7 +148,7 @@ class PipelineLeakThresholds:
     # Number of standard deviations above spatial mean to flag SWIR flares
     swir_flare_sigma: float = 3.0
     # Circular search buffer radius in meters for drone dispatch
-    drone_buffer_m: float = 10.0
+    drone_buffer_m: float = 50.0
 
 
 LEAK_THRESHOLDS = PipelineLeakThresholds()

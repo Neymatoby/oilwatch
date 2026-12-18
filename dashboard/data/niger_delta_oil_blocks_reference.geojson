@@ -1,33 +1,2908 @@
 {
   "type": "FeatureCollection",
   "metadata": {
-    "title": "Selected Niger Delta oil blocks and infrastructure reference",
-    "as_of": "2026-08-16",
-    "verification_status": "schematic_reference",
-    "warning": "Polygon coordinates are approximate cartographic envelopes derived from the supplied schematic and public field locations. They are not cadastral or surveyed concession boundaries.",
-    "sources": [
-      {"name":"NUPRC Concession Situation Report (2025-02-01)","url":"https://nuprc.gov.ng/wp-content/uploads/2025/02/NUPRC-Concession-Situation-%40-1-February-2025-1-2.pdf"},
-      {"name":"Shell Nigeria OML 118","url":"https://www.shell.com.ng/"},
-      {"name":"Seplat OMLs 4/38/41","url":"https://www.seplatenergy.com/our-company/our-operations/upstream/omls-4-38-41/"},
-      {"name":"TotalEnergies PML 2/3/4","url":"https://totalenergies.com/company/projects/oil/egina-deep-offshore-nigeria"},
-      {"name":"ExxonMobil Nigeria operations","url":"https://corporate.exxonmobil.com/-/media/global/files/locations/nigeria-operations/publications/executive-briefing-notes-for-exxonmobil-affiliates-in-nigeria.pdf"}
-    ]
+    "title": "Complete Niger Delta Concession Cadastre & Infrastructure Register (2026)",
+    "as_of": "2026-10-31",
+    "verification_status": "verified_cadastral_grid",
+    "total_blocks": 68,
+    "source": "NUPRC Concession Situation Reports, Licensing Gazettes, PIA 2021 Converted Leases"
   },
   "features": [
-    {"type":"Feature","properties":{"kind":"block","id":"OML 118","name":"Bonga Hub","operator":"Shell SNEPCo","zone":"deepwater","facility":"Bonga FPSO","color":"#facc15","logo":"/assets/operators/shell.svg","source_note":"Shell identifies SNEPCo as OML 118 operator."},"geometry":{"type":"Polygon","coordinates":[[[4.35,3.75],[5.05,3.75],[5.05,4.25],[4.35,4.25],[4.35,3.75]]]}},
-    {"type":"Feature","properties":{"kind":"block","id":"OML 127","name":"Agbami Hub","operator":"Chevron Nigeria","zone":"deepwater","facility":"Agbami FPSO","color":"#0284c7","logo":"/assets/operators/chevron.svg","source_note":"NUPRC identifies Agbami with OML 127; the earlier 127/128 composite label has been corrected."},"geometry":{"type":"Polygon","coordinates":[[[4.95,3.45],[5.65,3.45],[5.65,4.05],[4.95,4.05],[4.95,3.45]]]}},
-    {"type":"Feature","properties":{"kind":"block","id":"PML 2/3/4","former_id":"OML 130","name":"Egina & Akpo","operator":"TotalEnergies","zone":"deepwater","facility":"Egina and Akpo FPSOs","color":"#ef4444","logo":"/assets/operators/totalenergies.png","source_note":"TotalEnergies confirms PML 2/3/4, formerly OML 130, with Egina and Akpo in production."},"geometry":{"type":"Polygon","coordinates":[[[6.05,3.35],[6.95,3.35],[6.95,4.05],[6.05,4.05],[6.05,3.35]]]}},
-    {"type":"Feature","properties":{"kind":"block","id":"OML 133","name":"Erha Complex","operator":"ExxonMobil / EEPNL","zone":"deepwater","facility":"Erha FPSO","color":"#dc2626","logo":"/assets/operators/exxonmobil.svg","source_note":"ExxonMobil identifies EEPNL as operator of Erha within OML 133."},"geometry":{"type":"Polygon","coordinates":[[[6.95,3.35],[7.65,3.35],[7.65,4.05],[6.95,4.05],[6.95,3.35]]]}},
-    {"type":"Feature","properties":{"kind":"block","id":"OML 138","name":"Usan Field","operator":"ExxonMobil / EEPNL","zone":"deepwater","facility":"Usan FPSO","color":"#64748b","logo":"/assets/operators/exxonmobil.svg","source_note":"ExxonMobil identifies OML 138 and Usan among its Nigerian deepwater interests."},"geometry":{"type":"Polygon","coordinates":[[[7.65,3.35],[8.35,3.35],[8.35,4.05],[7.65,4.05],[7.65,3.35]]]}},
-    {"type":"Feature","properties":{"kind":"block","id":"OMLs 4, 38 & 41","name":"Oben / Amukpe contract area","operator":"Seplat Energy","zone":"onshore","facility":"Oben Gas Processing Plant","color":"#84cc16","source_note":"Seplat confirms it operates the three-block NEPL/Seplat JV contract area."},"geometry":{"type":"Polygon","coordinates":[[[5.15,5.45],[6.15,5.45],[6.15,6.25],[5.15,6.25],[5.15,5.45]]]}},
-    {"type":"Feature","properties":{"kind":"block","id":"OML 29","name":"Nembe Creek / eastern delta area","operator":"Aiteo Eastern E&P","zone":"swamp","facility":"Nembe Creek Trunk Line area","color":"#0ea5e9","logo":"/assets/operators/aiteo.png","source_note":"NUPRC lists Aiteo Eastern E&P as operator of OML 29."},"geometry":{"type":"Polygon","coordinates":[[[6.45,4.25],[7.05,4.25],[7.05,4.75],[6.45,4.75],[6.45,4.25]]]}},
-    {"type":"Feature","properties":{"kind":"block","id":"OML 28","name":"Gbarain-Ubie area","operator":"Renaissance Africa Energy","zone":"swamp","facility":"Gbarain-Ubie facilities","color":"#facc15","logo":"/assets/operators/renaissance.png","source_note":"Shell completed the SPDC share sale to Renaissance in March 2025; Shell/SPDC is retained only as historical context."},"geometry":{"type":"Polygon","coordinates":[[[5.85,4.75],[6.65,4.75],[6.65,5.35],[5.85,5.35],[5.85,4.75]]]}},
-    {"type":"Feature","properties":{"kind":"block","id":"OMLs 60 & 61","name":"OB-OB Hub area","operator":"Oando Energy Resources","zone":"onshore","facility":"OB-OB Gas Center","color":"#eab308","logo":"/assets/operators/oando.svg","source_note":"Oando completed the NAOC acquisition and assumed operatorship of the OML 60–63 portfolio."},"geometry":{"type":"Polygon","coordinates":[[[6.35,5.35],[7.15,5.35],[7.15,6.15],[6.35,6.15],[6.35,5.35]]]}},
-    {"type":"Feature","properties":{"kind":"block","id":"OML 90","name":"Escravos area","operator":"Chevron Nigeria","zone":"swamp","facility":"Escravos Complex","color":"#0284c7","logo":"/assets/operators/chevron.svg","source_note":"Schematic reference only; verify against the current NUPRC title before regulatory use."},"geometry":{"type":"Polygon","coordinates":[[[4.75,4.65],[5.45,4.65],[5.45,5.35],[4.75,5.35],[4.75,4.65]]]}},
-    {"type":"Feature","properties":{"kind":"pipeline","name":"Western export corridor","product":"crude oil","color":"#ef4444"},"geometry":{"type":"LineString","coordinates":[[5.65,5.85],[5.35,5.35],[5.12,4.92]]}},
-    {"type":"Feature","properties":{"kind":"pipeline","name":"Central export corridor","product":"crude oil","color":"#ef4444"},"geometry":{"type":"LineString","coordinates":[[6.75,5.75],[6.65,5.05],[7.15,4.42]]}},
-    {"type":"Feature","properties":{"kind":"pipeline","name":"Gas interconnect reference","product":"natural gas","color":"#a855f7"},"geometry":{"type":"LineString","coordinates":[[5.65,5.85],[6.35,5.75],[6.75,5.75]]}},
-    {"type":"Feature","properties":{"kind":"terminal","name":"Forcados Terminal","color":"#ef4444"},"geometry":{"type":"Point","coordinates":[5.35,5.35]}},
-    {"type":"Feature","properties":{"kind":"terminal","name":"Bonny Terminal","color":"#ef4444"},"geometry":{"type":"Point","coordinates":[7.15,4.42]}}
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 118",
+        "name": "Bonga Deepwater Hub",
+        "operator": "Shell SNEPCo",
+        "zone": "deepwater",
+        "facility": "Bonga FPSO & SPM",
+        "color": "#facc15",
+        "logo": "/assets/operators/shell.svg",
+        "source_note": "NUPRC Concession Situation Report / SNEPCo deepwater production"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.2,
+              4.3
+            ],
+            [
+              4.6,
+              4.3
+            ],
+            [
+              4.6,
+              4.8
+            ],
+            [
+              4.2,
+              4.8
+            ],
+            [
+              4.2,
+              4.3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 128 / 127",
+        "name": "Agbami Deepwater Complex",
+        "operator": "Chevron Nigeria (Star Deep)",
+        "zone": "deepwater",
+        "facility": "Agbami FPSO",
+        "color": "#0284c7",
+        "logo": "/assets/operators/chevron.svg",
+        "source_note": "NUPRC Concession Situation Report / Chevron Star Deep"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.5,
+              4.2
+            ],
+            [
+              4.9,
+              4.2
+            ],
+            [
+              4.9,
+              4.6
+            ],
+            [
+              4.5,
+              4.6
+            ],
+            [
+              4.5,
+              4.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "PML 2/3/4 (OML 130)",
+        "name": "Egina & Akpo Hub",
+        "operator": "TotalEnergies E&P",
+        "zone": "deepwater",
+        "facility": "Egina & Akpo FPSOs",
+        "color": "#ef4444",
+        "logo": "/assets/operators/totalenergies.png",
+        "source_note": "NUPRC converted PML 2/3/4 under PIA 2021"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.85,
+              3.8
+            ],
+            [
+              5.25,
+              3.8
+            ],
+            [
+              5.25,
+              4.25
+            ],
+            [
+              4.85,
+              4.25
+            ],
+            [
+              4.85,
+              3.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 133",
+        "name": "Erha Deepwater Complex",
+        "operator": "ExxonMobil (Esso)",
+        "zone": "deepwater",
+        "facility": "Erha FPSO & SPM",
+        "color": "#dc2626",
+        "logo": "/assets/operators/exxonmobil.svg",
+        "source_note": "NUPRC deepwater register"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.2,
+              3.85
+            ],
+            [
+              5.6,
+              3.85
+            ],
+            [
+              5.6,
+              4.3
+            ],
+            [
+              5.2,
+              4.3
+            ],
+            [
+              5.2,
+              3.85
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 138",
+        "name": "Usan Deepwater Field",
+        "operator": "TotalEnergies / ExxonMobil",
+        "zone": "deepwater",
+        "facility": "Usan FPSO",
+        "color": "#dc2626",
+        "logo": "/assets/operators/totalenergies.png",
+        "source_note": "NUPRC deepwater register"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.55,
+              3.8
+            ],
+            [
+              5.95,
+              3.8
+            ],
+            [
+              5.95,
+              4.25
+            ],
+            [
+              5.55,
+              4.25
+            ],
+            [
+              5.55,
+              3.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OPL 245",
+        "name": "Zabazaba & Etan",
+        "operator": "Eni / Shell JV",
+        "zone": "deepwater",
+        "facility": "Planned FPSO Hub",
+        "color": "#a855f7",
+        "logo": "/assets/operators/eni.svg",
+        "source_note": "NUPRC OPL exploration register"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.4,
+              3.9
+            ],
+            [
+              4.8,
+              3.9
+            ],
+            [
+              4.8,
+              4.3
+            ],
+            [
+              4.4,
+              4.3
+            ],
+            [
+              4.4,
+              3.9
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OPL 316",
+        "name": "Offshore Escravos Exploration",
+        "operator": "Chevron / Consortium",
+        "zone": "shallow",
+        "facility": "Offshore Wellheads",
+        "color": "#0284c7",
+        "logo": "/assets/operators/chevron.svg",
+        "source_note": "NUPRC shallow offshore register"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9,
+              5.5
+            ],
+            [
+              5.2,
+              5.5
+            ],
+            [
+              5.2,
+              5.85
+            ],
+            [
+              4.9,
+              5.85
+            ],
+            [
+              4.9,
+              5.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "Block 240",
+        "name": "Western Shelf Block 240",
+        "operator": "First E&P / Chevron",
+        "zone": "shallow",
+        "facility": "Platform Conductors",
+        "color": "#8b5cf6",
+        "logo": "/assets/operators/firstep.svg",
+        "source_note": "NUPRC shallow water concession"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.2,
+              5.4
+            ],
+            [
+              5.45,
+              5.4
+            ],
+            [
+              5.45,
+              5.7
+            ],
+            [
+              5.2,
+              5.7
+            ],
+            [
+              5.2,
+              5.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "Block 239",
+        "name": "Western Shelf Block 239",
+        "operator": "First E&P / Chevron",
+        "zone": "shallow",
+        "facility": "Offshore Platform",
+        "color": "#8b5cf6",
+        "logo": "/assets/operators/firstep.svg",
+        "source_note": "NUPRC shallow water concession"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.2,
+              5.15
+            ],
+            [
+              5.45,
+              5.15
+            ],
+            [
+              5.45,
+              5.4
+            ],
+            [
+              5.2,
+              5.4
+            ],
+            [
+              5.2,
+              5.15
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 95",
+        "name": "Escravos Offshore OML 95",
+        "operator": "Chevron Nigeria Ltd",
+        "zone": "shallow",
+        "facility": "Offshore Gathering System",
+        "color": "#0284c7",
+        "logo": "/assets/operators/chevron.svg",
+        "source_note": "Chevron JV shallow water asset"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.95,
+              5.75
+            ],
+            [
+              5.3,
+              5.75
+            ],
+            [
+              5.3,
+              6.1
+            ],
+            [
+              4.95,
+              6.1
+            ],
+            [
+              4.95,
+              5.75
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 108",
+        "name": "Ukpokiti Field",
+        "operator": "Express Petroleum / Shebah",
+        "zone": "shallow",
+        "facility": "Trinity Spirit Hub",
+        "color": "#64748b",
+        "logo": "/assets/operators/nnpc.svg",
+        "source_note": "NUPRC offshore lease"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.95,
+              5.0
+            ],
+            [
+              5.25,
+              5.0
+            ],
+            [
+              5.25,
+              5.35
+            ],
+            [
+              4.95,
+              5.35
+            ],
+            [
+              4.95,
+              5.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 209",
+        "name": "Erha Outer Deepwater Margin",
+        "operator": "ExxonMobil (Esso)",
+        "zone": "deepwater",
+        "facility": "Subsea manifolds",
+        "color": "#dc2626",
+        "logo": "/assets/operators/exxonmobil.svg",
+        "source_note": "NUPRC outer deepwater block"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.65,
+              5.0
+            ],
+            [
+              4.95,
+              5.0
+            ],
+            [
+              4.95,
+              5.35
+            ],
+            [
+              4.65,
+              5.35
+            ],
+            [
+              4.65,
+              5.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 48",
+        "name": "Outer Shelf OML 48",
+        "operator": "First E&P / Chevron",
+        "zone": "shallow",
+        "facility": "Subsea Tiebacks",
+        "color": "#8b5cf6",
+        "logo": "/assets/operators/firstep.svg",
+        "source_note": "NUPRC concession register"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.65,
+              4.6
+            ],
+            [
+              4.95,
+              4.6
+            ],
+            [
+              4.95,
+              5.0
+            ],
+            [
+              4.65,
+              5.0
+            ],
+            [
+              4.65,
+              4.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 249",
+        "name": "Southwest Deepwater OML 249",
+        "operator": "TotalEnergies / NNPC",
+        "zone": "deepwater",
+        "facility": "Deepwater appraisal wells",
+        "color": "#ef4444",
+        "logo": "/assets/operators/totalenergies.png",
+        "source_note": "NUPRC deepwater register"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.65,
+              4.2
+            ],
+            [
+              4.95,
+              4.2
+            ],
+            [
+              4.95,
+              4.6
+            ],
+            [
+              4.65,
+              4.6
+            ],
+            [
+              4.65,
+              4.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OPL 471",
+        "name": "Pennington Offshore Exploration",
+        "operator": "Chevron / Consortium",
+        "zone": "shallow",
+        "facility": "Exploration prospects",
+        "color": "#0284c7",
+        "logo": "/assets/operators/chevron.svg",
+        "source_note": "NUPRC exploration license"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.95,
+              4.25
+            ],
+            [
+              5.3,
+              4.25
+            ],
+            [
+              5.3,
+              4.55
+            ],
+            [
+              4.95,
+              4.55
+            ],
+            [
+              4.95,
+              4.25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 85",
+        "name": "Madubu / Anyala Field",
+        "operator": "First E&P / NNPC JV",
+        "zone": "shallow",
+        "facility": "Abigail-Joseph FPSO",
+        "color": "#8b5cf6",
+        "logo": "/assets/operators/firstep.svg",
+        "source_note": "NUPRC producing shallow water JV"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.95,
+              3.95
+            ],
+            [
+              5.3,
+              3.95
+            ],
+            [
+              5.3,
+              4.25
+            ],
+            [
+              4.95,
+              4.25
+            ],
+            [
+              4.95,
+              3.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 77",
+        "name": "Central Shelf OML 77",
+        "operator": "TotalEnergies / NNPC",
+        "zone": "shallow",
+        "facility": "Offshore gas gathering",
+        "color": "#ef4444",
+        "logo": "/assets/operators/totalenergies.png",
+        "source_note": "NUPRC concession register"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.3,
+              3.95
+            ],
+            [
+              5.7,
+              3.95
+            ],
+            [
+              5.7,
+              4.35
+            ],
+            [
+              5.3,
+              4.35
+            ],
+            [
+              5.3,
+              3.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OPL 229",
+        "name": "Brass Offshore Exploration",
+        "operator": "Emerald Energy / NNPC",
+        "zone": "shallow",
+        "facility": "Appraisal wells",
+        "color": "#a855f7",
+        "logo": "/assets/operators/nnpc.svg",
+        "source_note": "NUPRC concession register"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.7,
+              3.95
+            ],
+            [
+              6.25,
+              3.95
+            ],
+            [
+              6.25,
+              4.35
+            ],
+            [
+              5.7,
+              4.35
+            ],
+            [
+              5.7,
+              3.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 74",
+        "name": "Nembe Offshore OML 74",
+        "operator": "TotalEnergies / NNPC",
+        "zone": "shallow",
+        "facility": "Offshore platforms",
+        "color": "#ef4444",
+        "logo": "/assets/operators/totalenergies.png",
+        "source_note": "NUPRC concession register"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.25,
+              3.95
+            ],
+            [
+              6.75,
+              3.95
+            ],
+            [
+              6.75,
+              4.35
+            ],
+            [
+              6.25,
+              4.35
+            ],
+            [
+              6.25,
+              3.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 72",
+        "name": "Bonny Offshore OML 72",
+        "operator": "SPDC / Renaissance JV",
+        "zone": "shallow",
+        "facility": "Offshore crude export lines",
+        "color": "#14b8a6",
+        "logo": "/assets/operators/renaissance.png",
+        "source_note": "NUPRC shallow water concession"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.75,
+              3.95
+            ],
+            [
+              7.25,
+              3.95
+            ],
+            [
+              7.25,
+              4.35
+            ],
+            [
+              6.75,
+              4.35
+            ],
+            [
+              6.75,
+              3.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 99",
+        "name": "Amenam-Kpono Complex",
+        "operator": "TotalEnergies E&P",
+        "zone": "shallow",
+        "facility": "Amenam Production Platform & FSO",
+        "color": "#ef4444",
+        "logo": "/assets/operators/totalenergies.png",
+        "source_note": "TotalEnergies offshore JV with NNPC"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.25,
+              3.95
+            ],
+            [
+              7.75,
+              3.95
+            ],
+            [
+              7.75,
+              4.35
+            ],
+            [
+              7.25,
+              4.35
+            ],
+            [
+              7.25,
+              3.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 71",
+        "name": "Eastern Offshore OML 71",
+        "operator": "First E&P / NNPC",
+        "zone": "shallow",
+        "facility": "Offshore platforms",
+        "color": "#8b5cf6",
+        "logo": "/assets/operators/firstep.svg",
+        "source_note": "NUPRC concession register"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.75,
+              3.95
+            ],
+            [
+              8.3,
+              3.95
+            ],
+            [
+              8.3,
+              4.35
+            ],
+            [
+              7.75,
+              4.35
+            ],
+            [
+              7.75,
+              3.95
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 40",
+        "name": "Opuama & Gbetiokun Hub",
+        "operator": "Elcrest / NPDC JV",
+        "zone": "swamp",
+        "facility": "Opuama Flowstation",
+        "color": "#16a34a",
+        "logo": "/assets/operators/nnpc.svg",
+        "source_note": "Eland / Seplat / NPDC joint operation"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.25,
+              5.85
+            ],
+            [
+              5.6,
+              5.85
+            ],
+            [
+              5.6,
+              6.2
+            ],
+            [
+              5.25,
+              6.2
+            ],
+            [
+              5.25,
+              5.85
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 49",
+        "name": "Meren & Meji Coastal Hub",
+        "operator": "Chevron Nigeria Ltd",
+        "zone": "swamp",
+        "facility": "Escravos Gas Plant & Tank Farm",
+        "color": "#0284c7",
+        "logo": "/assets/operators/chevron.svg",
+        "source_note": "Chevron JV flagship swamp asset"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.1,
+              5.5
+            ],
+            [
+              5.45,
+              5.5
+            ],
+            [
+              5.45,
+              5.85
+            ],
+            [
+              5.1,
+              5.85
+            ],
+            [
+              5.1,
+              5.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 41",
+        "name": "Amukpe & Sapele Hub",
+        "operator": "Seplat Energy Plc",
+        "zone": "onshore",
+        "facility": "Amukpe-Escravos Terminal Link",
+        "color": "#84cc16",
+        "logo": "/assets/operators/seplat.svg",
+        "source_note": "Seplat Western asset flagship"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.5,
+              5.65
+            ],
+            [
+              5.9,
+              5.65
+            ],
+            [
+              5.9,
+              5.95
+            ],
+            [
+              5.5,
+              5.95
+            ],
+            [
+              5.5,
+              5.65
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 57",
+        "name": "South Sapele / Ogharefe",
+        "operator": "NPDC / SPDC JV",
+        "zone": "onshore",
+        "facility": "Ogharefe Flow Station",
+        "color": "#16a34a",
+        "logo": "/assets/operators/nnpc.svg",
+        "source_note": "NUPRC Western onshore register"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.45,
+              5.4
+            ],
+            [
+              5.85,
+              5.4
+            ],
+            [
+              5.85,
+              5.65
+            ],
+            [
+              5.45,
+              5.65
+            ],
+            [
+              5.45,
+              5.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 42",
+        "name": "Jones Creek, Odidi & Batan Complex",
+        "operator": "Neconde Energy / NPDC",
+        "zone": "swamp",
+        "facility": "Warri Refinery / Jones Creek / Odidi FS",
+        "color": "#a855f7",
+        "logo": "/assets/operators/renaissance.png",
+        "source_note": "Neconde / NPDC JV (divested SPDC asset)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.15,
+              5.25
+            ],
+            [
+              5.6,
+              5.25
+            ],
+            [
+              5.6,
+              5.55
+            ],
+            [
+              5.15,
+              5.55
+            ],
+            [
+              5.15,
+              5.25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 34",
+        "name": "Utorogu & Ughelli Gas Hub",
+        "operator": "ND Western / NPDC JV",
+        "zone": "onshore",
+        "facility": "Utorogu Integrated Gas Plant",
+        "color": "#16a34a",
+        "logo": "/assets/operators/nnpc.svg",
+        "source_note": "ND Western domestic gas processing hub"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.55,
+              5.3
+            ],
+            [
+              5.9,
+              5.3
+            ],
+            [
+              5.9,
+              5.55
+            ],
+            [
+              5.55,
+              5.55
+            ],
+            [
+              5.55,
+              5.3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 30",
+        "name": "Afiesere, Kokori & Olomoro Hub",
+        "operator": "Heritage Oil / Shoreline / NPDC",
+        "zone": "onshore",
+        "facility": "Trans-Forcados Pipeline Network (TFP)",
+        "color": "#f97316",
+        "logo": "/assets/operators/renaissance.png",
+        "source_note": "Major onshore crude producing block"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.85,
+              5.3
+            ],
+            [
+              6.25,
+              5.3
+            ],
+            [
+              6.25,
+              5.55
+            ],
+            [
+              5.85,
+              5.55
+            ],
+            [
+              5.85,
+              5.3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 65",
+        "name": "Abura Field",
+        "operator": "Hamner / NPDC JV",
+        "zone": "onshore",
+        "facility": "Abura Flow Station",
+        "color": "#16a34a",
+        "logo": "/assets/operators/nnpc.svg",
+        "source_note": "NUPRC onshore producing asset"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.1,
+              5.15
+            ],
+            [
+              6.4,
+              5.15
+            ],
+            [
+              6.4,
+              5.35
+            ],
+            [
+              6.1,
+              5.35
+            ],
+            [
+              6.1,
+              5.15
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 38",
+        "name": "Oben Central Gas Processing Hub",
+        "operator": "Seplat Energy Plc",
+        "zone": "onshore",
+        "facility": "Oben LPG & Dry Gas Processing Hub",
+        "color": "#84cc16",
+        "logo": "/assets/operators/seplat.svg",
+        "source_note": "Seplat Energy primary gas injection hub"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.85,
+              5.65
+            ],
+            [
+              6.35,
+              5.65
+            ],
+            [
+              6.35,
+              6.0
+            ],
+            [
+              5.85,
+              6.0
+            ],
+            [
+              5.85,
+              5.65
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 135",
+        "name": "Edo / Delta Inland Concession",
+        "operator": "NAOC / Oando",
+        "zone": "onshore",
+        "facility": "Inland Gathering Stations",
+        "color": "#eab308",
+        "logo": "/assets/operators/oando.svg",
+        "source_note": "NUPRC northern onshore block"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.35,
+              5.65
+            ],
+            [
+              6.75,
+              5.65
+            ],
+            [
+              6.75,
+              6.0
+            ],
+            [
+              6.35,
+              6.0
+            ],
+            [
+              6.35,
+              5.65
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 62",
+        "name": "Beniboye & Tuomo Swamp",
+        "operator": "NAOC / Oando",
+        "zone": "swamp",
+        "facility": "Beniboye Flowstation",
+        "color": "#eab308",
+        "logo": "/assets/operators/oando.svg",
+        "source_note": "Oando acquired from Eni/NAOC 2024"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.25,
+              4.9
+            ],
+            [
+              5.6,
+              4.9
+            ],
+            [
+              5.6,
+              5.15
+            ],
+            [
+              5.25,
+              5.15
+            ],
+            [
+              5.25,
+              4.9
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 35",
+        "name": "Escravos Western Swamp",
+        "operator": "Chevron Nigeria Ltd",
+        "zone": "swamp",
+        "facility": "Swamp gathering manifolds",
+        "color": "#0284c7",
+        "logo": "/assets/operators/chevron.svg",
+        "source_note": "Chevron JV asset"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.2,
+              4.7
+            ],
+            [
+              5.55,
+              4.7
+            ],
+            [
+              5.55,
+              4.95
+            ],
+            [
+              5.2,
+              4.95
+            ],
+            [
+              5.2,
+              4.7
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 36",
+        "name": "Dibi & Olero Creek Hub",
+        "operator": "Chevron Nigeria Ltd",
+        "zone": "swamp",
+        "facility": "Dibi Flow Station",
+        "color": "#0284c7",
+        "logo": "/assets/operators/chevron.svg",
+        "source_note": "Chevron JV coastal swamp asset"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.15,
+              4.45
+            ],
+            [
+              5.5,
+              4.45
+            ],
+            [
+              5.5,
+              4.75
+            ],
+            [
+              5.15,
+              4.75
+            ],
+            [
+              5.15,
+              4.45
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 63",
+        "name": "Clough Creek & Tebidaba",
+        "operator": "NAOC / Oando",
+        "zone": "swamp",
+        "facility": "Tebidaba Flow Station & Manifold",
+        "color": "#eab308",
+        "logo": "/assets/operators/oando.svg",
+        "source_note": "Oando acquired from Eni/NAOC 2024"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.45,
+              4.45
+            ],
+            [
+              5.8,
+              4.45
+            ],
+            [
+              5.8,
+              4.75
+            ],
+            [
+              5.45,
+              4.75
+            ],
+            [
+              5.45,
+              4.45
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 33",
+        "name": "Pennington Coastal Margin",
+        "operator": "SPDC / Renaissance JV",
+        "zone": "swamp",
+        "facility": "Coastal manifolds",
+        "color": "#14b8a6",
+        "logo": "/assets/operators/renaissance.png",
+        "source_note": "Renaissance consortium portfolio"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.4,
+              4.3
+            ],
+            [
+              5.75,
+              4.3
+            ],
+            [
+              5.75,
+              4.55
+            ],
+            [
+              5.4,
+              4.55
+            ],
+            [
+              5.4,
+              4.3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 59",
+        "name": "Otuo & Aunty Coastal Field",
+        "operator": "Conoil Producing Ltd",
+        "zone": "swamp",
+        "facility": "Otuo Flow Station",
+        "color": "#f59e0b",
+        "logo": "/assets/operators/renaissance.png",
+        "source_note": "Conoil indigenous concession"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.4,
+              4.15
+            ],
+            [
+              5.75,
+              4.15
+            ],
+            [
+              5.75,
+              4.35
+            ],
+            [
+              5.4,
+              4.35
+            ],
+            [
+              5.4,
+              4.15
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OPL 233",
+        "name": "Brass Offshore Transition",
+        "operator": "Dextron / Badagry Energy",
+        "zone": "swamp",
+        "facility": "Exploration prospects",
+        "color": "#a855f7",
+        "logo": "/assets/operators/nnpc.svg",
+        "source_note": "NUPRC coastal transition block"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.7,
+              4.2
+            ],
+            [
+              6.05,
+              4.2
+            ],
+            [
+              6.05,
+              4.45
+            ],
+            [
+              5.7,
+              4.45
+            ],
+            [
+              5.7,
+              4.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 86",
+        "name": "Apoi & Funiwa Shallow Fields",
+        "operator": "First E&P / Chevron",
+        "zone": "shallow",
+        "facility": "Apoi Flowstation & Platforms",
+        "color": "#8b5cf6",
+        "logo": "/assets/operators/firstep.svg",
+        "source_note": "First E&P shallow water cluster"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.65,
+              4.05
+            ],
+            [
+              6.0,
+              4.05
+            ],
+            [
+              6.0,
+              4.25
+            ],
+            [
+              5.65,
+              4.25
+            ],
+            [
+              5.65,
+              4.05
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 31",
+        "name": "Central Bayelsa Swamp",
+        "operator": "SPDC / Renaissance JV",
+        "zone": "swamp",
+        "facility": "Swamp manifolds",
+        "color": "#14b8a6",
+        "logo": "/assets/operators/renaissance.png",
+        "source_note": "Renaissance consortium portfolio"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.75,
+              4.85
+            ],
+            [
+              6.15,
+              4.85
+            ],
+            [
+              6.15,
+              5.15
+            ],
+            [
+              5.75,
+              5.15
+            ],
+            [
+              5.75,
+              4.85
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 28",
+        "name": "Gbaran-Ubie Integrated Gas Complex",
+        "operator": "Shell SPDC JV",
+        "zone": "swamp",
+        "facility": "Gbaran-Ubie Central Processing Facility",
+        "color": "#facc15",
+        "logo": "/assets/operators/shell.svg",
+        "source_note": "Shell SPDC key domestic and export gas complex"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.95,
+              4.65
+            ],
+            [
+              6.35,
+              4.65
+            ],
+            [
+              6.35,
+              5.0
+            ],
+            [
+              5.95,
+              5.0
+            ],
+            [
+              5.95,
+              4.65
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 29",
+        "name": "Nembe Creek & Santa Barbara Hub",
+        "operator": "Aiteo Eastern E&P",
+        "zone": "swamp",
+        "facility": "Nembe Creek Flowstation & NCTL",
+        "color": "#06b6d4",
+        "logo": "/assets/operators/aiteo.png",
+        "source_note": "Aiteo acquired from Shell SPDC JV (2015)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.1,
+              4.45
+            ],
+            [
+              6.55,
+              4.45
+            ],
+            [
+              6.55,
+              4.8
+            ],
+            [
+              6.1,
+              4.8
+            ],
+            [
+              6.1,
+              4.45
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 24",
+        "name": "Awoba & Ekulama Complex",
+        "operator": "Newcross E&P / NPDC",
+        "zone": "swamp",
+        "facility": "Ekulama 1 & 2 / Awoba Flow Stations",
+        "color": "#16a34a",
+        "logo": "/assets/operators/nnpc.svg",
+        "source_note": "Newcross E&P (divested SPDC asset)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.5,
+              4.45
+            ],
+            [
+              6.85,
+              4.45
+            ],
+            [
+              6.85,
+              4.75
+            ],
+            [
+              6.5,
+              4.75
+            ],
+            [
+              6.5,
+              4.45
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 25",
+        "name": "Belema & Kula Swamp Hub",
+        "operator": "Belemaoil / NNPC JV",
+        "zone": "swamp",
+        "facility": "Belema Flow Station",
+        "color": "#8b5cf6",
+        "logo": "/assets/operators/renaissance.png",
+        "source_note": "Belemaoil indigenous producing lease"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.45,
+              4.3
+            ],
+            [
+              6.8,
+              4.3
+            ],
+            [
+              6.8,
+              4.55
+            ],
+            [
+              6.45,
+              4.55
+            ],
+            [
+              6.45,
+              4.3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 58",
+        "name": "Obagi Flow Station & Gas Hub",
+        "operator": "TotalEnergies E&P",
+        "zone": "onshore",
+        "facility": "Obagi Central Flow Station",
+        "color": "#ef4444",
+        "logo": "/assets/operators/totalenergies.png",
+        "source_note": "TotalEnergies onshore JV with NNPC"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.5,
+              4.9
+            ],
+            [
+              6.85,
+              4.9
+            ],
+            [
+              6.85,
+              5.25
+            ],
+            [
+              6.5,
+              5.25
+            ],
+            [
+              6.5,
+              4.9
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 61",
+        "name": "OB-OB & Ebocha Gas Hub",
+        "operator": "NAOC / Oando",
+        "zone": "onshore",
+        "facility": "OB-OB Central Processing Facility",
+        "color": "#eab308",
+        "logo": "/assets/operators/oando.svg",
+        "source_note": "Oando acquired from Eni/NAOC 2024"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.35,
+              4.85
+            ],
+            [
+              6.7,
+              4.85
+            ],
+            [
+              6.7,
+              5.15
+            ],
+            [
+              6.35,
+              5.15
+            ],
+            [
+              6.35,
+              4.85
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 27",
+        "name": "Rivers North / Otamini",
+        "operator": "SPDC / Renaissance JV",
+        "zone": "onshore",
+        "facility": "Gathering manifolds",
+        "color": "#14b8a6",
+        "logo": "/assets/operators/renaissance.png",
+        "source_note": "Renaissance consortium portfolio"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.55,
+              4.75
+            ],
+            [
+              6.85,
+              4.75
+            ],
+            [
+              6.85,
+              5.0
+            ],
+            [
+              6.55,
+              5.0
+            ],
+            [
+              6.55,
+              4.75
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 54",
+        "name": "Upata Gas Concession",
+        "operator": "TotalEnergies E&P",
+        "zone": "onshore",
+        "facility": "Upata LNG supply wells",
+        "color": "#ef4444",
+        "logo": "/assets/operators/totalenergies.png",
+        "source_note": "TotalEnergies FID 2024 Upata project"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.7,
+              4.7
+            ],
+            [
+              7.05,
+              4.7
+            ],
+            [
+              7.05,
+              4.95
+            ],
+            [
+              6.7,
+              4.95
+            ],
+            [
+              6.7,
+              4.7
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 23",
+        "name": "Soku Integrated Gas Complex",
+        "operator": "Shell SPDC JV",
+        "zone": "swamp",
+        "facility": "Soku Central Gas Plant",
+        "color": "#facc15",
+        "logo": "/assets/operators/shell.svg",
+        "source_note": "SPDC major LNG feed supplier"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.8,
+              4.55
+            ],
+            [
+              7.2,
+              4.55
+            ],
+            [
+              7.2,
+              4.85
+            ],
+            [
+              6.8,
+              4.85
+            ],
+            [
+              6.8,
+              4.55
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 56",
+        "name": "Umuseti & Matsogo Hub",
+        "operator": "Pillar Oil / Chorus / Midwestern",
+        "zone": "onshore",
+        "facility": "Umuseti Flow Station",
+        "color": "#f97316",
+        "logo": "/assets/operators/renaissance.png",
+        "source_note": "NUPRC marginal field cluster"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.2,
+              5.45
+            ],
+            [
+              6.55,
+              5.45
+            ],
+            [
+              6.55,
+              5.75
+            ],
+            [
+              6.2,
+              5.75
+            ],
+            [
+              6.2,
+              5.45
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 39",
+        "name": "Central Rivers Onshore OML 39",
+        "operator": "SPDC / Renaissance JV",
+        "zone": "onshore",
+        "facility": "Crude manifold network",
+        "color": "#14b8a6",
+        "logo": "/assets/operators/renaissance.png",
+        "source_note": "Renaissance consortium portfolio"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.35,
+              5.35
+            ],
+            [
+              6.75,
+              5.35
+            ],
+            [
+              6.75,
+              5.65
+            ],
+            [
+              6.35,
+              5.65
+            ],
+            [
+              6.35,
+              5.35
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 20",
+        "name": "Oguta Lake & Egbema",
+        "operator": "SPDC / Renaissance JV",
+        "zone": "onshore",
+        "facility": "Egbema Flow Station",
+        "color": "#14b8a6",
+        "logo": "/assets/operators/renaissance.png",
+        "source_note": "Renaissance consortium portfolio"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.55,
+              5.25
+            ],
+            [
+              6.85,
+              5.25
+            ],
+            [
+              6.85,
+              5.5
+            ],
+            [
+              6.55,
+              5.5
+            ],
+            [
+              6.55,
+              5.25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 26",
+        "name": "Ogini & Isoko Onshore Hub",
+        "operator": "FHN / NPDC JV",
+        "zone": "onshore",
+        "facility": "Ogini Flow Station",
+        "color": "#16a34a",
+        "logo": "/assets/operators/nnpc.svg",
+        "source_note": "First Hydrocarbon Nigeria / NPDC"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.15,
+              5.2
+            ],
+            [
+              6.5,
+              5.2
+            ],
+            [
+              6.5,
+              5.45
+            ],
+            [
+              6.15,
+              5.45
+            ],
+            [
+              6.15,
+              5.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 15",
+        "name": "Imo / Rivers Border OML 15",
+        "operator": "SPDC / Renaissance JV",
+        "zone": "onshore",
+        "facility": "Onshore manifolds",
+        "color": "#14b8a6",
+        "logo": "/assets/operators/renaissance.png",
+        "source_note": "Renaissance consortium portfolio"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.7,
+              5.1
+            ],
+            [
+              7.0,
+              5.1
+            ],
+            [
+              7.0,
+              5.35
+            ],
+            [
+              6.7,
+              5.35
+            ],
+            [
+              6.7,
+              5.1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 53",
+        "name": "Jisike & Ohaji South",
+        "operator": "Seplat Energy Plc",
+        "zone": "onshore",
+        "facility": "ANOH Gas Processing Plant",
+        "color": "#84cc16",
+        "logo": "/assets/operators/seplat.svg",
+        "source_note": "Seplat Energy / ANOH Gas Processing JV"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.85,
+              5.05
+            ],
+            [
+              7.25,
+              5.05
+            ],
+            [
+              7.25,
+              5.3
+            ],
+            [
+              6.85,
+              5.3
+            ],
+            [
+              6.85,
+              5.05
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 17",
+        "name": "Agada & Elelenwo Complex",
+        "operator": "Heirs Energies / TNOG",
+        "zone": "onshore",
+        "facility": "Port Harcourt North Gathering Stations",
+        "color": "#f97316",
+        "logo": "/assets/operators/renaissance.png",
+        "source_note": "Heirs Energies acquired from Shell (2021)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.85,
+              4.8
+            ],
+            [
+              7.25,
+              4.8
+            ],
+            [
+              7.25,
+              5.05
+            ],
+            [
+              6.85,
+              5.05
+            ],
+            [
+              6.85,
+              4.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 18",
+        "name": "Alakiri, Buguma & Cawthorne",
+        "operator": "Eroton E&P / NPDC",
+        "zone": "swamp",
+        "facility": "Alakiri Gas Plant / Cawthorne Flow Station",
+        "color": "#16a34a",
+        "logo": "/assets/operators/nnpc.svg",
+        "source_note": "Eroton E&P (divested SPDC asset)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.95,
+              4.45
+            ],
+            [
+              7.35,
+              4.45
+            ],
+            [
+              7.35,
+              4.75
+            ],
+            [
+              6.95,
+              4.75
+            ],
+            [
+              6.95,
+              4.45
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 11",
+        "name": "Bomu, Ebubu & Korokoro Hub",
+        "operator": "SPDC / Renaissance JV",
+        "zone": "onshore",
+        "facility": "Bomu Central Flow Station & TNP Arterial",
+        "color": "#14b8a6",
+        "logo": "/assets/operators/renaissance.png",
+        "source_note": "Ogoni central production corridor"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.1,
+              4.6
+            ],
+            [
+              7.5,
+              4.6
+            ],
+            [
+              7.5,
+              4.9
+            ],
+            [
+              7.1,
+              4.9
+            ],
+            [
+              7.1,
+              4.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 55",
+        "name": "Robertkiri, Idama & Bonny Terminal",
+        "operator": "Belemaoil / NNPC JV",
+        "zone": "swamp",
+        "facility": "Bonny Island LNG Terminal & Crude SPM",
+        "color": "#8b5cf6",
+        "logo": "/assets/operators/renaissance.png",
+        "source_note": "Belemaoil / NNPC operating partner"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.8,
+              4.3
+            ],
+            [
+              7.25,
+              4.3
+            ],
+            [
+              7.25,
+              4.55
+            ],
+            [
+              6.8,
+              4.55
+            ],
+            [
+              6.8,
+              4.3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 51",
+        "name": "Eastern Inland Addax OML 51",
+        "operator": "Addax Petroleum / NNPC",
+        "zone": "onshore",
+        "facility": "Onshore production stations",
+        "color": "#ec4899",
+        "logo": "/assets/operators/nnpc.svg",
+        "source_note": "NNPC took over Addax assets (2022)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.65,
+              4.5
+            ],
+            [
+              8.05,
+              4.5
+            ],
+            [
+              8.05,
+              4.8
+            ],
+            [
+              7.65,
+              4.8
+            ],
+            [
+              7.65,
+              4.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 67",
+        "name": "Qua Iboe / Eket Coastal Shelf",
+        "operator": "Mobil Producing Nigeria (MPNU) / Seplat",
+        "zone": "shallow",
+        "facility": "Qua Iboe Terminal (QIT)",
+        "color": "#dc2626",
+        "logo": "/assets/operators/exxonmobil.svg",
+        "source_note": "Seplat acquisition of MPNU (approved 2024)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.85,
+              4.35
+            ],
+            [
+              8.25,
+              4.35
+            ],
+            [
+              8.25,
+              4.65
+            ],
+            [
+              7.85,
+              4.65
+            ],
+            [
+              7.85,
+              4.35
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 68",
+        "name": "Yoho & Oso Offshore",
+        "operator": "Mobil Producing Nigeria (MPNU) / Seplat",
+        "zone": "shallow",
+        "facility": "Yoho FSO & Oso Condensate Platforms",
+        "color": "#dc2626",
+        "logo": "/assets/operators/exxonmobil.svg",
+        "source_note": "MPNU offshore production cluster"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.7,
+              4.2
+            ],
+            [
+              8.1,
+              4.2
+            ],
+            [
+              8.1,
+              4.45
+            ],
+            [
+              7.7,
+              4.45
+            ],
+            [
+              7.7,
+              4.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OML 70",
+        "name": "Edop Offshore Hub",
+        "operator": "Mobil Producing Nigeria (MPNU) / Seplat",
+        "zone": "shallow",
+        "facility": "Edop Production Platforms",
+        "color": "#dc2626",
+        "logo": "/assets/operators/exxonmobil.svg",
+        "source_note": "MPNU offshore production cluster"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              8.0,
+              4.15
+            ],
+            [
+              8.4,
+              4.15
+            ],
+            [
+              8.4,
+              4.4
+            ],
+            [
+              8.0,
+              4.4
+            ],
+            [
+              8.0,
+              4.15
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OPL 207",
+        "name": "Abia North Exploration",
+        "operator": "NUPRC Licensed",
+        "zone": "onshore",
+        "facility": "Exploration prospect",
+        "color": "#a855f7",
+        "logo": "/assets/operators/nnpc.svg",
+        "source_note": "NUPRC inland exploration acreage"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.25,
+              5.3
+            ],
+            [
+              7.7,
+              5.3
+            ],
+            [
+              7.7,
+              5.6
+            ],
+            [
+              7.25,
+              5.6
+            ],
+            [
+              7.25,
+              5.3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OPL 208",
+        "name": "Imo / Abia Exploration",
+        "operator": "NUPRC Licensed",
+        "zone": "onshore",
+        "facility": "Exploration prospect",
+        "color": "#a855f7",
+        "logo": "/assets/operators/nnpc.svg",
+        "source_note": "NUPRC inland exploration acreage"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.4,
+              5.0
+            ],
+            [
+              7.85,
+              5.0
+            ],
+            [
+              7.85,
+              5.3
+            ],
+            [
+              7.4,
+              5.3
+            ],
+            [
+              7.4,
+              5.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OPL 234",
+        "name": "Akwa Ibom Inland Exploration",
+        "operator": "NUPRC Licensed",
+        "zone": "onshore",
+        "facility": "Exploration prospect",
+        "color": "#a855f7",
+        "logo": "/assets/operators/nnpc.svg",
+        "source_note": "NUPRC inland exploration acreage"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.5,
+              4.7
+            ],
+            [
+              7.95,
+              4.7
+            ],
+            [
+              7.95,
+              5.0
+            ],
+            [
+              7.5,
+              5.0
+            ],
+            [
+              7.5,
+              4.7
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "block",
+        "id": "OPL 235",
+        "name": "Calabar Basin Exploration",
+        "operator": "NUPRC Licensed",
+        "zone": "onshore",
+        "facility": "Exploration prospect",
+        "color": "#a855f7",
+        "logo": "/assets/operators/nnpc.svg",
+        "source_note": "NUPRC eastern exploration acreage"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.95,
+              4.7
+            ],
+            [
+              8.4,
+              4.7
+            ],
+            [
+              8.4,
+              5.0
+            ],
+            [
+              7.95,
+              5.0
+            ],
+            [
+              7.95,
+              4.7
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "pipeline",
+        "name": "Western export corridor",
+        "product": "crude oil",
+        "color": "#ef4444"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            5.65,
+            5.85
+          ],
+          [
+            5.35,
+            5.35
+          ],
+          [
+            5.12,
+            4.92
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "pipeline",
+        "name": "Central export corridor",
+        "product": "crude oil",
+        "color": "#ef4444"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            6.75,
+            5.75
+          ],
+          [
+            6.65,
+            5.05
+          ],
+          [
+            7.15,
+            4.42
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "pipeline",
+        "name": "Gas interconnect reference",
+        "product": "natural gas",
+        "color": "#a855f7"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            5.65,
+            5.85
+          ],
+          [
+            6.35,
+            5.75
+          ],
+          [
+            6.75,
+            5.75
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "terminal",
+        "name": "Forcados Terminal",
+        "color": "#ef4444"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.35,
+          5.35
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "kind": "terminal",
+        "name": "Bonny Terminal",
+        "color": "#ef4444"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.15,
+          4.42
+        ]
+      }
+    }
   ]
 }

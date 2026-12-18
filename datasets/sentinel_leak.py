@@ -8,11 +8,11 @@ drone dispatch.
 
 Detection classes
 -----------------
-1. **Thermal Flare** — SWIR B12 exceeds μ + 3σ (active combustion / gas venting)
-2. **Water Discoloration** — Orange/brown crude-oil plume on water surface
+1. **SWIR anomaly** — spatial B12 outlier; source and combustion unconfirmed
+2. **Water Discoloration** — spectral color anomaly, including sediment and other look-alikes
    via NDRGI > threshold AND OSI > threshold within the NDWI water mask
 3. **Vegetation Stress** — Mangrove / riparian die-off (low NDVI) within
-   50 m of water bodies, indicating subsurface hydrocarbon contamination
+   50 m of water bodies; cause requires independent investigation
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ logger = logging.getLogger(__name__)
 # Constants
 # ---------------------------------------------------------------------------
 _COLLECTION_ID: str = config.SENTINEL2_COLLECTION  # COPERNICUS/S2_SR_HARMONIZED
-_BAD_SCL_CLASSES = [3, 8, 9, 10]  # Cloud shadow, medium/high cloud, thin cirrus
+_BAD_SCL_CLASSES = [0, 1, 3, 7, 8, 9, 10, 11]  # Cloud shadow, medium/high cloud, thin cirrus
 
 
 # ---------------------------------------------------------------------------
@@ -180,8 +180,17 @@ def detect_leak_candidates(
             "scene_date": None,
         }
 
-    # Use the cleanest scene
-    s2 = collection.sort("CLOUDY_PIXEL_PERCENTAGE").first().clip(roi_geometry)
+    # Select on local valid coverage, not whole-tile cloud percentage alone.
+    def local_quality(image):
+        valid = image.select("B4").mask().unmask(0).reduceRegion(
+            ee.Reducer.mean(), roi_geometry, 20, maxPixels=1e7).get("B4")
+        return image.set("local_valid_fraction", valid)
+    qualified = collection.map(local_quality).filter(ee.Filter.gte("local_valid_fraction", .5))
+    if qualified.size().getInfo() == 0:
+        return {"summary": {"status": "no_data", "total_alerts": 0,
+                "reason": "No scene with at least 50% locally valid support; unobservable, not negative"},
+                "geojson": {"type": "FeatureCollection", "features": []}, "scene_id": None, "scene_date": None}
+    s2 = qualified.sort("system:time_start", False).first().clip(roi_geometry)
     scene_id = s2.get("system:index").getInfo()
     scene_time = s2.get("system:time_start").getInfo()
 
@@ -204,6 +213,10 @@ def detect_leak_candidates(
         scale=20,
         maxPixels=1e7,
     )
+    materialized_stats = stats.getInfo()
+    if materialized_stats.get("B12_mean") is None or materialized_stats.get("B12_stdDev") is None:
+        return {"summary": {"status": "no_data", "total_alerts": 0, "reason": "No locally valid SWIR support"},
+                "geojson": {"type": "FeatureCollection", "features": []}, "scene_id": scene_id, "scene_date": scene_date}
     b12_mean = ee.Number(stats.get("B12_mean"))
     b12_std = ee.Number(stats.get("B12_stdDev"))
     flare_thresh = b12_mean.add(b12_std.multiply(thresholds.swir_flare_sigma))
@@ -232,15 +245,15 @@ def detect_leak_candidates(
     )
 
     # --- Convert masks → vector centroids → buffered polygons ---
-    buffer_m = thresholds.drone_buffer_m
+    buffer_m = max(50.0, thresholds.drone_buffer_m)
 
     def _mask_to_buffered_fc(
         mask: ee.Image, alert_type: str, priority: int,
     ) -> ee.FeatureCollection:
         vecs = mask.selfMask().reduceToVectors(
             geometry=roi_geometry,
-            scale=10,
-            geometryType="centroid",
+            scale=20,
+            geometryType="polygon",
             eightConnected=True,
             maxPixels=1e7,
             bestEffort=True,
@@ -251,9 +264,14 @@ def detect_leak_candidates(
             "scene_id": scene_id,
             "scene_date": scene_date,
             "buffer_radius_m": buffer_m,
+            "cause": "unknown", "evidence_channel": "optical_screening",
+            "confidence": "unvalidated", "source_resolution_m": 20,
+            "search_geometry": "observed_cluster_footprint_plus_provisional_buffer",
+            "local_valid_fraction": s2.get("local_valid_fraction"),
+            "caution": "Spectral anomaly is not proof of combustion, gas, oil or equipment damage.",
         }).buffer(buffer_m))
 
-    flare_fc = _mask_to_buffered_fc(flare_mask, "flare", 1)
+    flare_fc = _mask_to_buffered_fc(flare_mask, "swir_anomaly", 1)
     spill_fc = _mask_to_buffered_fc(discoloration_mask, "water_discoloration", 2)
     veg_fc = _mask_to_buffered_fc(veg_stress_mask, "vegetation_stress", 3)
 
@@ -263,7 +281,7 @@ def detect_leak_candidates(
     geojson_output = all_alerts.getInfo()
     features = geojson_output.get("features", [])
 
-    flare_count = sum(1 for f in features if f["properties"].get("type") == "flare")
+    flare_count = sum(1 for f in features if f["properties"].get("type") == "swir_anomaly")
     spill_count = sum(1 for f in features if f["properties"].get("type") == "water_discoloration")
     veg_count = sum(1 for f in features if f["properties"].get("type") == "vegetation_stress")
 
@@ -273,7 +291,10 @@ def detect_leak_candidates(
         "scene_date": scene_date,
         "search_buffer_m": buffer_m,
         "total_alerts": len(features),
-        "flares": flare_count,
+        "flares": 0,  # Compatibility: no confirmed flare classification.
+        "swir_anomalies": flare_count,
+        "cause": "unknown",
+        "confidence": "unvalidated",
         "water_discoloration": spill_count,
         "vegetation_stress": veg_count,
     }

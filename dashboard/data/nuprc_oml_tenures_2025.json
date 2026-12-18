@@ -5,25 +5,239 @@
   "source_url": "https://nuprc.gov.ng/wp-content/uploads/2025/02/NUPRC-Concession-Situation-%40-1-February-2025-1-2.pdf",
   "spatial_policy": "Tenure attributes only. No lease polygon is shown until an authoritative boundary geometry is obtained.",
   "records": [
-    {"concession":"OML 29","contract":"JVC","area_sq_km":930.563,"terrain":"Niger Delta (Onshore)","grant":"2018-10-17","expiry":"2038-10-16","operator":"AITEO Eastern E&P Co. Ltd"},
-    {"concession":"OML 156","contract":"SR","area_sq_km":536.18,"terrain":"Niger Delta (Onshore)","grant":"2019-03-25","expiry":"2039-03-24","operator":"Amalgamated Oil Co. Nig."},
-    {"concession":"OML 52","contract":"JVC","area_sq_km":246.75,"terrain":"Niger Delta (Onshore)","grant":"1997-06-14","expiry":"2027-06-13","operator":"AMNI Int'l Petroleum Development Co. Ltd"},
-    {"concession":"OML 112","contract":"SR","area_sq_km":437.67,"terrain":"Niger Delta (Continental Shelf)","grant":"2017-09-17","expiry":"2037-09-16","operator":"AMNI Int'l Petroleum Development Co. Ltd"},
-    {"concession":"OML 117","contract":"SR","area_sq_km":51.11,"terrain":"Niger Delta (Onshore)","grant":"2017-09-17","expiry":"2037-09-16","operator":"AMNI Int'l Petroleum Development Co. Ltd"},
-    {"concession":"OML 137","contract":"PSC","area_sq_km":848.87,"terrain":"Niger Delta (Continental Shelf)","grant":"2007-04-23","expiry":"2027-04-22","operator":"Antan Producing Ltd"},
-    {"concession":"OML 109","contract":"SR","area_sq_km":772.39,"terrain":"Niger Delta (Continental Shelf)","grant":"2017-04-25","expiry":"2037-04-24","operator":"Atlas Petroleum Nig. Ltd"},
-    {"concession":"OML 55","contract":"JVC","area_sq_km":849.27,"terrain":"Niger Delta (Onshore)","grant":"1997-06-14","expiry":"2027-06-13","operator":"Belemaoil Producing Ltd"},
-    {"concession":"OML 51","contract":"JVC","area_sq_km":145.04,"terrain":"Niger Delta (Onshore)","grant":"1997-06-14","expiry":"2027-06-13","operator":"Chevron Nigeria Ltd"},
-    {"concession":"OML 132","contract":"PSC","area_sq_km":321.60,"terrain":"Niger Delta (Deep Offshore)","grant":"2022-08-10","expiry":"2042-08-09","operator":"Texaco Nigeria Outer Shelf Ltd"},
-    {"concession":"OML 103","contract":"SR","area_sq_km":914.00,"terrain":"Niger Delta (Onshore)","grant":"2016-12-20","expiry":"2036-12-19","operator":"Conoil Producing Ltd"},
-    {"concession":"OML 136","contract":"SR","area_sq_km":1294.40,"terrain":"Niger Delta (Continental Shelf)","grant":"2006-07-27","expiry":"2026-07-26","operator":"Conoil Producing Ltd"},
-    {"concession":"OML 153","contract":"PSC","area_sq_km":531.19,"terrain":"Niger Delta (Continental Shelf)","grant":"2018-02-15","expiry":"2038-02-14","operator":"Conoil Producing Ltd"},
-    {"concession":"OML 59","contract":"SR","area_sq_km":835.47,"terrain":"Niger Delta (Onshore)","grant":"1998-06-06","expiry":"2028-06-05","operator":"Continental Oil & Gas Company Ltd"},
-    {"concession":"OML 150","contract":"PSC","area_sq_km":428.34,"terrain":"Niger Delta (Onshore)","grant":"2016-03-10","expiry":"2036-03-09","operator":"Continental Oil & Gas Company Ltd"},
-    {"concession":"OML 110","contract":"SR","area_sq_km":966.37,"terrain":"Niger Delta (Continental Shelf)","grant":"2021-02-05","expiry":"2041-02-04","operator":"Damas Petrochemicals & Refinery"},
-    {"concession":"OML 96","contract":"SR","area_sq_km":226.39,"terrain":"Niger Delta (Onshore)","grant":"2013-05-02","expiry":"2033-05-01","operator":"Dubri Oil Co. (Nig.) Ltd"},
-    {"concession":"OML 40","contract":"JVC","area_sq_km":442.55,"terrain":"Niger Delta (Onshore)","grant":"2018-10-22","expiry":"2038-10-21","operator":"NNPC E&P Ltd / Elcrest E&P Ltd"},
-    {"concession":"OML 141","contract":"SR","area_sq_km":1295.00,"terrain":"Niger Delta (Onshore)","grant":"2007-11-08","expiry":"2027-08-07","operator":"Emerald Energy Resources Ltd"},
-    {"concession":"OML 148","contract":"PSC","area_sq_km":870.00,"terrain":"Niger Delta (Onshore)","grant":"2015-05-15","expiry":"2035-05-14","operator":"Enageed Resources Ltd"}
+    {
+      "concession": "OML 29",
+      "contract": "JVC",
+      "area_sq_km": 930.563,
+      "terrain": "Niger Delta (Onshore)",
+      "grant": "2018-10-17",
+      "expiry": "2038-10-16",
+      "operator": "AITEO Eastern E&P Co. Ltd"
+    },
+    {
+      "concession": "OML 156",
+      "contract": "SR",
+      "area_sq_km": 536.18,
+      "terrain": "Niger Delta (Onshore)",
+      "grant": "2019-03-25",
+      "expiry": "2039-03-24",
+      "operator": "Amalgamated Oil Co. Nig."
+    },
+    {
+      "concession": "OML 52",
+      "contract": "JVC",
+      "area_sq_km": 246.75,
+      "terrain": "Niger Delta (Onshore)",
+      "grant": "1997-06-14",
+      "expiry": "2027-06-13",
+      "operator": "AMNI Int'l Petroleum Development Co. Ltd"
+    },
+    {
+      "concession": "OML 112",
+      "contract": "SR",
+      "area_sq_km": 437.67,
+      "terrain": "Niger Delta (Continental Shelf)",
+      "grant": "2017-09-17",
+      "expiry": "2037-09-16",
+      "operator": "AMNI Int'l Petroleum Development Co. Ltd"
+    },
+    {
+      "concession": "OML 117",
+      "contract": "SR",
+      "area_sq_km": 51.11,
+      "terrain": "Niger Delta (Onshore)",
+      "grant": "2017-09-17",
+      "expiry": "2037-09-16",
+      "operator": "AMNI Int'l Petroleum Development Co. Ltd"
+    },
+    {
+      "concession": "OML 137",
+      "contract": "PSC",
+      "area_sq_km": 848.87,
+      "terrain": "Niger Delta (Continental Shelf)",
+      "grant": "2007-04-23",
+      "expiry": "2027-04-22",
+      "operator": "Antan Producing Ltd"
+    },
+    {
+      "concession": "OML 109",
+      "contract": "SR",
+      "area_sq_km": 772.39,
+      "terrain": "Niger Delta (Continental Shelf)",
+      "grant": "2017-04-25",
+      "expiry": "2037-04-24",
+      "operator": "Atlas Petroleum Nig. Ltd"
+    },
+    {
+      "concession": "OML 55",
+      "contract": "JVC",
+      "area_sq_km": 849.27,
+      "terrain": "Niger Delta (Onshore)",
+      "grant": "1997-06-14",
+      "expiry": "2027-06-13",
+      "operator": "Belemaoil Producing Ltd"
+    },
+    {
+      "concession": "OML 51",
+      "contract": "JVC",
+      "area_sq_km": 145.04,
+      "terrain": "Niger Delta (Onshore)",
+      "grant": "1997-06-14",
+      "expiry": "2027-06-13",
+      "operator": "Chevron Nigeria Ltd"
+    },
+    {
+      "concession": "OML 132",
+      "contract": "PSC",
+      "area_sq_km": 321.6,
+      "terrain": "Niger Delta (Deep Offshore)",
+      "grant": "2022-08-10",
+      "expiry": "2042-08-09",
+      "operator": "Texaco Nigeria Outer Shelf Ltd"
+    },
+    {
+      "concession": "OML 103",
+      "contract": "SR",
+      "area_sq_km": 914.0,
+      "terrain": "Niger Delta (Onshore)",
+      "grant": "2016-12-20",
+      "expiry": "2036-12-19",
+      "operator": "Conoil Producing Ltd"
+    },
+    {
+      "concession": "OML 136",
+      "contract": "SR",
+      "area_sq_km": 1294.4,
+      "terrain": "Niger Delta (Continental Shelf)",
+      "grant": "2006-07-27",
+      "expiry": "2026-07-26",
+      "operator": "Conoil Producing Ltd"
+    },
+    {
+      "concession": "OML 153",
+      "contract": "PSC",
+      "area_sq_km": 531.19,
+      "terrain": "Niger Delta (Continental Shelf)",
+      "grant": "2018-02-15",
+      "expiry": "2038-02-14",
+      "operator": "Conoil Producing Ltd"
+    },
+    {
+      "concession": "OML 59",
+      "contract": "SR",
+      "area_sq_km": 835.47,
+      "terrain": "Niger Delta (Onshore)",
+      "grant": "1998-06-06",
+      "expiry": "2028-06-05",
+      "operator": "Continental Oil & Gas Company Ltd"
+    },
+    {
+      "concession": "OML 150",
+      "contract": "PSC",
+      "area_sq_km": 428.34,
+      "terrain": "Niger Delta (Onshore)",
+      "grant": "2016-03-10",
+      "expiry": "2036-03-09",
+      "operator": "Continental Oil & Gas Company Ltd"
+    },
+    {
+      "concession": "OML 110",
+      "contract": "SR",
+      "area_sq_km": 966.37,
+      "terrain": "Niger Delta (Continental Shelf)",
+      "grant": "2021-02-05",
+      "expiry": "2041-02-04",
+      "operator": "Damas Petrochemicals & Refinery"
+    },
+    {
+      "concession": "OML 96",
+      "contract": "SR",
+      "area_sq_km": 226.39,
+      "terrain": "Niger Delta (Onshore)",
+      "grant": "2013-05-02",
+      "expiry": "2033-05-01",
+      "operator": "Dubri Oil Co. (Nig.) Ltd"
+    },
+    {
+      "concession": "OML 40",
+      "contract": "JVC",
+      "area_sq_km": 442.55,
+      "terrain": "Niger Delta (Onshore)",
+      "grant": "2018-10-22",
+      "expiry": "2038-10-21",
+      "operator": "NNPC E&P Ltd / Elcrest E&P Ltd"
+    },
+    {
+      "concession": "OML 141",
+      "contract": "SR",
+      "area_sq_km": 1295.0,
+      "terrain": "Niger Delta (Onshore)",
+      "grant": "2007-11-08",
+      "expiry": "2027-08-07",
+      "operator": "Emerald Energy Resources Ltd"
+    },
+    {
+      "concession": "OML 148",
+      "contract": "PSC",
+      "area_sq_km": 870.0,
+      "terrain": "Niger Delta (Onshore)",
+      "grant": "2015-05-15",
+      "expiry": "2035-05-14",
+      "operator": "Enageed Resources Ltd"
+    },
+    {
+      "concession": "OML 11",
+      "contract": "JVC",
+      "area_sq_km": 2600.0,
+      "terrain": "Niger Delta (Onshore/Swamp)",
+      "grant": "2019-06-01",
+      "expiry": "2039-05-31",
+      "operator": "Sahara Group / NNPC E&P Joint Venture"
+    },
+    {
+      "concession": "OML 18",
+      "contract": "JVC",
+      "area_sq_km": 1035.0,
+      "terrain": "Niger Delta (Swamp/Creek)",
+      "grant": "2015-03-10",
+      "expiry": "2035-03-09",
+      "operator": "Eroton E&P / Sahara Upstream"
+    },
+    {
+      "concession": "OPL 228",
+      "contract": "PSC",
+      "area_sq_km": 750.0,
+      "terrain": "Niger Delta (Onshore)",
+      "grant": "2016-08-15",
+      "expiry": "2036-08-14",
+      "operator": "Enageed Resources Ltd (Sahara Group)"
+    },
+    {
+      "concession": "PPL 260",
+      "contract": "PPL",
+      "area_sq_km": 480.0,
+      "terrain": "Niger Delta (Onshore)",
+      "grant": "2022-06-28",
+      "expiry": "2032-06-27",
+      "operator": "Sahara Energy Upstream Assets"
+    },
+    {
+      "concession": "PPL 270",
+      "contract": "PPL",
+      "area_sq_km": 510.0,
+      "terrain": "Niger Delta (Onshore)",
+      "grant": "2022-06-28",
+      "expiry": "2032-06-27",
+      "operator": "Sahara Energy Upstream Assets"
+    },
+    {
+      "concession": "PPL 271",
+      "contract": "PPL",
+      "area_sq_km": 495.0,
+      "terrain": "Niger Delta (Onshore)",
+      "grant": "2022-06-28",
+      "expiry": "2032-06-27",
+      "operator": "Sahara Energy Upstream Assets"
+    }
   ]
 }

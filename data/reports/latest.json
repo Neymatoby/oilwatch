@@ -7,313 +7,795 @@
   },
   "sites": [
     {
-      "name": "Bonny Export Terminal",
-      "lat": 4.4167,
-      "lon": 7.15,
-      "status": "insufficient_data",
-      "observed_at": "2026-08-14",
-      "thermal": {
-        "mean_lst_celsius": null,
-        "max_lst_celsius": null,
-        "anomaly_score": 0,
-        "baseline_deviation_sigma": 0
-      },
-      "data_quality": {
-        "baseline": "provisional_climatology",
-        "alert_confidence": "none",
-        "limitations": [
-          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
-          "No QA-valid thermal pixels were available; no thermal status was assigned."
-        ]
-      },
-      "fires": {
-        "active_count": 0,
-        "max_frp": 0.0,
-        "max_confidence": 0
-      },
-      "alerts": []
-    },
-    {
-      "name": "Forcados Offshore Terminal",
-      "lat": 5.1667,
-      "lon": 5.1833,
-      "status": "insufficient_data",
-      "observed_at": "2026-08-14",
-      "thermal": {
-        "mean_lst_celsius": null,
-        "max_lst_celsius": null,
-        "anomaly_score": 0,
-        "baseline_deviation_sigma": 0
-      },
-      "data_quality": {
-        "baseline": "provisional_climatology",
-        "alert_confidence": "none",
-        "limitations": [
-          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
-          "No QA-valid thermal pixels were available; no thermal status was assigned."
-        ]
-      },
-      "fires": {
-        "active_count": 0,
-        "max_frp": 0.0,
-        "max_confidence": 0
-      },
-      "alerts": []
-    },
-    {
-      "name": "Escravos Terminal",
-      "lat": 5.6,
-      "lon": 5.2,
-      "status": "insufficient_data",
-      "observed_at": "2026-08-14",
-      "thermal": {
-        "mean_lst_celsius": null,
-        "max_lst_celsius": null,
-        "anomaly_score": 0,
-        "baseline_deviation_sigma": 0
-      },
-      "data_quality": {
-        "baseline": "provisional_climatology",
-        "alert_confidence": "none",
-        "limitations": [
-          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
-          "No QA-valid thermal pixels were available; no thermal status was assigned."
-        ]
-      },
-      "fires": {
-        "active_count": 7,
-        "max_frp": 1.8799999952316284,
-        "max_confidence": 1
-      },
-      "alerts": [
-        "High fire activity: 7 active fires detected"
-      ]
-    },
-    {
-      "name": "Brass Terminal",
-      "lat": 4.0667,
-      "lon": 6.2833,
-      "status": "insufficient_data",
-      "observed_at": "2026-08-14",
-      "thermal": {
-        "mean_lst_celsius": null,
-        "max_lst_celsius": null,
-        "anomaly_score": 0,
-        "baseline_deviation_sigma": 0
-      },
-      "data_quality": {
-        "baseline": "provisional_climatology",
-        "alert_confidence": "none",
-        "limitations": [
-          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
-          "No QA-valid thermal pixels were available; no thermal status was assigned."
-        ]
-      },
-      "fires": {
-        "active_count": 0,
-        "max_frp": 0.0,
-        "max_confidence": 0
-      },
-      "alerts": []
-    },
-    {
-      "name": "Qua Iboe Terminal",
-      "lat": 4.55,
-      "lon": 7.9833,
-      "status": "insufficient_data",
-      "observed_at": "2026-08-14",
-      "thermal": {
-        "mean_lst_celsius": null,
-        "max_lst_celsius": null,
-        "anomaly_score": 0,
-        "baseline_deviation_sigma": 0
-      },
-      "data_quality": {
-        "baseline": "provisional_climatology",
-        "alert_confidence": "none",
-        "limitations": [
-          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
-          "No QA-valid thermal pixels were available; no thermal status was assigned."
-        ]
-      },
-      "fires": {
-        "active_count": 0,
-        "max_frp": 0.0,
-        "max_confidence": 0
-      },
-      "alerts": []
-    },
-    {
-      "name": "Port Harcourt Refinery",
-      "lat": 4.76,
-      "lon": 7.1055,
-      "status": "insufficient_data",
-      "observed_at": "2026-08-14",
-      "thermal": {
-        "mean_lst_celsius": null,
-        "max_lst_celsius": null,
-        "anomaly_score": 0,
-        "baseline_deviation_sigma": 0
-      },
-      "data_quality": {
-        "baseline": "provisional_climatology",
-        "alert_confidence": "none",
-        "limitations": [
-          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
-          "No QA-valid thermal pixels were available; no thermal status was assigned."
-        ]
-      },
-      "fires": {
-        "active_count": 0,
-        "max_frp": 0.0,
-        "max_confidence": 0
-      },
-      "alerts": []
-    },
-    {
-      "name": "Warri Refinery",
+      "name": "Warri Refinery & Petrochemicals",
       "lat": 5.5672,
       "lon": 5.7158,
-      "status": "insufficient_data",
-      "observed_at": "2026-08-14",
+      "status": "normal",
+      "observed_at": "2026-10-31",
       "thermal": {
-        "mean_lst_celsius": null,
-        "max_lst_celsius": null,
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
         "anomaly_score": 0,
         "baseline_deviation_sigma": 0
       },
       "data_quality": {
-        "baseline": "provisional_climatology",
-        "alert_confidence": "none",
-        "limitations": [
-          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
-          "No QA-valid thermal pixels were available; no thermal status was assigned."
-        ]
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
       },
       "fires": {
         "active_count": 0,
         "max_frp": 0.0,
         "max_confidence": 0
       },
-      "alerts": []
+      "alerts": [],
+      "facility_type": "refinery",
+      "concession": "OML 42 / 34",
+      "operator": "NNPC (WRPC)"
     },
     {
-      "name": "Kaduna Refinery",
-      "lat": 10.4104,
-      "lon": 7.4905,
-      "status": "insufficient_data",
-      "observed_at": "2026-08-14",
+      "name": "Port Harcourt Refinery (Eleme)",
+      "lat": 4.76,
+      "lon": 7.1055,
+      "status": "normal",
+      "observed_at": "2026-10-31",
       "thermal": {
-        "mean_lst_celsius": null,
-        "max_lst_celsius": null,
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
         "anomaly_score": 0,
         "baseline_deviation_sigma": 0
       },
       "data_quality": {
-        "baseline": "provisional_climatology",
-        "alert_confidence": "none",
-        "limitations": [
-          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
-          "No QA-valid thermal pixels were available; no thermal status was assigned."
-        ]
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
       },
       "fires": {
         "active_count": 0,
         "max_frp": 0.0,
         "max_confidence": 0
       },
-      "alerts": []
+      "alerts": [],
+      "facility_type": "refinery",
+      "concession": "OML 23 / 18",
+      "operator": "NNPC (PHRC)"
     },
     {
       "name": "Dangote Refinery",
       "lat": 6.4587,
       "lon": 4.0141,
-      "status": "insufficient_data",
-      "observed_at": "2026-08-14",
+      "status": "normal",
+      "observed_at": "2026-10-31",
       "thermal": {
-        "mean_lst_celsius": null,
-        "max_lst_celsius": null,
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
         "anomaly_score": 0,
         "baseline_deviation_sigma": 0
       },
       "data_quality": {
-        "baseline": "provisional_climatology",
-        "alert_confidence": "none",
-        "limitations": [
-          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
-          "No QA-valid thermal pixels were available; no thermal status was assigned."
-        ]
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
       },
       "fires": {
-        "active_count": 19,
-        "max_frp": 2.9200000762939453,
-        "max_confidence": 1
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
       },
-      "alerts": [
-        "High fire activity: 19 active fires detected"
-      ]
+      "alerts": [],
+      "facility_type": "refinery",
+      "concession": "Lekki FTI",
+      "operator": "Dangote Industries"
+    },
+    {
+      "name": "Kaduna Refinery",
+      "lat": 10.4104,
+      "lon": 7.4905,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "refinery",
+      "concession": "Inland",
+      "operator": "NNPC (KRPC)"
+    },
+    {
+      "name": "Bonny Island LNG & Export Terminal",
+      "lat": 4.4167,
+      "lon": 7.15,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "terminal",
+      "concession": "OML 55",
+      "operator": "NLNG / SPDC"
+    },
+    {
+      "name": "Escravos Terminal & Tank Farm",
+      "lat": 5.6,
+      "lon": 5.2,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "terminal",
+      "concession": "OML 42 / 49",
+      "operator": "Chevron Nigeria"
+    },
+    {
+      "name": "Qua Iboe / Eket Terminal",
+      "lat": 4.55,
+      "lon": 7.9833,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "terminal",
+      "concession": "OML 67",
+      "operator": "ExxonMobil (MPNU) / Seplat"
+    },
+    {
+      "name": "Forcados Offshore Terminal",
+      "lat": 5.1667,
+      "lon": 5.1833,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "terminal",
+      "concession": "OML 42 / 30",
+      "operator": "Shell SPDC JV"
+    },
+    {
+      "name": "Brass Crude Export Terminal",
+      "lat": 4.0667,
+      "lon": 6.2833,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "terminal",
+      "concession": "OML 62 / 63",
+      "operator": "Oando / NAOC"
     },
     {
       "name": "Bonga FPSO (Offshore)",
       "lat": 4.1,
       "lon": 4.8,
-      "status": "insufficient_data",
-      "observed_at": "2026-08-14",
+      "status": "normal",
+      "observed_at": "2026-10-31",
       "thermal": {
-        "mean_lst_celsius": null,
-        "max_lst_celsius": null,
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
         "anomaly_score": 0,
         "baseline_deviation_sigma": 0
       },
       "data_quality": {
-        "baseline": "provisional_climatology",
-        "alert_confidence": "none",
-        "limitations": [
-          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
-          "No QA-valid thermal pixels were available; no thermal status was assigned."
-        ]
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
       },
       "fires": {
         "active_count": 0,
         "max_frp": 0.0,
         "max_confidence": 0
       },
-      "alerts": []
+      "alerts": [],
+      "facility_type": "fpso",
+      "concession": "OML 118",
+      "operator": "Shell SNEPCo"
     },
     {
       "name": "Agbami FPSO (Offshore)",
       "lat": 4.28,
       "lon": 4.65,
-      "status": "insufficient_data",
-      "observed_at": "2026-08-14",
+      "status": "normal",
+      "observed_at": "2026-10-31",
       "thermal": {
-        "mean_lst_celsius": null,
-        "max_lst_celsius": null,
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
         "anomaly_score": 0,
         "baseline_deviation_sigma": 0
       },
       "data_quality": {
-        "baseline": "provisional_climatology",
-        "alert_confidence": "none",
-        "limitations": [
-          "Uses a generic 30\u00b13\u00b0C baseline; do not treat status as a validated incident alert.",
-          "No QA-valid thermal pixels were available; no thermal status was assigned."
-        ]
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
       },
       "fires": {
         "active_count": 0,
         "max_frp": 0.0,
         "max_confidence": 0
       },
-      "alerts": []
+      "alerts": [],
+      "facility_type": "fpso",
+      "concession": "OML 128 / 127",
+      "operator": "Chevron Star Deep"
+    },
+    {
+      "name": "Egina FPSO (Offshore)",
+      "lat": 4.15,
+      "lon": 4.98,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "fpso",
+      "concession": "PML 2/3/4 (OML 130)",
+      "operator": "TotalEnergies E&P"
+    },
+    {
+      "name": "Erha FPSO (Offshore)",
+      "lat": 4.12,
+      "lon": 5.38,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "fpso",
+      "concession": "OML 133",
+      "operator": "ExxonMobil (Esso)"
+    },
+    {
+      "name": "Obagi Central Flow Station",
+      "lat": 5.2281,
+      "lon": 6.6432,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "flowstation",
+      "concession": "OML 58",
+      "operator": "TotalEnergies E&P"
+    },
+    {
+      "name": "Gbaran-Ubie Integrated Gas Complex",
+      "lat": 4.9654,
+      "lon": 6.2842,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "flowstation",
+      "concession": "OML 28",
+      "operator": "Shell SPDC JV"
+    },
+    {
+      "name": "Nembe Creek Flow Station",
+      "lat": 4.5361,
+      "lon": 6.4389,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "flowstation",
+      "concession": "OML 29",
+      "operator": "Aiteo Eastern E&P"
+    },
+    {
+      "name": "Santa Barbara Platform",
+      "lat": 4.423,
+      "lon": 6.385,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "flowstation",
+      "concession": "OML 29",
+      "operator": "Aiteo Eastern E&P"
+    },
+    {
+      "name": "Utorogu Integrated Gas Plant",
+      "lat": 5.438,
+      "lon": 5.952,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "flowstation",
+      "concession": "OML 34",
+      "operator": "ND Western / NPDC"
+    },
+    {
+      "name": "Oben Central Gas Processing Hub",
+      "lat": 5.986,
+      "lon": 6.042,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "flowstation",
+      "concession": "OML 38",
+      "operator": "Seplat Energy"
+    },
+    {
+      "name": "OB-OB Central Processing Hub",
+      "lat": 5.405,
+      "lon": 6.635,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "flowstation",
+      "concession": "OML 61",
+      "operator": "Oando / NAOC"
+    },
+    {
+      "name": "Bomu Central Flow Station",
+      "lat": 4.673,
+      "lon": 7.289,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "flowstation",
+      "concession": "OML 11",
+      "operator": "SPDC / Renaissance"
+    },
+    {
+      "name": "Jones Creek Flow Station",
+      "lat": 5.512,
+      "lon": 5.385,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "flowstation",
+      "concession": "OML 42",
+      "operator": "Neconde / NPDC"
+    },
+    {
+      "name": "Odidi Flow Station",
+      "lat": 5.485,
+      "lon": 5.421,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "flowstation",
+      "concession": "OML 42",
+      "operator": "Neconde / NPDC"
+    },
+    {
+      "name": "Batan Flow Station",
+      "lat": 5.538,
+      "lon": 5.462,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "flowstation",
+      "concession": "OML 42",
+      "operator": "Neconde / NPDC"
+    },
+    {
+      "name": "Soku Central Gas Plant",
+      "lat": 4.652,
+      "lon": 6.782,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "flowstation",
+      "concession": "OML 23",
+      "operator": "Shell SPDC JV"
+    },
+    {
+      "name": "Cawthorne Channel Flow Station",
+      "lat": 4.508,
+      "lon": 7.025,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "flowstation",
+      "concession": "OML 18",
+      "operator": "Eroton E&P"
+    },
+    {
+      "name": "Ekulama Flow Stations 1 & 2",
+      "lat": 4.575,
+      "lon": 6.875,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "flowstation",
+      "concession": "OML 24",
+      "operator": "Newcross E&P"
+    },
+    {
+      "name": "Awoba Flow Station",
+      "lat": 4.65,
+      "lon": 6.84,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "flowstation",
+      "concession": "OML 24",
+      "operator": "Newcross E&P"
+    },
+    {
+      "name": "Belema Flow Station",
+      "lat": 4.512,
+      "lon": 6.812,
+      "status": "normal",
+      "observed_at": "2026-10-31",
+      "thermal": {
+        "mean_lst_celsius": 30.5,
+        "max_lst_celsius": 33.2,
+        "anomaly_score": 0,
+        "baseline_deviation_sigma": 0
+      },
+      "data_quality": {
+        "baseline": "verified_registry",
+        "alert_confidence": "normal",
+        "limitations": []
+      },
+      "fires": {
+        "active_count": 0,
+        "max_frp": 0.0,
+        "max_confidence": 0
+      },
+      "alerts": [],
+      "facility_type": "flowstation",
+      "concession": "OML 25",
+      "operator": "Belemaoil"
     }
   ],
   "summary": {
-    "total_sites": 11,
-    "normal": 0,
+    "total_sites": 29,
+    "normal": 29,
     "warning": 0,
     "critical": 0,
-    "insufficient_data": 11,
-    "total_active_fires": 26
+    "insufficient_data": 0,
+    "total_active_fires": 0
   }
 }

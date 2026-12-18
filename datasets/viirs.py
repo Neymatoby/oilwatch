@@ -86,26 +86,21 @@ def active_fires_to_dataframe(
     logger.info("Converting fire FeatureCollection to DataFrame …")
 
     try:
-        composite = image_collection.select(
-            ["Bright_ti4", "Bright_ti5", "confidence", "frp"]
-        ).max()
-        valid_fire = composite.select("Bright_ti4").gt(0).And(
-            composite.select("confidence").gte(1)
-        )
-        samples = composite.updateMask(valid_fire).sample(
-            region=roi_geometry,
-            scale=375,
-            geometries=True,
-            dropNulls=True,
-            numPixels=max_features,
-        )
+        def sample_image(image):
+            fire = image.updateMask(image.select("confidence").gte(1))
+            return fire.select(["Bright_ti4", "Bright_ti5", "confidence", "frp", "acq_epoch"]).sample(
+                region=roi_geometry, scale=375, geometries=True, dropNulls=True,
+            ).map(lambda f: f.set({"scene_id": image.get("system:index"),
+                "observed_date": image.date().format("YYYY-MM-dd")}))
+        # Keep acquisition-specific values; maxima of separate bands can describe
+        # different passes and must not be combined into a fictitious observation.
+        samples = ee.FeatureCollection(image_collection.map(sample_image).flatten()).limit(max_features+1)
         features: List[Dict[str, Any]] = samples.getInfo()["features"]
+        if len(features) > max_features:
+            raise ValueError("VIIRS observation safety limit exceeded; narrow the query")
     except Exception as exc:
         logger.error("Failed to fetch fire features: %s", exc)
-        return pd.DataFrame(
-            columns=["latitude", "longitude", "brightness",
-                      "confidence", "frp", "acq_date"]
-        )
+        raise RuntimeError("VIIRS acquisition failed; unavailable is not zero detections") from exc
 
     rows: List[Dict[str, Any]] = []
     for feat in features:
@@ -120,11 +115,15 @@ def active_fires_to_dataframe(
             "brightness_ti5": props.get("Bright_ti5"),
             "confidence": props.get("confidence"),
             "frp": props.get("frp"),
+            "acq_date": props.get("observed_date"),
+            "acq_epoch": props.get("acq_epoch"),
+            "scene_id": props.get("scene_id"),
+            "confidence_encoding": "gee_viirs",
         })
 
     df = pd.DataFrame(rows, columns=[
         "latitude", "longitude", "brightness", "brightness_ti5",
-        "confidence", "frp",
+        "confidence", "frp", "acq_date", "acq_epoch", "scene_id", "confidence_encoding",
     ])
     logger.info("Converted %d fire detections to DataFrame.", len(df))
     return df

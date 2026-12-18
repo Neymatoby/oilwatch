@@ -6,6 +6,8 @@ OilWatch Nigeria is a browser-based geospatial monitoring, incident-planning, an
 
 ## Planned enhancements and Codex handoff
 
+See [implementation status and next steps](project-briefs/IMPLEMENTATION_HANDOFF.md) for the research index and the initial globe-first implementation. The globe opens with illustrative satellite motion and an Explore Niger Delta control; full 3D pipe meshes and data-derived cloud volumes remain pending.
+
 The [OilWatch enhancement brief](OILWATCH_ENHANCEMENT_BRIEF.md) preserves the consolidated voice-note requirements saved on 8 September 2026. It specifies the animated opening globe and satellites, terrain-following pipeline objects, separate 3D clouds and cloud-minimized 2D imagery, discoloration monitoring, 10/15/50/100 metre observation buffers, and buffer-focused AI comparison slider.
 
 These are planned additions, not a statement of completed functionality. Developers and Codex should follow the brief's staged implementation and acceptance criteria while preserving the working application. The separate store, inventory, security, and clearance application is outside this project's scope.
@@ -129,6 +131,24 @@ python run.py auth
 ```
 
 ## Launching the web application
+
+### One-Click Launch (Recommended)
+
+Simply double-click **`launch.bat`** (or use the **OilWatch Nigeria** shortcut on your Desktop).
+
+You can also run it from PowerShell:
+```powershell
+.\launch.ps1
+```
+
+The launcher will:
+1. Detect and activate the `.venv` Python environment.
+2. Load configuration and Google Earth Engine credentials from `.env`.
+3. Connect to Google Earth Engine and start the token keep-alive thread.
+4. Start the dashboard server on `http://localhost:8080`.
+5. Automatically open the dashboard in your default web browser.
+
+### Manual Launch
 
 Start through the main command line:
 
@@ -289,3 +309,17 @@ Then test the active basemaps, layer switching, project imports, rig and OML syn
 
 Developed by **Bornebit&Spatial System** for geospatial intelligence, satellite monitoring, operational planning, and oil-and-gas decision support.
 
+
+
+## Evidence-preserving monitoring update — 22 October 2026
+
+See [accuracy corrections and operating instructions](docs/ACCURACY_AND_OPERATIONS.md).
+The server now provides `/api/observations`, durable incident records, local operator commands,
+protected incident actions and an optional notification outbox. Current alerts use original
+acquisition coordinates; facility association and radiative power do not establish cause.
+Historical field material is preserved separately from live observations. Missing or stale feeds
+are explicitly unavailable/stale. The supplied field-evidence workbook is imported privately,
+with ambiguous coordinates and unresolved image matching retained for review.
+
+Run `python -m unittest discover -s tests -v` for the focused regression suite.
+No measured detection accuracy or completed field-validation score is claimed.
